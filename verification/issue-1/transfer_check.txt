@@ -1,0 +1,1 @@
+max Lip(Lf)/Lip(f) over 300 trigonometric and 60 piecewise linear tests: 0.7571 (claimed bound 0.875)

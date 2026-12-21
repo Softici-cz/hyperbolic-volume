@@ -1,0 +1,7 @@
+Output of the corrected experiments/issue-17-entropy-volume/gauss/snappy_check.py (SnapPy 3.3.2, spherogram 2.4.1).
+
+python3 snappy_check.py link 3 20 150
+k=20 used=150  vol-2T: mean -3.893 min -7.168 max -2.316 | mean vol 70.17  mean pi*ln q 74.35
+
+python3 snappy_check.py link 3 40 80
+k=40 used=80  vol-2T: mean -4.038 min -7.151 max -2.372 | mean vol 144.25  mean pi*ln q 146.94
