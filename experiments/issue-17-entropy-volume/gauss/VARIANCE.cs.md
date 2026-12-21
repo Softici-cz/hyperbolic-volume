@@ -72,4 +72,4 @@ python3 gauss_variance.py sum hc91.txt hc92.txt -- sc81.txt sc82.txt
 
 1. Deterministický výpočet přes přenosový operátor na 10 a více cifer.
 2. Ověřit přechod k pevnému $q$ přímo na dvoumůstkových článcích ve SnapPy.
-3. Najít v literatuře centrální limitní větu pro objem; jedno hledání našlo jen výsledky pro signaturu a rod.
+3. Nezávisle prověřit důkaz společné centrální limitní věty pro pevný počet cifer v [pracovní verzi, §§8–9](../../../research/gauss-volume-review.pdf). Přechod k pevnému jmenovateli zůstává otevřený.

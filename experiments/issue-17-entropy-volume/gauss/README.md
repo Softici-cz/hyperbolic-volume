@@ -9,6 +9,8 @@ For almost every real number, the volume of the associated once-punctured torus 
 | $D_\ast(1/2)$ | Independent blocks of length 1 or 2 with equal probability | $2T/\sum_i a_i$ | The [interval calculation](../density/README.md) gives $1.85778317567$ after rounding. |
 | $V_G$ | Dependent, unbounded digits under the Gauss measure | $T/k$ | Approximately $1.86386$ from numerical experiments. |
 
+The [second working draft](../../../research/gauss-volume-review.pdf) explores a geometric explanation for the proposed value. See the [verification notes](../../../verification/issue-1/README.md) for the SnapPy correction and remaining review questions.
+
 ## From digits to geodesic length
 
 Choose $x=[0;a_1,a_2,\ldots]$ from the Gauss density $1/((1+x)\ln 2)$ on $(0,1)$. For even $k$, write $T$ for the volume of the once-punctured torus bundle with monodromy $L^{a_1}R^{a_2}\cdots L^{a_{k-1}}R^{a_k}$ at curvature $-1$. The larger eigenvalue $\lambda$ of this matrix is the dilatation. The corresponding geodesic on the modular surface has length $\ell=2\log\lambda$. By [Lévy's theorem](https://webspace.science.uu.nl/~kraai101/LectureNotesMM-2.pdf#page=70) and the [comparison with convergents](gauss-limit.md), for almost every $x$,

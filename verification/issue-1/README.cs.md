@@ -2,14 +2,14 @@
 
 [English](README.md) · **Česky** · [Issue #1](https://github.com/Softici-cz/hyperbolic-volume/issues/1) · [Návrh](../../research/gauss-volume-review.pdf)
 
-Kontrola návrhu *Hyperbolic volume along typical continued fractions* (revize b2b45ac) provedená s pomocí AI (Claude, 21. prosince 2026). Týká se citovaných vět, dvou normalizací, na kterých stojí $\pi/4$, a numerických tvrzení. V argumentu nenašla mezeru a našla jednu chybu ve skriptu v repozitáři. Nejde o recenzní posudek: důkaz nebyl procházen řádek po řádku a tyto poznámky neviděl žádný matematik.
+[První kontrola](https://github.com/Softici-cz/hyperbolic-volume/issues/1#issuecomment-7900933185) revize b2b45ac s pomocí Claude odhalila prohozené argumenty ve výpočtu ve SnapPy a otevřela otázku normalizace v rovnici (3). Druhá pracovní verze obsahuje opravu a navazující kontrolu s pomocí ChatGPT. **Přesná hodnota stále čeká na nezávislé odborné posouzení.** Pro porovnání jsou k dispozici [původní skripty a výsledky](https://github.com/Softici-cz/hyperbolic-volume/tree/41fc67e3cf4d52e42941b9347874519b5b7446ed/verification/issue-1).
 
 ## Citované věty
 
 | Zdroj | Co tvrdí | Použití v návrhu |
 |:--|:--|:--|
 | Masai, [arXiv:2108.06059](https://arxiv.org/abs/2108.06059), Cor. 4.7 | Pro jednoznačně ergodickou laminaci dává konvergence v Thurstonově hranici limitu v Bersově hranici pro každý bázový bod. | Odpovídá §3. Jednoznačnou ergodicitu dodává Veechova dichotomie. |
-| Tamtéž, Thm. 3.4 | První variace $-\mathrm{Re}\langle q_Y(X),\dot\sigma\rangle$ bez další konstanty. | Odpovídá §4. Věta nezmiňuje holomorfní závislost. Ta je klasický Bersův výsledek a potřebuje vlastní citaci. |
+| Tamtéž, Thm. 3.4 | První variace $-\mathrm{Re}\langle q_Y(X),\dot\sigma\rangle$ bez další konstanty. | Popisuje reálné párování v §4. Holomorfní závislost plyne zvlášť z vlastností Bersova vnoření. |
 | Tamtéž, Prop. 6.18 | $V_R(b,\psi^{-n}b)/n\to\mathrm{vol}\,M(\psi)$ pro uzavřené plochy rodu aspoň 2. | Odpovídá (2). |
 | Tamtéž, Rem. 6.7, Thm. 7.6 | $V_R\ge0$ s rovností jen na diagonále. | Odpovídá minimu, které určuje znaménko v (3). |
 | Futer–Kalfagianni–Purcell, [arXiv:math/0612138](https://arxiv.org/abs/math/0612138), Thm. 1.1 | Disjunktní horokoule, sklony delší než $2\pi$, dolní mez s exponentem $3/2$. | Odpovídá (1). |
@@ -18,7 +18,7 @@ Kontrola návrhu *Hyperbolic volume along typical continued fractions* (revize b
 | Masai–Matsuda, [arXiv:2612.08535](https://arxiv.org/abs/2612.08535), Conj. 7.2 | Omezený rozdíl renormalizovaného objemu a objemu konvexního jádra je pro propíchnuté plochy jen domněnka. | Potvrzuje, proč §2 přechází k uzavřeným nakrytím. |
 | Wolpert, [arXiv:math/0508470](https://arxiv.org/abs/math/0508470), §5 | $\omega_{\text{Kähler}}=\tfrac12\sum d\ell\wedge d\tau$ a $\int_{\mathcal M_{1,1}}2\omega_{\text{Kähler}}=\pi^2/6$. | Dává Riemannovu plochu $\pi^2/12$ v §5. |
 
-Loustau–Sanders, věta 5.11, nebyla otevřena. Nahrazuje ji odvození níže.
+[Loustau a Sanders](https://brice.loustau.eu/ressources/BiLagrangian.pdf) uvádějí holomorfní vnoření v §4.5 u rovnice (10) a jeho derivaci v počátku ve větě 5.11. Druhá pracovní verze odkazuje v §4 na obě místa.
 
 ## Dvě normalizace
 
@@ -26,7 +26,7 @@ Loustau–Sanders, věta 5.11, nebyla otevřena. Nahrazuje ji odvození níže.
 
 **Rovnice (3).** Ahlfors a Weill dávají pro Schwarzián $\varphi$ Beltramiho koeficient $\mu(z)=-2y^2\varphi(\bar z)$. To je v souladu s derivací Bersova vnoření $-\tfrac6\pi\int\mu(\zeta)(\zeta-z)^{-4}$ a s reprodukční konstantou $12/\pi$. Schwarzián tedy odpovídá na duální diferenciál s faktorem $1/2$. S koeficientem jedna v první variaci vychází $|D_1D_2W[e,e]|=\tfrac12h_m$. Koeficient jedna spolu s Nehariho mezí $3/2$ dává také konstanty $3\pi|\chi|$ Kojimy a McShanea a $3\sqrt{\pi(g-1)}$ Schlenkera.
 
-Jeden bod zůstává otevřený. Poznámka 15 v [arXiv:1503.07981](https://arxiv.org/abs/1503.07981) uvádí Hessián na Bersově řezu jako $1/8$ Weilovy–Peterssonovy metriky v tenzorové normalizaci. Tuto konvenci se nepodařilo jednoznačně převést. Experiment jinou mocninu dvojky ve výsledné konstantě vylučuje.
+**Proč záleží na faktoru dvě.** [Moroianu, poznámka 14 v odkazované verzi](https://www.imar.ro/~sergium/fisiere/hessian.pdf#page=12) a [Guillarmou, Moroianu a Schlenker, tvrzení 7.1](https://www.imar.ro/~sergium/fisiere/renormvolume.pdf#page=43) uvádějí u druhé derivace na Bersově řezu koeficient $1/8$. Na straně 12 nové verze porovnáváme normy tenzorů a Beltramiho diferenciálů. Pro dvourozměrný endomorfismus $A$ s nulovou stopou se obsah násobí faktorem $\det(I+2sA)=1-2s^2\mathrm{tr}(A^2)$. Při párování z §2 druhého článku se výpočet liší o faktor dvě od příslušného řádku na straně 44. Převod musí ještě posoudit specialista. Zdvojnásobení i rozpůlení předpovězeného objemu na cifru by vedlo mimo meze věty B.1.
 
 ## Numerické kontroly
 
@@ -34,14 +34,16 @@ Jeden bod zůstává otevřený. Poznámka 15 v [arXiv:1503.07981](https://arxiv
 
 | Kontrola | Výsledek | Soubory |
 |:--|:--|:--|
-| Model proti `gv word` na čtyřech slovech | Shoda na 9 míst | [cut_check.py](cut_check.py) · [výstup](cut_check.txt) |
-| Odhad (5) na 400 náhodných tazích krátkých slov | $\max(P(uv)-P(u)-P(v))=3{,}77$, $\max(T-P)=3{,}63$, minimum 0, proti $C=27{,}06$ | tamtéž |
-| $T-P$ na šesti Gaussových slovech délky 10 | 1,25 až 2,40 | [gauss_words.py](gauss_words.py) · [výstup](gauss_words.txt) |
-| $2P$ proti SnapPy pro devět slov, jedno liché délky | Shoda na $3\cdot10^{-11}$ pro článek s determinantem $q'$ | [link_check.py](link_check.py) · [výstup](link_check.txt) |
-| $\mathrm{Lip}(Lf)\le\tfrac78\mathrm{Lip}(f)$ v §8 | Největší poměr 0,757 na 360 testovacích funkcích. Sedí i analytický odhad $5/8+1/4$. | [transfer_check.py](transfer_check.py) · [výstup](transfer_check.txt) |
+| Porovnání modelu s programem gv na čtyřech slovech | Absolutní odchylka pod $10^{-8}$ | [cut_check.py](cut_check.py) · [výstup](cut_check.txt) |
+| Odhad (5) na 400 tazích | 378 řezů v rozmezí 0,792768–3,629372. Z toho 202 sudých cyklů v rozmezí 1,014942–3,632385. Vše v mezích od 0 do $C\approx27{,}05788$. | Stejný test |
+| $T-P$ pro šest prefixů délky 10 při rovnoměrné volbě $x$ | 1,25 až 2,40 při omezení cifer na 12 | [gauss_words.py](gauss_words.py) · [výstup](gauss_words.txt) |
+| $2P$ proti SnapPy pro devět slov včetně jednoho liché délky | Oba uzávěry souhlasí s $2P$ s odchylkou pod $10^{-8}$ | [link_check.py](link_check.py) · [výstup](link_check.txt) |
+| Přenosový operátor v §8 | Největší naměřený poměr na 331 testech byl 0,757078 při mezi $7/8$ | [transfer_check.py](transfer_check.py) · [výstup](transfer_check.txt) |
 | Řídicí proměnná z §10, semena 617 a 618 | $\beta=0{,}36990072$, rozptyl z 0,73484927 na 0,25688490, snížení o 65,0 % | [control_variate.py](control_variate.py) · [výstup](control_variate.txt) |
 
-Tahy s více než 70 vrstvami se v testu (5) přeskočily. Jde o malé vzorky, které odhady podporují a nic nedokazují. Příkazy a verze knihoven jsou v [anglické verzi](README.md#numerical-checks).
+Test řezů vynechal 22 tahů s více než 70 vrstvami. Původní skript nastavil počáteční minimum na nulu a přijímal i výsledky neúspěšné optimalizace. Nová verze ošetřuje jednotlivé bloky přesně, počítá Lobačevského funkci přes dilogaritmus, používá analytický gradient a ověřuje přípustnost i konvergenci. Tabulka uvádí naměřené krajní hodnoty z nového běhu. U všech 667 různých slov s alespoň dvěma bloky vyšel rozdíl mezi $2P$ a objemem ze SnapPy menší než $10^{-7}$. Rozšířený test připouští i řešení se záporně orientovanými čtyřstěny. Test devíti příkladů vyžaduje kladnou orientaci.
+
+Test přenosového operátoru používá 300 trigonometrických funkcí, 30 funkcí s absolutní hodnotou a jednou identitu. Původně se identita opakovala třicetkrát. Zbývající pravděpodobnost za 20 000 větvemi se přiřadí bodu nula, aby se zachovaly konstantní funkce. [Příkazy a verze knihoven](README.md#reproduction) jsou v anglické verzi.
 
 ## Oprava kontroly článků ve SnapPy
 
@@ -52,10 +54,10 @@ Skript `experiments/issue-17-entropy-volume/gauss/snappy_check.py` sestavoval č
 | 20 | 150 | −9,060 | −3,893 | −7,168 až −2,316 | 70,17 | 74,35 |
 | 40 | 80 | −9,050 | −4,038 | −7,151 až −2,372 | 144,25 | 146,94 |
 
-[Výstup opravených běhů](snappy_link.txt). Matematického tvrzení se chyba netýká, rozdíl je omezený v obou případech. Oba Gaussovy README nyní uvádějí opravené průměry.
+[Výsledky opravených běhů](snappy_link.txt). Oprava se týká srovnání objemů článků. Výpočet objemu svazku, odhad rozptylu při pevném počtu cifer a geometrický odhad pro řezy na tomto skriptu nezávisejí.
 
-## Neověřeno
+## Otázky pro odbornou kontrolu
 
-- Spojitost $B$ v §3 při pohybu obou konců, nad rámec Corollary 4.7.
-- §9, který byl čten jen jako náčrt.
-- Převod konvencí u (3) popsaný výše. To je první bod pro specialistu.
+- **§3.** Prověřit přechod k pohyblivým koncovým bodům pomocí Lipschitzova odhadu nezávislého na poloze bodu v minulosti.
+- **§4 a §11.** Porovnat reálné párování, tenzorovou normu a člen druhého řádu ve výpočtu obsahu.
+- **§8 a §9.** Prověřit stejnoměrnou chybu martingalové aproximace, dolní mez rozptylu a odhad totální variace pro oddělené bloky. Rozptyl při pevném jmenovateli zůstává otevřený.

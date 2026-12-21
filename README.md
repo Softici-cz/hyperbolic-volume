@@ -4,13 +4,15 @@
 
 **Miroslav Koci** · Softici s.r.o. · [Zenodo archive](https://doi.org/10.5281/zenodo.25468225)
 
-**Working draft for review** · [Hyperbolic volume along typical continued fractions (PDF)](research/gauss-volume-review.pdf) · [LaTeX](research/gauss-volume-review.tex)
-
-Pages 3–6 explore why averaging over geodesic directions might give $\pi/4$. The proposed proof awaits independent review. Please leave comments in [issue #1](https://github.com/Softici-cz/hyperbolic-volume/issues/1).
-
 How much hyperbolic volume does a typical continued-fraction digit contribute? For a once-punctured torus bundle, the estimated answer is **1.86386 per digit**. The proposed exact value $\pi^3/(24\ln 2)$ would give a simple asymptotic formula for a related family of two-bridge links.
 
 [Gauss digit experiment](experiments/issue-17-entropy-volume/gauss/README.md) · [Proof of existence](experiments/issue-17-entropy-volume/gauss/gauss-limit.md) · [Variance estimates](experiments/issue-17-entropy-volume/gauss/VARIANCE.md) · [Research Note 27](research/27-block-order.md)
+
+## Hyperbolic volume along typical continued fractions
+
+[Read draft 2 (PDF)](research/gauss-volume-review.pdf) · [LaTeX](research/gauss-volume-review.tex) · [Numerical checks](verification/issue-1/README.md) · [Discussion in issue #1](https://github.com/Softici-cz/hyperbolic-volume/issues/1)
+
+Why might a typical bundle contribute $\pi/4$ per unit of geodesic length? The draft derives a candidate value by averaging over directions on the modular surface. **The exact value remains conjectural.** Page 12 compares two normalizations of the volume Hessian and identifies the factor of two that needs independent review.
 
 ## Main results
 
@@ -33,7 +35,7 @@ V_G = \frac{\pi^3}{24\ln 2}
 \mathrm{vol}(S^3 \setminus K_k) \sim \pi \ln q'_k.
 $$
 
-Both statements remain open. Drawing a numerator uniformly at a fixed denominator gives a different sampling rule.
+If the conjecture holds, the ratio to [Burton’s upper bound](https://arxiv.org/abs/1704.02344) of $2\pi\ln\det K_k$ tends to one half, since $\det K_k=q'_k$. Drawing a coprime numerator uniformly at a fixed denominator gives a different sampling rule, treated separately in §7 of the draft.
 
 ## Numerical evidence
 
@@ -46,6 +48,8 @@ $$
 $$
 
 The uncertainty reflects differences between runs. The study treats the residual $2T_k-\pi\ln q_k$ separately. The variance at a fixed denominator $q$ remains an open question.
+
+**Correction to the link experiment.** For the fraction $p/q'$, the numerator closure must use the tangle $q'/p$. The [corrected SnapPy runs](verification/issue-1/README.md#correction-to-the-snappy-link-check) give mean differences $\mathrm{vol}-2T$ of −3.893 at 20 digits and −4.038 at 40 digits. This changes the link comparison only. The estimates for bundle volume and its variance use a separate solver.
 
 ## Reproducibility
 
@@ -64,7 +68,9 @@ The [experiment archive](experiments/issue-17-entropy-volume/README.md) contains
 
 For the geometric construction, see [Guéritaud with an appendix by Futer](https://msp.org/gt/2006/10-3/gt-v10-n3-p01-s.pdf). [Research Note 27](research/27-block-order.md) gives the bibliography and the citation for the preprint.
 
-For code and data, please cite Miroslav Koci (2026), *Hyperbolic Volume, Continued Fractions and the Gauss Measure*, Softici s.r.o., Zenodo, [doi:10.5281/zenodo.25468225](https://doi.org/10.5281/zenodo.25468225). Include the version and file path used. This repository contains AI-assisted research. The preprint and numerical studies are working documents.
+For the new draft, cite Miroslav Koci, *Hyperbolic volume along typical continued fractions*, draft 2 (2026), and the Git revision used. The archived release predates this draft and the SnapPy correction.
+
+For the original code and data, please cite Miroslav Koci (2026), *Hyperbolic Volume, Continued Fractions and the Gauss Measure*, Softici s.r.o., Zenodo, [doi:10.5281/zenodo.25468225](https://doi.org/10.5281/zenodo.25468225). Include the version and file path used. This repository contains AI-assisted research. The preprint and numerical studies are working documents.
 
 [Citation metadata](CITATION.cff) · [Research Note 27](research/27-block-order.md) · [Independent checks](verification/issue-17/README.md) · [Data and checksums](experiments/issue-17-entropy-volume/README.md#file-checksums)
 
