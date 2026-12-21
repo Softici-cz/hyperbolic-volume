@@ -18,7 +18,7 @@
 | Masai–Matsuda, [arXiv:2612.08535](https://arxiv.org/abs/2612.08535), Conj. 7.2 | Omezený rozdíl renormalizovaného objemu a objemu konvexního jádra je pro propíchnuté plochy jen domněnka. | Potvrzuje, proč §2 přechází k uzavřeným nakrytím. |
 | Wolpert, [arXiv:math/0508470](https://arxiv.org/abs/math/0508470), §5 | $\omega_{\text{Kähler}}=\tfrac12\sum d\ell\wedge d\tau$ a $\int_{\mathcal M_{1,1}}2\omega_{\text{Kähler}}=\pi^2/6$. | Dává Riemannovu plochu $\pi^2/12$ v §5. |
 
-[Loustau a Sanders](https://brice.loustau.eu/ressources/BiLagrangian.pdf) uvádějí holomorfní vnoření v §4.5 u rovnice (10) a jeho derivaci v počátku ve větě 5.11. Druhá pracovní verze odkazuje v §4 na obě místa.
+[Loustau a Sanders](https://brice.loustau.eu/ressources/BiLagrangian.pdf) uvádějí holomorfní vnoření v §4.5 u rovnice (10) a jeho derivaci v počátku ve větě 5.11. Duální metrika v §4.3 určuje druhou mocninu normy použitou v rovnici (3).
 
 ## Dvě normalizace
 
@@ -26,9 +26,13 @@
 
 **Rovnice (3).** Ahlfors a Weill dávají pro Schwarzián $\varphi$ Beltramiho koeficient $\mu(z)=-2y^2\varphi(\bar z)$. To je v souladu s derivací Bersova vnoření $-\tfrac6\pi\int\mu(\zeta)(\zeta-z)^{-4}$ a s reprodukční konstantou $12/\pi$. Schwarzián tedy odpovídá na duální diferenciál s faktorem $1/2$. S koeficientem jedna v první variaci vychází $|D_1D_2W[e,e]|=\tfrac12h_m$. Koeficient jedna spolu s Nehariho mezí $3/2$ dává také konstanty $3\pi|\chi|$ Kojimy a McShanea a $3\sqrt{\pi(g-1)}$ Schlenkera.
 
-**Proč záleží na faktoru dvě.** [Moroianu, poznámka 14 v odkazované verzi](https://www.imar.ro/~sergium/fisiere/hessian.pdf#page=12) a [Guillarmou, Moroianu a Schlenker, tvrzení 7.1](https://www.imar.ro/~sergium/fisiere/renormvolume.pdf#page=43) uvádějí u druhé derivace na Bersově řezu koeficient $1/8$. Na straně 12 nové verze porovnáváme normy tenzorů a Beltramiho diferenciálů. Pro dvourozměrný endomorfismus $A$ s nulovou stopou se obsah násobí faktorem $\det(I+2sA)=1-2s^2\mathrm{tr}(A^2)$. Při párování z §2 druhého článku se výpočet liší o faktor dvě od příslušného řádku na straně 44. Převod musí ještě posoudit specialista. Zdvojnásobení i rozpůlení předpovězeného objemu na cifru by vedlo mimo meze věty B.1.
+**Bersův řez a oba konce.** Na [druhé čtení](https://github.com/Softici-cz/hyperbolic-volume/issues/1#issuecomment-7902074507) a [issue #3](https://github.com/Softici-cz/hyperbolic-volume/issues/3) navazuje ve třetí verzi [samostatný výpočet](../../research/hessian-normalization.pdf) se [zdrojovým souborem](../../research/hessian-normalization.tex). Označme $B=\int|\mu|^2\,dA_h$ druhou mocninu normy při křivosti $-1$. Druhá mocnina normy odpovídající změny metriky při párování plnou stopou je $8B$. Rovnice (3) předpovídá na řezu Hessian $B/2$. Rozdíl tečných vektorů obou konců je na řezu $u$. Pro dvojici $(u,-u)$ je rozdíl $2u$, čímž se druhá mocnina normy rozdílu zvětší čtyřikrát.
+
+**Otevřená otázka.** [Guillarmou, Moroianu a Schlenker, tvrzení 7.1](https://www.imar.ro/~sergium/fisiere/renormvolume.pdf#page=43) uvádějí koeficient $1/8$. Při párování plnou stopou z §2 naznačují rovnice (63) a výpočet obsahu v dodatku koeficient $1/16$. Také [Moroianu, poznámka 14](https://www.imar.ro/~sergium/fisiere/hessian.pdf#page=12) uvádí $1/8$. Pro shodu by druhá mocnina normy z této poznámky musela na řezu v našem značení odpovídat $4B$. Tento převod i použití rovnice (21) na obou koncích je ještě třeba nezávisle ověřit. Výpočet sám o sobě nedokládá chybu v citovaných pracích.
 
 ## Numerické kontroly
+
+Pro sedmice je rozpětí [osmi řádků výstupu](../../experiments/issue-17-entropy-volume/gauss/sensitivity.txt) rovno $8{,}20\cdot10^{-6}$. Odpovídá přibližně 12,6násobku původní směrodatné chyby podle metody jackknife. Řádky sdílejí data. [Popis experimentu](../../experiments/issue-17-entropy-volume/gauss/README.cs.md) rozebírá také samostatný menší běh a meze tohoto srovnání.
 
 [angle_model.py](angle_model.py) implementuje vrstvený úhlový model z §6 jen podle návrhu, pomocí SciPy a bez kódu z `gauss_volume.c`.
 

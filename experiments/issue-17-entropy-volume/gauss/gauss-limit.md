@@ -85,13 +85,12 @@ $$
 \longrightarrow\frac{\pi^2}{12\log 2}.
 $$
 
-The length of the modular geodesic is $\ell=2\log\lambda$. For almost every digit sequence, the following statements are therefore equivalent.
+Write $L_0=\pi^2/(12\log 2)$ and $\ell=2\log\lambda$. For almost every real number along even prefixes, the length limit and the one-cut bound $0\le T_k-P_k\le C$ give
 
 $$
-V_G=\frac{\pi^3}{24\log 2}
-\quad\Longleftrightarrow\quad
-T_k\sim\frac{\pi}{2}\log\lambda=\frac{\pi}{4}\ell
-\quad\Longleftrightarrow\quad 2P_k\sim\pi\log q'_k.
+\frac{T_k}{\ell}\to\frac{V_G}{2L_0},
+\qquad
+\frac{2P_k}{\log q'_k}\to\frac{2V_G}{L_0}.
 $$
 
-The sampling rule takes prefixes of a typical real number and modifies the two end digits as above. Uniform sampling of fractions with bounded denominator would require a separate argument. The equivalence alone leaves all three statements open.
+Substituting the conjecture $V_G=\pi^3/(24\log 2)$ would give $\pi/4$ and $\pi$, respectively. Both predictions use the same proposed value. Sampling a uniform coprime numerator at a fixed denominator requires a separate argument, as in §7 of the [working draft](../../../research/gauss-volume-review.pdf).

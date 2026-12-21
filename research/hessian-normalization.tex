@@ -1,0 +1,114 @@
+% Build with pdfLaTeX twice.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor}
+\usepackage[a4paper,left=22mm,right=22mm,top=22mm,bottom=22mm,headheight=24pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{152F42}
+\definecolor{sea}{HTML}{006862}
+\definecolor{sub}{HTML}{425969}
+\hypersetup{colorlinks=true,urlcolor=sea,pdftitle={The slice Hessian of renormalized volume},pdfsubject={A normalization check for section 11 of draft 3, issue 3},pdfauthor={Miroslav Koci, Softici s.r.o.}}
+
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{sea}HYPERBOLIC VOLUME\quad\color{sub}NORMALIZATION}
+\fancyhead[R]{\sffamily\small\color{sub}Draft 3\quad /\quad \href{https://github.com/Softici-cz/hyperbolic-volume/issues/3}{Issue \#3}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{sea}\leaders\hrule height .85pt\hfill}}
+\fancyfoot[L]{\sffamily\small\color{sub}Miroslav Koci\quad /\quad Softici s.r.o.\quad /\quad AI-assisted calculation for review}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\thepage\quad/\quad 2}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.4pt}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ttl}[1]{{\fontsize{20}{23}\selectfont\color{ink}\bfseries #1\par}\vspace{2pt}}
+\newcommand{\hd}[1]{\par\addvspace{9pt}{\sffamily\bfseries\color{sea}\fontsize{12.2}{14.6}\selectfont #1\par}\nobreak}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\tn}[1]{\lVert #1\rVert_{\mathrm{tr}}^2}
+\newcommand{\tp}[2]{\langle #1,#2\rangle_{\mathrm{tr}}}
+\newcommand{\dd}{\,dA_h}
+\newcommand{\nn}{\mathcal N}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\J}{\href{https://www.imar.ro/~sergium/fisiere/renormvolume.pdf}{[J]}}
+\newcommand{\R}{\href{https://www.imar.ro/~sergium/fisiere/hessian.pdf}{[R]}}
+\newcommand{\Lr}{\href{https://brice.loustau.eu/ressources/BiLagrangian.pdf}{[L]}}
+\newcommand{\Mref}{\href{https://arxiv.org/pdf/2108.06059}{[M]}}
+\newcommand{\D}{\href{https://github.com/Softici-cz/hyperbolic-volume/blob/24072d0022d057424e3725c50d77fec01c74e78b/research/gauss-volume-review.pdf}{draft 2}}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\raggedbottom\linespread{1.050}\selectfont
+\ttl{The slice Hessian of renormalized volume}
+{\color{sub}This companion to \S11 of \emph{Hyperbolic volume along typical continued fractions} tests equation (3) at the Fuchsian locus. We use real second derivatives. The comparison with the published coefficients remains open.\par}
+\hd{One tangent vector in three conventions}
+Let $h=\rho^2|dz|^2$ be a curvature $-1$ metric on a closed surface of genus at least two. Write $F(h_+,h_-)$ for renormalized volume with uniformized ends. A Bers slice holds one end fixed. Use harmonic Beltrami differentials $\mu=a+ib$ and trace-free, divergence-free metric variations $u$. Set
+\[
+ B(\mu)=\int |\mu|^2\dd,\qquad
+ \tp{u}{v}=\int\tr(h^{-1}u\,h^{-1}v)\dd,\qquad
+ \tn{u}=\tp{u}{u}.
+\]
+Differentiate $\rho^2|dz+t\mu\,d\bar z|^2$ at zero. In an $h$-orthonormal frame this gives
+\[
+ h^{-1}u=2\begin{pmatrix}a&b\\ b&-a\end{pmatrix},
+ \qquad \tn{u}=8B(\mu),\qquad \nn(\mu):=2B(\mu).
+\]
+Here $\nn$ is the alternative \emph{squared} norm in issue 3. In \Lr, \S4.3, the Poincar\'e area form is $\sigma=(i/2)\rho^2 dz\wedge d\bar z$. The cotangent pairing in these coordinates integrates $\phi\bar\psi/\rho^2$ against $dx\,dy$ for $\phi\,dz^2,\psi\,dz^2$. The dual harmonic representative is $\mu=\bar\phi/\rho^2$, so its squared norm is $B(\mu)$. The Bers derivative in Theorem 5.11 has magnitude $1/2$ in this pairing. The real first variation in \Mref, Theorem 3.4, has coefficient of magnitude one.
+\hd{From the mixed variation to the slice}
+Let $\Phi_m$ be the Teichm\"uller disk in the draft and $d$ the covering degree. Write $W(y,z)=F(\Phi_m y,\Phi_m z)/d$. Equation (3) asserts that $D^2_{12}W[e,e]=-h_m(z)/2$ on the diagonal, where $h_m(z)=B(\mu)/d$ for the image of a hyperbolic unit vector $e$.
+
+At every diagonal point $D_2 W(z,z)=0$. Differentiation along $(e,e)$ gives $D^2_{22}W[e,e]=-D^2_{12}W[e,e]$. Since $F$ is critical there, the pullback adds no acceleration term. For $u=d\Phi_m(e)$, multiplying by $d$ and using symmetry of the ends predicts
+\[
+ \color{sea}\boxed{\displaystyle \Hess_{\rm slice} F[u,u]
+       =\frac12 B(\mu)=\frac14\nn(\mu)=\frac1{16}\tn{u}}.
+\]
+\hd{A direct test using the first variation in [J]}
+Use \J, \S2 and (63). At $h_+=h$, for a trace-free, divergence-free test tangent $v$, the pure trace terms vanish, so $D_+F[v]=-\frac14\tp{v}{h_{2,+}}$. In the deformation in the proof of Proposition 7.1, take $h_{2,+}(s)=h/2+sk$ and put $A=h^{-1}k$. To track the scale, use the normal form with $x=2e^{-t}$, $H_s=I/2+sA$ and $h[C]=h(C\,\cdot,C\,\cdot)$. We fix the scale by the Fuchsian value $\cosh^2(t)h$ at $s=0$. The tangential part is
+\[
+ x^{-2}h[I+x^2H_s/2]=y^{-2}h[2H_s+y^2I/4],\qquad y=4/x.
+\]
+Reading the leading term at $y=0$ gives
+\[
+ h_-^{\rm raw}(s)=h((I+2sA)\,\cdot,(I+2sA)\,\cdot).
+\]
+For trace-free, divergence-free $k$, the tangent $u=4k$ has zero curvature variation. The first conformal correction vanishes since $\Delta_h+2$ is invertible for the nonnegative Laplacian. Differentiation with $h,v$ fixed yields the mixed test. Take $v=u$ to compare.
+\[
+ D^2_{+-}F[v,u]=-\tfrac14\tp{v}{k}=-\tfrac1{16}\tp{v}{u}.
+\]
+
+\newpage
+\ttl{Comparing the two calculations}
+\hd{The area calculation in [J], p. 44}
+For the same $A$ the eigenvalues are $r,-r$. The area ratio is the determinant of $I+2sA$ for small $s$. Thus
+\[
+ \frac{dA_{h_-^{\rm raw}(s)}}{dA_h}=(1+2sr)(1-2sr)=1-2s^2\tr(A^2).
+\]
+Write the uniformizing metric as $e^{2\omega_s}h_-^{\rm raw}(s)$ with $\omega_s=s^2\alpha/2+o(s^2)$. Its area is fixed by Gauss--Bonnet. Since $e^{2\omega_s}=1+s^2\alpha+o(s^2)$, one gets
+\[
+ \int\alpha\dd=2\int\tr(A^2)\dd=2\tn{k}.
+\]
+With the zero raw second variation in \J, the conformal term of Proposition 3.11 contributes $-\tfrac14\int(-2)(s^2\alpha/2)\dd$ to quadratic order. Thus the volume increases by $s^2\tn{k}/2+o(s^2)$ and the Hessian on $u=4k$ is $\tn{k}=\tn{u}/16$.
+
+The linked version of \J\ gives $\int\alpha\dd=4\tn{k}$ and $1/8$ in Proposition 7.1. With its \S2 pairing and $u=4k$, this gives $\tn{u}/8=B(\mu)$ on a slice, twice our prediction. Both identifications need review.
+
+{\small\color{sub}\textbf{Pointwise check.} For $A=\operatorname{diag}(1,-1)$ and $s=0.01$, the area multiplier is $1.02\cdot0.98=0.9996$. This tests the determinant only. A numerical test on a closed surface would require additional data.\par}
+\hd{Both ends in [R], equations (4) and (21)}
+Use the local minimal surface description near a Fuchsian metric. Let $I_s$ be its induced metric and $S_s$ its shape operator, with $I_0=h$ and $S_0=0$. The outward normals give opposite signs. By \R, (4), the two metrics at infinity before uniformization are
+\[
+ H_\pm(s)=\tfrac14 I_s((\mathrm{Id}\pm S_s)\,\cdot,(\mathrm{Id}\pm S_s)\,\cdot).
+\]
+Here $H_\pm(0)=h/4$ has curvature $-4$. Lemma 12 gives zero first-order conformal correction. Return to curvature $-1$ by multiplying both metrics by four. This constant rescaling shifts the volume by a topological constant. In trace-free gauge the boundary tangents satisfy
+\[
+ u_\pm=\dot I\pm2h(\dot S\,\cdot,\cdot),\qquad
+ \tn{u_+-u_-}=16Q,\qquad Q=\int\tr(\dot S^2)\dd.
+\]
+Assume the two normal flows foliate the ends. Taking their common minimal surface as the cut gives zero core volume and zero mean curvature in the raw formula of \R, \S3. Applying the local conformal calculation (21) separately to each end gives
+\[
+ -\frac{s^2}{8}\int\ddot\kappa_{\infty,\pm}\,dA_{H_\pm(0)}+O(s^3).
+\]
+Here $\kappa$ denotes Gaussian curvature. Lemma 13 gives $\ddot\kappa_\infty=-8\tr(\dot S^2)$, and each end has $dA_{H_\pm(0)}=dA_h/4$. The correction per end is $s^2Q/4+o(s^2)$. Adding both and taking two derivatives gives $F''(0)=Q=\tn{u_+-u_-}/16$.
+
+\textbf{What remains open.} On a slice $(u_+,u_-)=(u,0)$ the difference is $u$. The pair $(u,-u)$ gives $2u$, a different direction. Remark 14 in \R\ prints $1/8$. Agreement with this check would require its squared norm on $w=u_+-u_-$ to equal $\tn w/2$ at curvature $-1$, or $4B(\mu)=2\nn(\mu)$ on a slice. The norm in the remark needs verification. Rescaling alone gives $\|w/4\|_{\mathrm{tr},h/4}^2=\tn w/4$ since $dA_{h/4}=dA_h/4$. The two-end use of (21) also needs review.
+\par\smallskip
+{\small\color{sub}\textsf{\textbf{Sources}}\quad \J\ Guillarmou, Moroianu \& Schlenker, \S\S2, 5.3, 7.1.\quad \R\ Moroianu, \S\S3, 7--8.\\
+\Lr\ Loustau \& Sanders, \S4.3, Thm. 5.11.\quad \Mref\ Masai, Thm. 3.4.\quad Earlier comparison in \D, \S11.\par}
+\end{document}

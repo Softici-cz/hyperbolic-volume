@@ -9,7 +9,7 @@ For almost every real number, the volume of the associated once-punctured torus 
 | $D_\ast(1/2)$ | Independent blocks of length 1 or 2 with equal probability | $2T/\sum_i a_i$ | The [interval calculation](../density/README.md) gives $1.85778317567$ after rounding. |
 | $V_G$ | Dependent, unbounded digits under the Gauss measure | $T/k$ | Approximately $1.86386$ from numerical experiments. |
 
-The [second working draft](../../../research/gauss-volume-review.pdf) explores a geometric explanation for the proposed value. See the [verification notes](../../../verification/issue-1/README.md) for the SnapPy correction and remaining review questions.
+The [third working draft](../../../research/gauss-volume-review.pdf) explores a geometric explanation for the proposed value. See the [verification notes](../../../verification/issue-1/README.md) for the SnapPy correction and remaining review questions.
 
 ## From digits to geodesic length
 
@@ -20,15 +20,15 @@ $$
 \qquad \frac{\ell}{k}\to\frac{\pi^2}{6\ln 2}.
 $$
 
-The conjecture has three equivalent forms.
+We conjecture $V_G=\pi^3/(24\ln 2)$. The length limit above then gives $T/\ell\to\pi/4$. For the two-bridge link $K$, increase the first and last digits by one each. Write $q'_k$ for the resulting denominator with leading zero. The [cut estimate and denominator bounds](gauss-limit.md) give
 
 $$
-V_G=\frac{\pi^3}{24\ln 2}
-\quad\Longleftrightarrow\quad T\sim\frac{\pi}{2}\log\lambda=\frac{\pi}{4}\ell
-\quad\Longleftrightarrow\quad \mathrm{vol}(S^3\setminus K)\sim\pi\log q'_k.
+\mathrm{vol}(S^3\setminus K)=2T+O(1),
+\qquad
+\frac{\log q'_k}{k}\to\frac{\pi^2}{12\ln 2}.
 $$
 
-Here $K$ is the two-bridge link obtained from the first $k$ digits by increasing the first and last digit by one each. The denominator of the modified continued fraction with leading zero is $q'_k$. Prefixes of a typical real number carry different weights from rational numbers sampled uniformly with a bound on the denominator.
+Thus the same conjecture predicts $\mathrm{vol}(S^3\setminus K)\sim\pi\log q'_k$ for typical even prefixes. Sampling a uniform coprime numerator at fixed denominator requires a separate argument.
 
 In the notation of [Research Note 27, §7](../../../research/27-block-order.md), the identity $T=6\pi\log\det_\Gamma M$ would give $\log\det_\Gamma M\sim(\log\lambda)/12=\ell/24$ under the conjecture. An early description interchanged $\ell$ and $\log\lambda$. Correcting the factor of two leaves the volume calculation unchanged.
 
@@ -47,6 +47,8 @@ The [three-digit weights](gauss_weights.py) come from the Gauss measures of cont
 | 7 | 1.86385838 | 6.5 × 10⁻⁷ | 1.86386380 | 1.21 × 10⁻⁵ |
 
 The original run used 56 million blocks and 12 billion windows for the conditional frequencies. The check used the same solver with different seeds, thresholds of 4, 12 and 4, 1.8 million blocks and 300 million windows. In the seven-digit check, classes assigned the triple mean accounted for about 0.094% of the total weight. The three rows within each run share the same data.
+
+The three-digit estimate in the smaller check is about 2.86 of its own jackknife standard errors below the proposed value. Seeds, sample size and thresholds changed together. Pooling the original 56 million blocks at thresholds 4, 12 and 4 gives 1.86385708 for the same window length. These runs cannot isolate the effect of the thresholds.
 
 The jackknife omits one batch of volumes at a time and holds the estimated conditional frequencies fixed. Its standard errors exclude uncertainty in those frequencies, missing classes, truncation, finite boundaries and numerical solution. With common digits, caps of 64 and 250 reduced the original estimate by $6.1\cdot10^{-5}$ and $1.1\cdot10^{-6}$ respectively relative to a cap of 1,000. The error relative to the untruncated limit remains unknown.
 
@@ -81,7 +83,9 @@ The 20 December 2026 rerun repeated all eight solver batches and the separate si
 | 8, 24, 8 | 5, then 3 | 1.86385737 | 1.86385846 | 0.00000065 |
 | 4, 12, 4 | Either | 1.86385127 | 1.86385239 | 0.00000211 |
 
-In the original grouping, empty seven-digit classes account for 0.02846% of the deterministic weight. Changing the fallback shifts the result by about $1.01\cdot10^{-6}$. Changing the weights alone shifts each of the first two estimates by about $1.09\cdot10^{-6}$ in the opposite direction. Pooling classes has an even larger effect on the first estimate. The estimates are dependent, so their range cannot serve as a confidence interval. A single entry close to $1.863858400129\ldots$ is insufficient evidence for the exact formula.
+In the original grouping, missing classes carry 0.02846% of the deterministic weight. Changing the fallback shifts the result by about $1.01\cdot10^{-6}$. Changing the weights alone shifts each of the first two estimates by about $1.09\cdot10^{-6}$ in the opposite direction.
+
+The eight seven-digit rows in the [full output](sensitivity.txt) give six distinct estimates at the printed precision. The range is $1.86385947-1.86385127=8.20\cdot10^{-6}$, about **12.6 times** the baseline conditional jackknife error of $6.53\cdot10^{-7}$. Method choice dominates that error. The rows share data, so this ratio is a scale comparison only. The estimates agree with the conjecture to about six significant digits. The window length counts input digits.
 
 The [full output](sensitivity.txt) also reports three- and five-digit windows. Here `--coarse` pools classes from the large run, whose seeds differ from the separate small check.
 

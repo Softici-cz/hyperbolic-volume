@@ -20,7 +20,7 @@ The theorem numbers below refer to the linked versions.
 | Masai–Matsuda, [arXiv:2612.08535](https://arxiv.org/abs/2612.08535), Conj. 7.2 | Bounded difference of renormalized and convex core volume is conjectural for punctured surfaces. | Confirms why §2 passes to closed covers. |
 | Wolpert, [arXiv:math/0508470](https://arxiv.org/abs/math/0508470), §5 | $\omega_{\text{Kähler}}=\tfrac12\sum d\ell\wedge d\tau$ and $\int_{\mathcal M_{1,1}}2\omega_{\text{Kähler}}=\pi^2/6$. | Gives Riemannian area $\pi^2/12$ in §5. |
 
-[Loustau–Sanders](https://brice.loustau.eu/ressources/BiLagrangian.pdf), §4.5, equation (10), gives the holomorphic embedding. Theorem 5.11 gives its derivative at the origin. Both are now cited in §4 of the draft.
+[Loustau–Sanders](https://brice.loustau.eu/ressources/BiLagrangian.pdf), §4.5, equation (10), gives the holomorphic embedding. Theorem 5.11 gives its derivative at the origin. The dual metric in §4.3 fixes the squared norm used in equation (3).
 
 ## The two normalizations
 
@@ -28,9 +28,13 @@ The theorem numbers below refer to the linked versions.
 
 **Equation (3).** Ahlfors–Weill gives the Beltrami coefficient $\mu(z)=-2y^2\varphi(\bar z)$ for a Schwarzian $\varphi$. This is consistent with the derivative $-\tfrac6\pi\int\mu(\zeta)(\zeta-z)^{-4}$ of the Bers embedding and the reproducing constant $12/\pi$. The Schwarzian therefore responds with factor $1/2$ to the dual differential. With coefficient one in the first variation this gives $|D_1D_2W[e,e]|=\tfrac12h_m$. Coefficient one also reproduces, with Nehari's bound $3/2$, the constants $3\pi|\chi|$ of Kojima–McShane and $3\sqrt{\pi(g-1)}$ of Schlenker.
 
-**Why the factor matters.** [Moroianu, Remark 14 in this version](https://www.imar.ro/~sergium/fisiere/hessian.pdf#page=12) and [Guillarmou–Moroianu–Schlenker, Proposition 7.1](https://www.imar.ro/~sergium/fisiere/renormvolume.pdf#page=43) give a slice Hessian with coefficient $1/8$. Page 12 of draft 2 compares tensor and Beltrami norms. For a trace-free two-dimensional endomorphism $A$, the area multiplier is $\det(I+2sA)=1-2s^2\mathrm{tr}(A^2)$. With the trace pairing in §2 of the latter paper the resulting area calculation differs by a factor of two from the line on p. 44. This comparison needs a specialist check. As a consistency test, doubling or halving the predicted volume per digit would take it outside the bounds in Theorem B.1.
+**The slice and the two ends.** Following the [second reading](https://github.com/Softici-cz/hyperbolic-volume/issues/1#issuecomment-7902074507) and [issue #3](https://github.com/Softici-cz/hyperbolic-volume/issues/3), draft 3 adds a [standalone calculation](../../research/hessian-normalization.pdf) with [source](../../research/hessian-normalization.tex). Write $B=\int|\mu|^2\,dA_h$ for the squared norm at curvature $-1$. The full trace norm squared of the corresponding metric tangent is $8B$. Equation (3) predicts a slice Hessian of $B/2$. On a slice the difference of the two end tangents is $u$. The pair $(u,-u)$ gives $2u$, changing its squared norm by a factor of four.
+
+**Open comparison.** [Guillarmou–Moroianu–Schlenker, Proposition 7.1](https://www.imar.ro/~sergium/fisiere/renormvolume.pdf#page=43) gives $1/8$. With the full trace pairing of §2, equation (63) and the area calculation in the companion note both suggest $1/16$. [Moroianu, Remark 14](https://www.imar.ro/~sergium/fisiere/hessian.pdf#page=12) also gives $1/8$. Agreement would require its squared norm to equal $4B$ on a slice in our variables. That identification and the two-end use of equation (21) need independent review. The calculation does not establish an error in either source.
 
 ## Numerical checks
+
+For the seven-digit windows, the [eight output rows](../../experiments/issue-17-entropy-volume/gauss/sensitivity.txt) span $8.20\cdot10^{-6}$, about 12.6 times the baseline jackknife standard error. The rows use shared data. See the [experiment](../../experiments/issue-17-entropy-volume/gauss/README.md) for the separate, smaller run and the limitations of that comparison.
 
 [angle_model.py](angle_model.py) implements the layered angle model of §6 from the draft alone, with SciPy and no code from `gauss_volume.c`.
 
@@ -61,6 +65,7 @@ python3 transfer_check.py
 python3 control_variate.py ./gv
 cd ../../research
 xelatex gauss-volume-review.tex && xelatex gauss-volume-review.tex
+pdflatex hessian-normalization.tex && pdflatex hessian-normalization.tex
 ```
 
 The rerun used Python 3.12, NumPy 2.3.5, SciPy 1.17.0, SnapPy 3.3.2 and Spherogram 2.4.1. Rounding can vary by platform. The [Gauss experiment](../../experiments/issue-17-entropy-volume/gauss/README.md#additional-checks) lists the separate commands for the 20- and 40-digit samples.

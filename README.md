@@ -2,7 +2,7 @@
 
 **English** · [Česky](README.cs.md)
 
-**Miroslav Koci** · Softici s.r.o. · [Zenodo archive](https://doi.org/10.5281/zenodo.25468225)
+**Miroslav Koci** · Softici s.r.o. · [Original code and data on Zenodo](https://doi.org/10.5281/zenodo.25468225)
 
 How much hyperbolic volume does a typical continued-fraction digit contribute? For a once-punctured torus bundle, the estimated answer is **1.86386 per digit**. The proposed exact value $\pi^3/(24\ln 2)$ would give a simple asymptotic formula for a related family of two-bridge links.
 
@@ -10,9 +10,9 @@ How much hyperbolic volume does a typical continued-fraction digit contribute? F
 
 ## Hyperbolic volume along typical continued fractions
 
-[Read draft 2 (PDF)](research/gauss-volume-review.pdf) · [LaTeX](research/gauss-volume-review.tex) · [Numerical checks](verification/issue-1/README.md) · [Discussion in issue #1](https://github.com/Softici-cz/hyperbolic-volume/issues/1)
+[Draft 3 (PDF)](research/gauss-volume-review.pdf) · [LaTeX](research/gauss-volume-review.tex) · [Numerical checks](verification/issue-1/README.md) · [Discussion in issue #1](https://github.com/Softici-cz/hyperbolic-volume/issues/1)
 
-Why might a typical bundle contribute $\pi/4$ per unit of geodesic length? The draft derives a candidate value by averaging over directions on the modular surface. **The exact value remains conjectural.** Page 12 compares two normalizations of the volume Hessian and identifies the factor of two that needs independent review.
+The draft asks why averaging over directions on the modular surface might give a bundle volume of $\pi/4$ per unit of geodesic length. **The exact value remains conjectural.** A [two-page calculation (PDF)](research/hessian-normalization.pdf) compares the Hessian on a Bers slice in three conventions. The comparison still needs independent verification. See the [LaTeX source](research/hessian-normalization.tex) and [issue #3](https://github.com/Softici-cz/hyperbolic-volume/issues/3).
 
 ## Main results
 
@@ -25,21 +25,29 @@ For an even number $k$ of positive digits, let $T_k$ be the volume of the once-p
 
 [Block Order and Hyperbolic Volume](research/27-block-order.md) studies the second model. It gives sharp bounds on the loss per switch and locates the minimum density as the probability of a 2 varies. Read the [English PDF](research/block-order-en.pdf) or the [Czech PDF](research/block-order-cs.pdf).
 
-## Mathematical conjectures
+## One conjecture and its consequences
 
-For the Gauss model, form the two-bridge link $K_k$ by increasing the first and last digits by one. Write $q'_k$ for the denominator of the modified continued fraction with leading zero. The [normalization argument](experiments/issue-17-entropy-volume/gauss/gauss-limit.md) makes these two conjectures equivalent for prefixes of almost every real number.
+The conjecture concerns the mean bundle volume per digit under Gauss measure.
 
 $$
-V_G = \frac{\pi^3}{24\ln 2}
-\qquad\Longleftrightarrow\qquad
-\mathrm{vol}(S^3 \setminus K_k) \sim \pi \ln q'_k.
+V_G = \frac{\pi^3}{24\ln 2}.
+$$
+
+Take even prefixes of almost every real number. Let $\ell_k$ be the geodesic length. Increase the first and last digits by one to form the two-bridge link $K_k$, and write $q'_k$ for the denominator of the modified continued fraction with leading zero.
+
+Lévy’s theorem and the [denominator bounds](experiments/issue-17-entropy-volume/gauss/gauss-limit.md) give $\ln q'_k/k\to L_0$ and $\ell_k/k\to 2L_0$, where $L_0=\pi^2/(12\ln 2)$. The link also requires the geometric estimate $\mathrm{vol}(S^3\setminus K_k)=2T_k+O(1)$. The conjecture would therefore give both limits
+
+$$
+\frac{T_k}{\ell_k}\to\frac{\pi}{4},
+\qquad
+\frac{\mathrm{vol}(S^3\setminus K_k)}{\ln q'_k}\to\pi.
 $$
 
 If the conjecture holds, the ratio to [Burton’s upper bound](https://arxiv.org/abs/1704.02344) of $2\pi\ln\det K_k$ tends to one half, since $\det K_k=q'_k$. Drawing a coprime numerator uniformly at a fixed denominator gives a different sampling rule, treated separately in §7 of the draft.
 
 ## Numerical evidence
 
-The [sensitivity analysis](experiments/issue-17-entropy-volume/gauss/sensitivity.txt) uses 56 million blocks. The original seven-digit estimate was 1.86385838. Changing the weights or the treatment of sparse classes shifts the last digits. The observed agreement with the conjecture does not establish equality.
+The [56-million-block analysis](experiments/issue-17-entropy-volume/gauss/sensitivity.txt) estimates $V_G$ at 1.86385838 with the original seven-digit windows. Changing the grouping, weights and treatment of missing classes gives estimates from 1.86385127 to 1.86385947. The span is **12.6 times the baseline jackknife standard error** with the weights held fixed. Method choice dominates this error estimate. The rows share data and agree with the conjecture to about six significant digits. Their range has no confidence level.
 
 The [variance study](experiments/issue-17-entropy-volume/gauss/VARIANCE.md) measures the bundle volume $T_k$ at a fixed even digit count $k$. For large $k$, the estimated variance per digit is
 
@@ -68,7 +76,7 @@ The [experiment archive](experiments/issue-17-entropy-volume/README.md) contains
 
 For the geometric construction, see [Guéritaud with an appendix by Futer](https://msp.org/gt/2006/10-3/gt-v10-n3-p01-s.pdf). [Research Note 27](research/27-block-order.md) gives the bibliography and the citation for the preprint.
 
-For the new draft, cite Miroslav Koci, *Hyperbolic volume along typical continued fractions*, draft 2 (2026), and the Git revision used. The archived release predates this draft and the SnapPy correction.
+For the current draft, cite Miroslav Koci, *Hyperbolic volume along typical continued fractions*, draft 3 (2026), with the Git revision used. [Draft 2 and the SnapPy correction](https://github.com/Softici-cz/hyperbolic-volume/tree/24072d0022d057424e3725c50d77fec01c74e78b) remain available for comparison.
 
 For the original code and data, please cite Miroslav Koci (2026), *Hyperbolic Volume, Continued Fractions and the Gauss Measure*, Softici s.r.o., Zenodo, [doi:10.5281/zenodo.25468225](https://doi.org/10.5281/zenodo.25468225). Include the version and file path used. This repository contains AI-assisted research. The preprint and numerical studies are working documents.
 

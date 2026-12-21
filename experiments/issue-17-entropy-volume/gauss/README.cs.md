@@ -2,7 +2,7 @@
 
 [English](README.md) · **Česky** · [Rozptylové konstanty](VARIANCE.cs.md) · [Přehled projektu](../../../README.cs.md)
 
-[Poznámka 27](../../../research/27-block-order.md) · [Důkaz existence limity](gauss-limit.cs.md) · [Nová studie (PDF)](../../../research/gauss-volume-review.pdf) · [Výsledky výpočtu](sensitivity.txt)
+[Poznámka 27](../../../research/27-block-order.md) · [Důkaz existence limity](gauss-limit.cs.md) · [Třetí pracovní verze (PDF)](../../../research/gauss-volume-review.pdf) · [Výsledky výpočtu](sensitivity.txt)
 
 Pro typické reálné číslo se hyperbolický objem svazku na jednu cifru řetězového zlomku blíží společné limitě $V_G$. Původní odhad $1{,}86385838$ je blízko $\pi^3/(24\ln 2)$. Při změně tříd a vah se poslední číslice mění i o více než jednu odhadnutou výběrovou chybu. **Přesná rovnost je otevřená.** Existence limity ani její normalizace na této hypotéze nezávisejí.
 
@@ -20,15 +20,15 @@ $$
 \qquad \frac{\ell}{k}\to\frac{\pi^2}{6\ln 2}.
 $$
 
-Zkoumanou hypotézu tak lze vyjádřit několika způsoby
+Předpokládáme $V_G=\pi^3/(24\ln 2)$. Z uvedené limity pro délku by pak plynulo $T/\ell\to\pi/4$. Pro dvoumůstkový článek $K$ zvýšíme první a poslední cifru každou o jednu. Jmenovatel upraveného zlomku s úvodní nulou označme $q'_k$. Z [odhadu při řezu a porovnání jmenovatelů](gauss-limit.cs.md) plyne
 
 $$
-V_G=\frac{\pi^3}{24\ln 2}
-\quad\Longleftrightarrow\quad T\sim\frac{\pi}{2}\log\lambda=\frac{\pi}{4}\ell
-\quad\Longleftrightarrow\quad \mathrm{vol}(S^3\setminus K)\sim\pi\log q'_k.
+\mathrm{vol}(S^3\setminus K)=2T+O(1),
+\qquad
+\frac{\log q'_k}{k}\to\frac{\pi^2}{12\ln 2}.
 $$
 
-Zde $K$ je dvoumůstkový článek vytvořený z prvních $k$ cifer se zvýšením první a poslední o jednu. Číslo $q'_k$ je jmenovatel takto upraveného zlomku začínajícího nulou. Výběr prefixu typického čísla má jiné váhy než rovnoměrný výběr racionálních čísel s omezeným jmenovatelem.
+Tatáž hypotéza tedy pro typické prefixy sudé délky předpovídá $\mathrm{vol}(S^3\setminus K)\sim\pi\log q'_k$. Rovnoměrná volba nesoudělného čitatele při pevném jmenovateli vyžaduje samostatný argument.
 
 V označení §7 poznámky 27 odpovídá vztah $T=6\pi\log\det_\Gamma M$ podmíněnému odhadu $\log\det_\Gamma M\sim(\log\lambda)/12=\ell/24$. První popis zaměnil $\ell$ a $\log\lambda$. Oprava faktoru dvě ponechává výpočet objemu beze změny.
 
@@ -47,6 +47,8 @@ Pro generování cifer se použije $\Pr(a\ge j\mid y)=(1+y)/(j+y)$ a aktualizace
 | 7 | 1,86385838 | 6,5 × 10⁻⁷ | 1,86386380 | 1,21 × 10⁻⁵ |
 
 Původní běh používá 56 milionů bloků a 12 miliard oken pro odhad podmíněných četností. Kontrolní běh se stejným řešičem, jinými semeny a mezemi 4, 12 a 4 používá 1,8 milionu bloků a 300 milionů oken. V kontrole sedmic dostalo průměr trojice přibližně 0,094 % celkové váhy. Všechny tři řádky v jednom běhu sdílejí data.
+
+Odhad pro trojice v menším běhu je přibližně o 2,86 své směrodatné chyby pod navrženou hodnotou. Současně se změnila semena, velikost vzorku i meze tříd. Při sloučení tříd původních 56 milionů bloků podle mezí 4, 12 a 4 vychází pro trojice 1,86385708. Z těchto běhů nelze určit, jak velkou část rozdílu způsobily samotné meze.
 
 Jackknife postupně vynechává jednu dávku objemů. Ponechává stejné odhady podmíněných četností. Nezahrnuje jejich nejistotu, vliv chybějících tříd, ořezu bloků, konečných okrajů ani numerického řešení. Při původním srovnání na společných cifrách byl výsledek pro ořez 64 nižší o $6{,}1\cdot10^{-5}$ a pro ořez 250 o $1{,}1\cdot10^{-6}$ oproti ořezu 1 000. To samo neurčuje chybu vůči neoříznuté limitě.
 
@@ -81,7 +83,9 @@ Dne 20. prosince jsme zopakovali všech osm dávek původního řešiče a samos
 | 8, 24, 8 | 5, potom 3 | 1,86385737 | 1,86385846 | 0,00000065 |
 | 4, 12, 4 | obě volby | 1,86385127 | 1,86385239 | 0,00000211 |
 
-V původním členění připadá na chybějící sedmice 0,02846 % deterministické váhy. Změna náhrady posune výsledek přibližně o $1{,}01\cdot10^{-6}$. Samotná změna vah posune první dva odhady opačným směrem přibližně o $1{,}09\cdot10^{-6}$. Sloučení tříd změní první odhad ještě více. Tyto odhady jsou závislé a interval od nejmenšího po největší není intervalem spolehlivosti. Blízkost jednoho řádku k $1{,}863858400129\ldots$ proto nestačí k určení přesného vzorce.
+V původním členění připadá na chybějící sedmice 0,02846 % deterministické váhy. Změna náhrady posune výsledek přibližně o $1{,}01\cdot10^{-6}$. Samotná změna vah posune první dva odhady opačným směrem přibližně o $1{,}09\cdot10^{-6}$.
+
+Osm řádků pro sedmice v [úplném výstupu](sensitivity.txt) dává po zaokrouhlení šest různých odhadů. Rozpětí $1{,}86385947-1{,}86385127=8{,}20\cdot10^{-6}$ odpovídá přibližně **12,6násobku** podmíněné směrodatné chyby původního odhadu $6{,}53\cdot10^{-7}$ podle metody jackknife. Vliv volby metody převažuje nad touto chybou. Řádky sdílejí data, takže poměr slouží jen k porovnání velikostí. S hypotézou se odhady shodují zhruba na šest platných číslic. Sedmička udává délku vstupního okna.
 
 [Úplný výstup](sensitivity.txt) uvádí také pětice a trojice. Volba `--coarse` pro tento test slučuje třídy ve velkém běhu, který používá jiná semena než samostatná menší kontrola.
 

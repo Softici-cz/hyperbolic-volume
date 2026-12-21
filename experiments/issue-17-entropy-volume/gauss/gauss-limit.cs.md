@@ -81,13 +81,12 @@ $$
 \longrightarrow \frac{\pi^2}{12\log 2}.
 $$
 
-Při délce modulární geodetiky $\ell=2\log\lambda$ jsou tak pro skoro každou posloupnost cifer ekvivalentní tvrzení
+Položme $L_0=\pi^2/(12\log 2)$ a $\ell=2\log\lambda$. Pro skoro každé výchozí číslo a sudé délky prefixů dostáváme z limity pro délku a z odhadu pro jeden řez $0\le T_k-P_k\le C$ vztahy
 
 $$
-V_G=\frac{\pi^3}{24\log 2}
-\quad\Longleftrightarrow\quad
-T_k\sim\frac{\pi}{2}\log\lambda=\frac{\pi}{4}\ell
-\quad\Longleftrightarrow\quad 2P_k\sim\pi\log q'_k.
+\frac{T_k}{\ell}\to\frac{V_G}{2L_0},
+\qquad
+\frac{2P_k}{\log q'_k}\to\frac{2V_G}{L_0}.
 $$
 
-Jde o prefixy typického reálného čísla s uvedenou úpravou krajních cifer. Pro rovnoměrný výběr zlomků s omezeným jmenovatelem by byl zapotřebí další argument. Samotná ekvivalence žádné z těchto tří tvrzení nedokazuje.
+Dosazením hypotézy $V_G=\pi^3/(24\log 2)$ bychom dostali v prvním případě $\pi/4$ a ve druhém $\pi$. Obě předpovědi vycházejí ze stejné navržené hodnoty. Rovnoměrná volba nesoudělného čitatele při pevném jmenovateli vyžaduje samostatný argument, který rozebírá §7 [pracovní verze](../../../research/gauss-volume-review.pdf).

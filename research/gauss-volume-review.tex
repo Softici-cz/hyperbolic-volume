@@ -14,7 +14,7 @@
 \fancyhead[L]{\sffamily\small\bfseries\color{teal}WORKING NOTE\quad\color{muted} GEOMETRY AND DYNAMICS}
 \fancyhead[R]{\sffamily\small\color{muted}21 December 2026}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{teal}\leaders\hrule height .85pt\hfill}}
-\fancyfoot[L]{\sffamily\small\color{muted}Draft 2 for review\quad /\quad AI-assisted mathematical argument}
+\fancyfoot[L]{\sffamily\small\color{muted}Draft 3 for review\quad /\quad AI-assisted mathematical argument}
 \fancyfoot[R]{\sffamily\small\bfseries\color{teal}\thepage\quad/\quad \pageref*{endpage}}
 \titleformat{\section}{\sffamily\bfseries\fontsize{23}{26}\selectfont\color{ink}}{}{0pt}{}
 \titleformat{\subsection}{\sffamily\bfseries\fontsize{19}{23}\selectfont\color{ink}}{}{0pt}{}
@@ -47,20 +47,18 @@
 \setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
 \pdfstringdefDisableCommands{\def\quad{ }}
 \section[Hyperbolic volume along typical continued fractions]{Hyperbolic volume along\\typical continued fractions}
-\textsf{\textbf{Miroslav Koci}\quad Softici s.r.o. \quad / \quad Draft 2}
+\textsf{\textbf{Miroslav Koci}\quad Softici s.r.o. \quad / \quad Draft 3}
 
 \textit{A proposed mean law, a fixed-denominator limit and fluctuations at fixed length}
 
 \textbf{Question.} Choose $x=[0;a_1,a_2,\ldots]$ from $d\mu(x)=dx/((1+x)\log 2)$ on $(0,1)$.
 For even $k$, let $T_k$ be the volume of the once-punctured torus bundle associated with the alternating exponents $a_1,\ldots,a_k$. Write $\lambda_k$ for its expanding eigenvalue and $\ell_k=2\log\lambda_k$ for the modular geodesic length. Hyperbolic metrics have curvature $-1$.
 
-\focus{\textbf{Proposed mean law.} For almost every $x$ under Gauss or Lebesgue measure, as $k$ tends to infinity through even integers,
+\focus{\textbf{Conjecture.} For almost every $x$ under Gauss or Lebesgue measure, along even prefixes,
 \[
- \frac{T_k}{\ell_k}\longrightarrow\frac{\pi}{4},
- \qquad
- \frac{T_k}{k}\longrightarrow V_G=\frac{\pi^3}{24\log 2}.
+ V_G:=\lim_{k\to\infty}\frac{T_k}{k}=\frac{\pi^3}{24\log 2}.
 \]
-In this proposal the factor $\pi/4$ comes from the ratio of two areas after averaging the first variation of renormalized volume over directions.}
+Existence follows from the cut estimate [K]. Only the value is conjectural. By Lévy's theorem it would give $T_k/\ell_k\to\pi/4$. The proposed argument starts with this length normalization and averages the first variation of renormalized volume over directions.}
 
 \subsubsection*{What is being averaged?}
 For the two-digit period $(1,1)$ the volume is $2v_3$ and the length is $2\log((3+\sqrt5)/2)$. Their ratio is about $1.055$, or $1.343$ times $\pi/4$. For $(a,a)$ the volume is bounded by $2v_8$ while the length grows without bound [G]. The proposal concerns sequences of periods whose normalized arclength measures tend to Liouville probability.
@@ -71,7 +69,7 @@ Sections 1--5 compare the cusped bundles to closed mapping tori. On each cover, 
 Sections 6--7 use the cutting estimate [K] and continued-fraction statistics [D] for a uniform coprime numerator at a fixed denominator. The proposed mean would then place typical links at half of Burton’s upper bound [B]. Sections 8--9 give a separate argument for a positive variance rate and a central limit theorem at fixed digit count.
 
 \subsubsection*{Status}
-The exact value remains conjectural. This draft was developed with ChatGPT and incorporates the \href{https://github.com/Softici-cz/hyperbolic-volume/issues/1\#issuecomment-7900933185}{first computational review}. Section 11 isolates a factor of two that needs expert review. The estimates $0.7595$ and $2.7549$ in [K] concern fixed digit counts. Please report corrections in \href{https://github.com/Softici-cz/hyperbolic-volume/issues/1}{issue \#1}.
+This draft was developed with ChatGPT and incorporates the \href{https://github.com/Softici-cz/hyperbolic-volume/issues/1\#issuecomment-7900933185}{computational review} and the \href{https://github.com/Softici-cz/hyperbolic-volume/issues/1\#issuecomment-7902074507}{second reading}. Sections 10--11 distinguish method sensitivity from sampling error and compare Hessian conventions. Equation (3) and its use in the mean law still need independent review. Please see \href{https://github.com/Softici-cz/hyperbolic-volume/issues/3}{issue \#3} for the normalization question.
 
 \topic{1\quad Periodic words and typical geodesics}
 Let $Y=\mathrm{PSL}_2(\mathbb Z)\backslash\HH$ with curvature $-1$, let $g_t$ denote geodesic flow on $T^1Y$, and let $\nu$ be Liouville probability. Put
@@ -161,11 +159,11 @@ It is Lipschitz. Uniqueness of the endpoint limit gives $B(g_t v)=b(t+1)-b(t)$. 
 The inverse has the same volume by reversing the circle direction. We only take powers of one closed monodromy at a time.
 
 \subt{The first Fourier mode}
-Write $d^{-1}\Phi_m^*g_{\WP}=h_m g_{\HH}$, with the real WP metric given by the $L^2$ norm of harmonic Beltrami differentials. Fix $z$ and a hyperbolic unit vector $e$ there. The function $H_e(y)=D_2W(y,z)[e]$ is harmonic in $y$. By symmetry and [M, Theorem 3.4] this is a real pairing with a Bers coordinate. Holomorphic dependence on the opposite complex structure follows separately from [L, §4.5, (10)]. At the diagonal,
+Write $d^{-1}\Phi_m^*g_{\WP}=h_m g_{\HH}$, using the real WP metric $\|\mu\|_{\WP}^2=\int|\mu|^2\,dA_h$ of [L, §4.3]. Fix $z$ and a hyperbolic unit vector $e$ there. The function $H_e(y)=D_2W(y,z)[e]$ is harmonic in $y$. By symmetry and [M, Theorem 3.4] this is a real pairing with a Bers coordinate. Holomorphic dependence on the opposite complex structure follows separately from [L, §4.5, (10)]. At the diagonal,
 \[
  D_1 H_e(z)[e]=-\tfrac12 h_m(z). \tag{3}
 \]
-For the sign and scale, take the same real tangent in each argument. The Bers differential at the origin has magnitude $1/2$ times WP duality [L, Theorem 5.11]. Equivalently, on the disk with density $2/(1-|u|^2)$, Ahlfors--Weill inversion [T, §2.1.3] identifies the reflected Beltrami variation with $-2$ times the harmonic representative dual to the Schwarzian. The real first-variation pairing has coefficient of magnitude one. This fixes the absolute value in (3). Since $D_2 W(z,z)=0$ identically, $D_{12}W[e,e]=-D_{22}W[e,e]$ there, and the diagonal is a minimum [M, Remark 6.7 and proof of Theorem 7.6]. Section 11 compares a different Hessian formula.
+For the sign and scale, take the same real tangent in each argument. The Bers differential at the origin has magnitude $1/2$ times WP duality [L, Theorem 5.11]. Equivalently, on the disk with density $2/(1-|u|^2)$, Ahlfors--Weill inversion [T, §2.1.3] identifies the reflected Beltrami variation with $-2$ times the harmonic representative dual to the Schwarzian. The real first-variation pairing has coefficient of magnitude one. This fixes the absolute value in (3). Since $D_2 W(z,z)=0$ identically, $D_{12}W[e,e]=-D_{22}W[e,e]$ there, and the diagonal is a minimum [M, Remark 6.7 and proof of Theorem 7.6]. Section 11 tests this normalization.
 
 Center a unit disk at $z$ and write $v_\theta=e_1\cos\theta+e_2\sin\theta$ in a hyperbolic orthonormal frame. The backward point at distance $r$ is $-s e^{i\theta}$, $s=\tanh(r/2)$. At the center $\partial_j=2e_j$. Only first harmonics survive, so
 \[
@@ -202,7 +200,7 @@ On the effective modular quotient, [W, §5] gives $\int_Y 2\omega_{\WP}=\pi^2/6$
 \[
  I_m\le\liminf_k T_k/\ell_k\le\limsup_k T_k/\ell_k\le I_m/c_m .
 \]
-First $k$ tends to infinity for fixed $m$, then $m$ tends to infinity. Finally Lévy's theorem [E] and Section 1 give $\ell_k/k\to\pi^2/(6\log 2)$, yielding the proposed mean law.
+Take $k\to\infty$ first and then $m\to\infty$. Put $L_0=\pi^2/(12\log 2)$. Lévy's theorem [E] and §1 give $\ell_k/k\to 2L_0$. Thus $T_k/\ell_k\to V_G/(2L_0)$. The value $\pi/4$ would give $V_G=(\pi/2)L_0$ by a change of units.
 
 \topic{6\quad A cut costs a bounded volume}
 For a positive digit word $w$ of \emph{any} length let $P(w)$ be the open-chain maximum below. For at least two digits this is half the volume of the two-bridge complement with the two exterior digits increased by one. This is the extra crossing at each end of the braid in [G, Appendix A]. Let $P(\varnothing)=0$. Write $v_3,v_8$ for the volumes of a regular ideal tetrahedron and octahedron.
@@ -225,7 +223,7 @@ Insert a flat hinge to obtain the lower bounds. For the upper bounds take maximi
 
 At layer $i$ the new angles mix the old ones with weight $1-\eta_i$ and auxiliary angles with weight $\eta_i$. The auxiliary center is $1$ and the neighboring parameters are $1+(\eta_j/\eta_i-1)(1-b_j)$. For $N$ they lie in $[0,1]$. For $H$ they lie in $[2/3,3/2]$, so their difference has magnitude at most $5/6$. The auxiliary angles are admissible. By concavity, the loss is bounded by the weighted original volumes. The hinge weights sum to at most $5$ and block weights to at most $6$ by the geometric series. The cut hinge has zero final volume. This proves (5) without a parity assumption on the open pieces.
 
-For a Gauss prefix of even length, let $q'_k$ be the denominator after adding one to both exterior digits. Entrywise comparison in the matrix product gives $q_k\le q'_k\le4q_k$. Thus (5) and the proposed law would imply $2P_k/\log q'_k\to\pi$ almost surely. The next section uses a different sampling rule.
+For even prefixes, increasing both exterior digits by one gives $q_k\le q'_k\le4q_k$ by entrywise comparison. Thus $\log q'_k/k\to L_0$ almost surely. By (5), the link volume $2P_k=2T_k+O(1)$ satisfies $2P_k/\log q'_k\to 2V_G/L_0$. The prediction $\pi$ follows from the same conjecture.
 
 \topic{7\quad A uniform numerator at fixed denominator}
 \textbf{Proposed consequence of (5).} Let $p$ be uniform on $1\le p<q$, $\gcd(p,q)=1$, and take the two-bridge link with Schubert fraction $q/p$. Put $U_q$ equal to its complement volume, with value zero in the nonhyperbolic cases. As $q\to\infty$ the argument below gives
@@ -233,7 +231,7 @@ For a Gauss prefix of even length, let $q'_k$ be the denominator after adding on
  \frac{U_q}{\log q}\ \xrightarrow{\ \PP\ }\ \frac{2V_G}{L_0},
  \qquad L_0=\frac{\pi^2}{12\log 2}. \tag{6}
 \]
-The right side equals $\pi$ if Sections 1--5 hold. The reduction to $V_G$ is independent of the exact-value argument. Sampling is over reduced numerators, with multiplicities if different fractions give equivalent links.
+The right side equals $\pi$ under the conjecture. The reduction to $V_G$ is independent of the exact-value argument. Sampling is over reduced numerators, with multiplicities if different fractions give equivalent links.
 
 \subt{A deterministic sliding-window estimate}
 Let $w$ have $n\ge m$ digits. Partition it into disjoint windows of length $m$ and two possible shorter end pieces. Average (5) over the $m$ possible starting offsets. Each complete window occurs once. With $D=v_3+v_8$,
@@ -302,6 +300,7 @@ Take blocks of length $l=\lfloor n^{2/3}\rfloor$ with gaps $g=\lceil20\log n\rce
 For independent blocks of lengths $l_i$, total variance is $\sigma^2\sum l_i+O(\sum\sqrt{l_i})=n\sigma^2+o(n)$. The Lyapunov ratio is $O(\sum l_i^2/n^2)=O(l/n)\to0$. The scalar CLT transfers by the two errors above. Polarization and Cramér--Wold give the joint result. For even $n$, (5) changes the centered sum by $O(1)$ and its variance by $O(\sqrt n)$ on replacing $P$ by $T$.
 
 \clearpage\endgroup
+\begingroup\linespread{1.06}\selectfont\setlength{\parskip}{5pt}
 \subsection{10\quad Numerical checks and review priorities}
 \subt{Replication with the archived solver}
 I built the unmodified \texttt{gauss\_volume.c} from [K] with GCC, using \texttt{-O3 -march=native} and linking \texttt{-lm}. The following values come from rerunning the solver. They check reproducibility and share its implementation.
@@ -319,7 +318,11 @@ I built the unmodified \texttt{gauss\_volume.c} from [K] with GCC, using \texttt
 \end{tabular*}
 \end{center}
 
-The published 56-million-block sensitivity table [K] spans $1.86385127$ to $1.86385947$ across its seven-digit variants. Its width is $8.20\cdot10^{-6}$. The proposed value is $1.863858400129\ldots$. The range is dependent on method and sample, with no confidence level attached. If the cap bias really were $c/A^3$, the observed difference of $1.1\cdot10^{-6}$ between caps 250 and 1000 would imply a remaining bias of about $1.75\cdot10^{-8}$ at 1000. This extrapolation supplies no rigorous bound.
+For windows of seven digits, the eight rows of the \href{https://github.com/Softici-cz/hyperbolic-volume/blob/24072d0022d057424e3725c50d77fec01c74e78b/experiments/issue-17-entropy-volume/gauss/sensitivity.txt}{56-million-block sensitivity analysis} range from $1.86385127$ to $1.86385947$. The proposed value is $1.863858400129\ldots$. The span $8.20\cdot10^{-6}$ is $12.6$ times the baseline jackknife standard error $6.53\cdot10^{-7}$, conditional on the weights. Method choice dominates this error estimate. These rows share data. Their range supports agreement to about six significant digits and carries no confidence level.
+
+In the separate \href{https://github.com/Softici-cz/hyperbolic-volume/blob/24072d0022d057424e3725c50d77fec01c74e78b/experiments/issue-17-entropy-volume/gauss/README.md}{1.8-million-block check}, the three-digit estimate $1.86372188$ falls $2.86$ of its own standard errors ($4.78\cdot10^{-5}$) below the conjecture. Seeds, thresholds and sample size all changed. Pooling the original data at the same thresholds gives $1.86385708$.
+
+If cap bias scales as $c/A^3$, the difference $1.1\cdot10^{-6}$ between caps 250 and 1000 suggests $1.75\cdot10^{-8}$ remaining at 1000. This extrapolation supplies no rigorous bound.
 
 \subt{A small held-out check of the control variate}
 Run \texttt{./gv var 500000 1000 617} and repeat with seed \texttt{618}. Use only the first row, 1,000 windows of 500 digits per run. Write $X$ for window volume and $Y=\sum_i -2\log y_i$. For the ideal stationary recursion $\EE Y/500=\pi^2/(6\log 2)$. The code caps the state digit at $10^9$ and the volume digit at 1000, so exact centering of the implemented process needs a separate check.
@@ -333,37 +336,35 @@ On seed 618 the sample variance divided by 500 changes from $0.73484927$ to
 That is a $65.0\%$ reduction in window variance. Centering $Y$ leaves this comparison unchanged. The variance of $X-\beta Y$ measures the corrected estimator. The original bundle variance still concerns $X$.
 
 \subt{Independent implementation and remaining checks}
-The \href{https://github.com/Softici-cz/hyperbolic-volume/tree/main/verification/issue-1}{verification scripts} compare $2P$ with nine SnapPy examples. For $p/q'=[0;a_1+1,\ldots,a_k+1]$ use the numerator closure of $q'/p$. Swapping that slope gives determinant $p$. In particular $(1,1)$ must give determinant $5$ and volume $2v_3$.
+The \href{https://github.com/Softici-cz/hyperbolic-volume/tree/24072d0022d057424e3725c50d77fec01c74e78b/verification/issue-1}{verification scripts} compare $2P$ with nine SnapPy examples. For $p/q'=[0;a_1+1,\ldots,a_k+1]$ use the numerator closure of $q'/p$. Swapping that slope gives determinant $p$. In particular $(1,1)$ must give determinant $5$ and volume $2v_3$.
 For a numerical follow-up, pair samples for $(p_{m+2}-p_m)/2$. Bounded defect alone permits oscillatory boundary terms. For instance $a_{2j}=2jV-c_j$, with $c_j$ alternating between 1 and 2, is superadditive with defect at most 3 on even lengths and has oscillating differences.
 
-\topic{11\quad Checking the factor of two}
-The \href{https://github.com/Softici-cz/hyperbolic-volume/issues/1}{review} flagged the $1/8$ in [R, Remark 14 in the linked version]. A more explicit comparison is [J, Proposition 7.1]. This section identifies the step requiring a specialist check. Sections 1--5 use the first variation and the Bers differential directly.
+\clearpage\endgroup
+\begingroup\linespread{1.075}\selectfont\setlength{\parskip}{5.5pt}
+\subsection{11\quad The slice Hessian in one convention}
+The companion note \emph{The slice Hessian of renormalized volume} expands the two tests below. The comparison with [J] and [R] remains open in \href{https://github.com/Softici-cz/hyperbolic-volume/issues/3}{issue \#3}. All Hessians here are real second derivatives.
 
-\subt{Write both norms in one coordinate}
-Put $h=\rho^2|dz|^2$. A real tangent with harmonic Beltrami differential $\mu=a+ib$ has trace-free representative $u$ obtained from $\rho^2|dz+t\mu\,d\bar z|^2$ at $t=0$. In an orthonormal frame,
+\subt{What equation (3) predicts}
+On a closed surface of curvature $-1$, put $h=\rho^2|dz|^2$ and $B(\mu)=\int|\mu|^2\,dA_h$ as in [L, §4.3]. For $\mu=a+ib$ harmonic, differentiate $\rho^2|dz+t\mu\,d\bar z|^2$ to obtain $u$. In an orthonormal frame,
 \[
- h^{-1}u=2\begin{pmatrix}a&b\\b&-a\end{pmatrix},\qquad
- \|u\|_{\rm tr}^2=\int\mathrm{tr}((h^{-1}u)^2)\,dA_h
- =8\int|\mu|^2\,dA_h.
+ h^{-1}u=2\begin{pmatrix}a&b\\ b&-a\end{pmatrix},\qquad
+ \|u\|_{\rm tr}^2=\int\mathrm{tr}((h^{-1}u)^2)\,dA_h=8B(\mu),\qquad \mathcal N=2B(\mu).
 \]
-Write $\|\mu\|_{\WP}^2$ for the last integral without the factor eight. The slice Hessian corresponding to (3) is $+\tfrac12\|\mu\|_{\WP}^2=\tfrac1{16}\|u\|_{\rm tr}^2$. Reading the $1/8$ of [J] with the trace pairing in its §2 would instead give $\|\mu\|_{\WP}^2$. The two coefficients differ by a factor of two in these coordinates.
+Here $\mathcal N$ denotes the alternative squared norm. For $u=d\Phi_m(e)$ in this gauge, $h_m(z)=B(\mu)/d$. Since $D_2W(z,z)=0$ along the diagonal, $D_{22}W[e,e]=-D_{12}W[e,e]$. Undo the division by $d$ in $W$ to obtain the prediction for renormalized volume $F$,
+\[
+ \mathrm{Hess}_{\rm slice} F[u,u]=d\,D_{22}W[e,e]=\tfrac12B(\mu)=\tfrac14\mathcal N=\tfrac1{16}\|u\|_{\rm tr}^2 .
+\]
+On a slice $(u,0)$ the difference of the end tangents is $u$. The path with tangent $(u,-u)$ gives $2u$, quadrupling the squared difference. Interchanging the ends preserves the slice value.
 
-\subt{A specific calculation to check}
-In the proof of [J, Proposition 7.1], put $A=h^{-1}k$ with $\mathrm{tr}\,A=0$. The opposite representative is $h_s=h((I+2sA)\,\cdot,(I+2sA)\,\cdot)$, with $\dot h_0=4k$. Thus in dimension two, for small $s$,
+\subt{First and second variations in [J]}
+Keep the positive end fixed and put $h_{2,+}=h/2+sk$ with $k$ trace-free and divergence-free. The opposite raw metric is $h_s=h((I+2sA)\,\cdot,(I+2sA)\,\cdot)$, $A=h^{-1}k$. Its tangent $u=4k$ survives uniformization. For any such test tensor $v$, [J, (63)] then gives
 \[
- dA_{h_s}=\det(I+2sA)dA_h=(1-2s^2\mathrm{tr}(A^2))\,dA_h .
+ D^2_{+-}F[v,u]=-\tfrac14\langle v,k\rangle_{\rm tr}=-\tfrac1{16}\langle v,u\rangle_{\rm tr}.
 \]
-If $e^{2\omega_s}h_s$ is the hyperbolic representative and $\omega_s=s^2\alpha/2+o(s^2)$ as in [J], Gauss--Bonnet fixes its area. Comparing the second-order terms gives
-\[
-  0=\int(\alpha-2\mathrm{tr}(A^2))\,dA_h,\qquad
-  \int\alpha\,dA_h=2\|k\|_{\rm tr}^2.
-\]
-The corresponding line in [J, p.~44] has coefficient $4$. With the coefficient $2$ above, the conformal term in that proof has leading contribution
-\[
- -\tfrac14\int (-2)\,\tfrac{s^2}2\alpha\,dA_h
- =\tfrac{s^2}2\|k\|_{\rm tr}^2.
-\]
-The unrescaled volume has zero second derivative there. This would give $\|k\|_{\rm tr}^2$ as the second derivative in direction $4k$, in agreement with (3). A referee should check the tensor identification and the conformal expansion together before drawing a conclusion.
+Also $\det(I+2sA)=1-2s^2\mathrm{tr}(A^2)$. Fixed area of $e^{2\omega_s}h_s$, with $\omega_s=s^2\alpha/2+o(s^2)$, gives $\int\alpha\,dA_h=2\|k\|_{\rm tr}^2$. Page 44 of [J] gives $4$ here. Using the full trace pairing of §2 throughout leaves a factor of two between this calculation and Proposition 7.1.
+
+\subt{What the coefficient in [R] requires}
+The two-end calculation in the companion note uses [R, (4), (21)] at curvature $-4$, then expresses the tangents at curvature $-1$. It predicts $\|u_+-u_-\|_{\rm tr}^2/16$. For the $1/8$ in Remark 14 to agree, the squared norm there would have to be half the full trace norm squared, i.e. $4B(\mu)$ on a slice. That identification still needs verification.
 
 \subt{A consistency check independent of simulation}
 For even $k$, [G, Theorem B.1] gives $v_3\le T_k/k<v_8$. Put $V_*=\pi^3/(24\log2)$. Then
@@ -373,16 +374,16 @@ For even $k$, [G, Theorem B.1] gives $v_3\le T_k/k<v_8$. Put $V_*=\pi^3/(24\log2
 \]
 If every other step is kept fixed, doubling or halving the proposed coefficient would violate a geometric bound. This check alone does not determine $V_G$.
 
-\clearpage
+\clearpage\endgroup
 \linespread{1.01}\small
 \setlength{\parskip}{4pt}
 \subsection{Sources and scope}
 \textit{Theorem and section numbers refer to the linked versions.}
 \subt{Renormalized volume, covers and dynamics}
 \paper{M}{https://arxiv.org/pdf/2108.06059}{H. Masai, \emph{Compactification and distance on Teichmüller space via renormalized volume}.} Theorem 3.4, Corollary 4.7, Proposition 6.18 and Theorem 7.6. We use these for closed surfaces only.
-\paper{L}{https://brice.loustau.eu/ressources/BiLagrangian.pdf}{B. Loustau and A. Sanders, \emph{Bi-Lagrangian structures and Teichmüller theory}.} §4.5, (10) and Theorem 5.11 on the Bers embedding.
-\paper{J}{https://www.imar.ro/~sergium/fisiere/renormvolume.pdf}{C. Guillarmou, S. Moroianu and J.-M. Schlenker, \emph{The renormalized volume and uniformisation of conformal structures}.} §2 and Proposition 7.1, pp. 43--44.
-\paper{R}{https://www.imar.ro/~sergium/fisiere/hessian.pdf}{S. Moroianu, \emph{Convexity of the renormalized volume of hyperbolic 3-manifolds}.} Remark 14, pp. 12--13 (Remark 15 in arXiv:1503.07981).
+\paper{L}{https://brice.loustau.eu/ressources/BiLagrangian.pdf}{B. Loustau and A. Sanders, \emph{Bi-Lagrangian structures and Teichmüller theory}.} §§4.3, 4.5, (10) and Theorem 5.11.
+\paper{J}{https://www.imar.ro/~sergium/fisiere/renormvolume.pdf}{C. Guillarmou, S. Moroianu and J.-M. Schlenker, \emph{The renormalized volume and uniformisation of conformal structures}.} §2, (63) and Proposition 7.1, pp. 43--44.
+\paper{R}{https://www.imar.ro/~sergium/fisiere/hessian.pdf}{S. Moroianu, \emph{Convexity of the renormalized volume of hyperbolic 3-manifolds}.} (4), (21), Lemmas 12--13 and Remark 14 (Remark 15 in arXiv:1503.07981).
 \paper{T}{https://www.math.stonybrook.edu/~mlyubich/Archive/Geometry/Teichmuller\%20Space/Leon1.pdf}{L. A. Takhtajan and L.-P. Teo, \emph{Weil-Petersson metric on the universal Teichmüller space I}.} §2.1.3, equation (2.4) and the inverse formula.
 \paper{W}{https://www.math.umd.edu/~swolpert/preprints/Cusps.pdf}{S. A. Wolpert, \emph{Cusps and the family hyperbolic metric}.} §5 explains the two normalizations of the WP form and the generic elliptic stabilizer.
 \paper{F}{https://arxiv.org/abs/math/0612138}{D. Futer, E. Kalfagianni and J. S. Purcell, \emph{Dehn filling, volume, and the Jones polynomial}.} Theorem 1.1 on simultaneous fillings.
