@@ -1,0 +1,13 @@
+n=14 gamma_n=0.67301114011621
+n=15 gamma_n=0.67301110923051
+n=16 gamma_n=0.67301111789900
+n=17 gamma_n=0.67301111546607
+n=18 gamma_n=0.67301111614890
+n=19 gamma_n=0.67301111595726
+n=20 gamma_n=0.67301111601105
+n=21 gamma_n=0.67301111599595
+n=22 gamma_n=0.67301111600019
+n=23 gamma_n=0.67301111599900
+n=24 gamma_n=0.67301111599933
+gamma ~ 0.673011115999  (log phi=0.481212 pro same jednicky, log(1+sqrt2)=0.881374 pro same dvojky)
+determinantova hustota 2*pi*gamma/1.5 = 2.8191023704  vs  objemova D* = 1.8577831757 ; pomer vol/(2pi log det) -> 0.658998
