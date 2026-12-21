@@ -118,10 +118,10 @@ Read sequences and signs as text when opening CSV files. The decimal separator i
 ## File checksums
 
 ```text
-18971f4c8f66bffc9051ccbeccc17ae2435d3044bd837b142f97995fe686fdd0  minimum-correlation-order.md
+247ca78bc1e68430ff11eb552dbc8a2a007a797b0b0ab1d6b61f17de1261dfd2  minimum-correlation-order.md
 9ff3c489180ce96dad575273c1dc6e8a2a4a57e45827881899391c00da8478c3  entropy-and-volume.pdf
-41e547ec31da53805c85164fbfbecaf6fb5f01d2b1eab42aeab5b8fdf6c982cc  Minimalni-rad-korelace.md
+9f683ecfed26449050c64e73e6e92c6dadda37051560ca3d17e77e20a8ca25c4  Minimalni-rad-korelace.md
 d2475b4885daf359766a5eb05bcf09cc177945ae509b7a7953248729b09f6247  Entropie-a-objem.pdf
-fd58f4e9d59c09fe6ee0a94ed954c223d16f75e7b6ddf88fb805b16cdc192ecf  Minimalni-rad-korelace-data.zip
+dc62bed074eb4bc29bd00a1768b333fcae39b33cd31a5a36c9c8708a17b58cae  Minimalni-rad-korelace-data.zip
 4909f540f0f736c3e6d6d967e19fde75dd54588531f02e7164bf2790f70dd056  Entropie-a-objem-data.zip
 ```

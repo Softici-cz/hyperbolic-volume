@@ -27,7 +27,7 @@ Pro sudé $k$ vezmeme prvních $k$ cifer řetězového zlomku a krajní dvě cif
 $$
 V_G = \frac{\pi^3}{24\ln 2}
 \qquad\Longleftrightarrow\qquad
-\mathrm{vol}(S^3 \setminus K_k) \sim \pi\,\ln q'_k.
+\mathrm{vol}(S^3 \setminus K_k) \sim \pi \ln q'_k.
 $$
 
 Obě tvrzení zůstávají otevřená. Rovnoměrná volba čitatele při pevném jmenovateli dává jiné rozdělení.

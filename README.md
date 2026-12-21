@@ -26,7 +26,7 @@ For the Gauss model, form the two-bridge link $K_k$ by increasing the first and 
 $$
 V_G = \frac{\pi^3}{24\ln 2}
 \qquad\Longleftrightarrow\qquad
-\mathrm{vol}(S^3 \setminus K_k) \sim \pi\,\ln q'_k.
+\mathrm{vol}(S^3 \setminus K_k) \sim \pi \ln q'_k.
 $$
 
 Both statements remain open. Drawing a numerator uniformly at a fixed denominator gives a different sampling rule.

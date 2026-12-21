@@ -28,12 +28,12 @@ kde $v_3$ a $v_8$ jsou objemy pravidelného ideálního čtyřstěnu a osmistěn
 
 Použijeme [Guéritaudovu a Futerovu parametrizaci](https://msp.org/gt/2006/10-3/gt-v10-n3-p01-s.pdf), tabulku 1, §6 a dodatek A. Každý blok začíná vrstvou $H$ a pokračuje $a_j-1$ vrstvami $N$. Parametry vrstev i úhly dělíme $\pi/2$. Pro trojici po sobě jdoucích parametrů $(u,v,w)$ v $[0,1]$ mají úhly prostřední vrstvy až na pořadí tvar
 
-$$
+```math
 \begin{aligned}
 H &: (u+v-w,\ w+v-u,\ 2-2v),\\
 N &: (u+w,\ 2v-u-w,\ 2-2v).
 \end{aligned}
-$$
+```
 
 Přípustnost znamená nezápornost. Objem vrstvy je nezáporná konkávní funkce jejích úhlů spojitá až na hranici. Cyklické maximum součtu je $T_k$. Po vynechání vrstvy $H$ v místě řezu a zafixování jejího parametru na 1 na obou koncích je maximum $P_k$. Vynechanou vrstvu lze vložit zpět jako plochou, protože $|u-w|\le 1$. Totéž platí při několika řezech.
 
@@ -74,7 +74,7 @@ Průnik těchto tvrzení přes sudá $m$ má stále plnou míru. Šířka determ
 
 ## Co znamená hypotéza s číslem π
 
-Označme $q_k$ jmenovatel $[0;a_1,\ldots,a_k]$ a $\lambda$ větší vlastní číslo monodromie. Pro $M(a)=\left(\begin{smallmatrix}a&1\\1&0\end{smallmatrix}\right)$ platí $M(a)M(b)=L^a R^b$. Levý horní prvek součinu je $q_k$ a ostatní prvky jej nepřesahují. Proto $q_k\le\lambda\le 2q_k$. Zvýšením obou krajních cifer o jednu se jmenovatel změní na $q'_k\in[q_k,4q_k]$, protože každý měněný faktor vzroste po složkách nejvýše dvojnásobně. Z [Lévyho věty, tvrzení 4.2.1](https://webspace.science.uu.nl/~kraai101/LectureNotesMM-2.pdf#page=70) tedy plyne
+Označme $q_k$ jmenovatel $[0;a_1,\ldots,a_k]$ a $\lambda$ větší vlastní číslo monodromie. Pro $`M(a)=\left(\begin{smallmatrix}a&1\\1&0\end{smallmatrix}\right)`$ platí $M(a)M(b)=L^a R^b$. Levý horní prvek součinu je $q_k$ a ostatní prvky jej nepřesahují. Proto $q_k\le\lambda\le 2q_k$. Zvýšením obou krajních cifer o jednu se jmenovatel změní na $q'_k\in[q_k,4q_k]$, protože každý měněný faktor vzroste po složkách nejvýše dvojnásobně. Z [Lévyho věty, tvrzení 4.2.1](https://webspace.science.uu.nl/~kraai101/LectureNotesMM-2.pdf#page=70) tedy plyne
 
 $$
 \frac{\log \lambda}{k},\quad\frac{\log q_k}{k},\quad\frac{\log q'_k}{k}

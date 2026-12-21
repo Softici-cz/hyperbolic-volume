@@ -8,28 +8,28 @@ Pracovní matematická poznámka o entropii a objemu · 18. prosince 2026
 
 ## 1. Co se měří
 
-Nechť délky $a_i\in\{1,2\}$ kódují znaménka $x_i=2a_i-3$. Pro konečná slova délky $n$ je výchozí mírou $\nu$ rovnoměrné rozdělení všech $2^n$ slov. Všechny pozice jsou očíslovány od nuly. Pro měřenou veličinu $D$ definujme
+Nechť délky $`a_i\in\{1,2\}`$ kódují znaménka $x_i=2a_i-3$. Pro konečná slova délky $n$ je výchozí mírou $\nu$ rovnoměrné rozdělení všech $2^n$ slov. Všechny pozice jsou očíslovány od nuly. Pro měřenou veličinu $D$ definujme
 
-$$
+```math
 f_n(x)=\frac{1}{n}\sum_{j=0}^{n-1}D(\sigma^j x),\qquad
 h_n=f_n-\mathbb E_\nu[f_n\mid M],\qquad M=\#\{i:x_i=1\}.
-$$
+```
 
 Zde $\sigma$ cyklicky posouvá vstup. Průměr odstraňuje privilegované místo začátku. Podmíněné centrování odebere každou závislost vysvětlitelnou pouhým počtem dvojek. Pro každý počet dvojek má nové pozorování nulovou střední hodnotu. Pokud má aplikace fyzikálně významný začátek nebo má detekovat změnu četností, je nutno volbu změnit.
 
 Pro množinu různých pozic $A$ položme $\chi_A(x)=\prod_{i\in A}x_i$ a $\widehat h_n(A)=\mathbb E_\nu[h_n\chi_A]$. Z ortonormality Walshových charakterů dostaneme
 
-$$
+```math
 \mathcal S_{r,n}=\left(\sum_{|A|=r}\widehat h_n(A)^2\right)^{1/2},
 \qquad
 r_{\star,n}=\min\{r\ge 1:\mathcal S_{r,n}>0\},\qquad \min\varnothing=\infty.
-$$
+```
 
 Závislost na rodině, pozorované veličině, kódování i referenční míře je součástí definice. Standardní složkou je Fourierova váha daného stupně [1]. Aby se v klasifikaci neztratila intenzita, uvádím i podíl $\mathcal S_{r,n}^2/\mathrm{Var}_\nu(h_n)$, pokud je jmenovatel kladný. Součet podílů je 1.
 
 **První řád mizí přesně.** Cyklická invariance dává stejnou hodnotu všech koeficientů stupně 1. Jejich součet je $\mathbb E[h_n(2M-n)]=0$. Bez těchto úprav by první řád mohl měřit četnost symbolu nebo polohu konce slova.
 
-**Proč jde o detekci.** Označme $P_r$ ortogonální projekci do stupně $r$. Permutační průměr $Qf=\mathbb E[f\mid M]$ zachovává stupeň, takže $P_r Q=QP_r$. Je-li $g=P_r h_n\ne0$, pak pro dost malé $t>0$ jsou $1\pm tg$ hustoty pravděpodobnostních měr vůči $\nu$. Zachovávají celé rozdělení $M$ a mění jen momenty řádu $r$. Rozdíl ve středních hodnotách $f_n$ je přesně $2t\|g\|_2^2$. Obráceně, má-li rozdíl dvou takových hustot nulové součinové momenty mimo řád $r$, leží ve stupni $r$ a je kolmý na všechny funkce $M$. Když $\mathcal S_{r,n}=0$, žádný takový rozdíl se ve střední hodnotě neprojeví. Používáme součinové momenty na různých pozicích, nikoli soubor všech kumulantů.
+**Proč jde o detekci.** Označme $P_r$ ortogonální projekci do stupně $r$. Permutační průměr $Qf=\mathbb E[f\mid M]$ zachovává stupeň, takže $P_r Q=QP_r$. Je-li $g=P_r h_n\ne0$, pak pro dost malé $t>0$ jsou $1\pm tg$ hustoty pravděpodobnostních měr vůči $\nu$. Zachovávají celé rozdělení $M$ a mění jen momenty řádu $r$. Rozdíl ve středních hodnotách $f_n$ je přesně $`2t\|g\|_2^2`$. Obráceně, má-li rozdíl dvou takových hustot nulové součinové momenty mimo řád $r$, leží ve stupni $r$ a je kolmý na všechny funkce $M$. Když $\mathcal S_{r,n}=0$, žádný takový rozdíl se ve střední hodnotě neprojeví. Používáme součinové momenty na různých pozicích, nikoli soubor všech kumulantů.
 
 ## 2. Experiment na všech slovech délky 12
 
@@ -74,11 +74,11 @@ Pro úplnost popíšu řez. Po dělení parametrů hodnotou $\pi/2$ nechť $b$ j
 
 Na švech je vrstva plochá a řetězce se oddělí. Jak $T_{m+n}$, tak $T_m+T_n$ leží mezi $P_m+P_n$ a $P_m+P_n+26v_3$. Pro libovolné dva sudé úseky tedy
 
-$$
+```math
 |H_{m+n}-H_m-H_n|\le B,\qquad B=\tfrac43\,26v_3.
-$$
+```
 
-**Proč škálovat odmocninou.** Pro pevné $r\ge2$ položme $p_n=\|P_r H_n\|_2$. Ortonormalita a disjunktnost úseků dávají
+**Proč škálovat odmocninou.** Pro pevné $r\ge2$ položme $`p_n=\|P_r H_n\|_2`$. Ortonormalita a disjunktnost úseků dávají
 
 $$
 |p_{m+n}-\sqrt{p_m^2+p_n^2}|\le B.
@@ -88,25 +88,25 @@ Proto $p_{2^jn}/\sqrt{2^jn}$ konverguje se součtem chyb nejvýše $B/((\sqrt2-1
 
 Permutační průměr nerozhoduje o této limitě. Jednotkový symetrický vektor ve stupni $r$ je $e_{r,n}=\binom nr^{-1/2}\sum_{|A|=r}\chi_A$. Pro $b_n=\langle H_n,e_{r,n}\rangle$ dostáváme
 
-$$
+```math
 |b_{m+n}|\le B+\sqrt{\frac{\binom mr}{\binom{m+n}r}}\,|b_m|
 +\sqrt{\frac{\binom nr}{\binom{m+n}r}}\,|b_n|.
-$$
+```
 
 Pro délku menší než $r$ se příspěvek bere jako nula. Součet obou násobitelů je nejvýše 1, neboť každý je nanejvýš podíl délky příslušné části na celku. Rozštěpení na dvě téměř stejné sudé části dává $b_n=O(\log n)$, tedy $b_n/\sqrt n\to0$.
 
-Nakonec lze přejít z $H_n/n$ ke skutečnému objemu na křížení. Položme $A_n=H_n/n$, $s=\sum_i a_i$ a $u_n=(s+c_0)/(3n/2)$ s $c_0=0$ pro B3 a $c_0=2$ pro R. Po cyklickém průměru máme $f_n=A_n/u_n+O(1/n)$ rovnoměrně ve slovech, protože $T_n$ je cyklicky invariantní. Stejný argument jako pro $p_n$, nyní pro projekci na všechny nekonstantní funkce, dává $\mathrm{Var}(A_n)=O(1/n)$. Z omezenosti $A_n$ plyne $\|A_n-\mathbb E A_n\|_4=O(n^{-1/4})$. Binomické četnosti a dolní mez $u_n\ge2/3$ dávají $\|1/u_n-1\|_4=O(n^{-1/2})$. Součin má tedy normu $L^2$ řádu nejvýše $O(n^{-3/4})$. Zbývající člen $\mathbb E[A_n]\,(1/u_n-1)$ odstraní podmíněné centrování přesně. Tím pro obě rodiny a $r\ge2$ dostaneme společnou, dobře určenou limitu
+Nakonec lze přejít z $H_n/n$ ke skutečnému objemu na křížení. Položme $A_n=H_n/n$, $s=\sum_i a_i$ a $u_n=(s+c_0)/(3n/2)$ s $c_0=0$ pro B3 a $c_0=2$ pro R. Po cyklickém průměru máme $f_n=A_n/u_n+O(1/n)$ rovnoměrně ve slovech, protože $T_n$ je cyklicky invariantní. Stejný argument jako pro $p_n$, nyní pro projekci na všechny nekonstantní funkce, dává $\mathrm{Var}(A_n)=O(1/n)$. Z omezenosti $A_n$ plyne $`\|A_n-\mathbb E A_n\|_4=O(n^{-1/4})`$. Binomické četnosti a dolní mez $u_n\ge2/3$ dávají $`\|1/u_n-1\|_4=O(n^{-1/2})`$. Součin má tedy normu $L^2$ řádu nejvýše $O(n^{-3/4})$. Zbývající člen $`\mathbb E[A_n]\,(1/u_n-1)`$ odstraní podmíněné centrování přesně. Tím pro obě rodiny a $r\ge2$ dostaneme společnou, dobře určenou limitu
 
-$$
+```math
 \boxed{\mathcal S_r^\infty=\lim_{n\to\infty,\ n\ {\rm sudé}}
 \sqrt n\,\mathcal S_{r,n}=\lim_{n\to\infty,\ n\ {\rm sudé}}\frac{p_n}{\sqrt n}.}
-$$
+```
 
 Pro jiné rodiny není existence této limity v této poznámce dokázána. Vyžadovala by další argument nebo jiné škálování.
 
 ## 4. Jak prokázat nenulovou limitní citlivost
 
-Pro pevný vzor $A\subseteq\{0,\dots,d\}$ obsahující $0,d$ a $r=|A|\ge2$ má vstup délky $n>d$ pravděpodobnost
+Pro pevný vzor $`A\subseteq\{0,\dots,d\}`$ obsahující $0,d$ a $r=|A|\ge2$ má vstup délky $n>d$ pravděpodobnost
 
 $$
 p_t(x)=2^{-n}\prod_{j=0}^{n-d-1}(1+t\chi_{j+A}(x)),\qquad |t|<1.
@@ -122,11 +122,11 @@ K_A=D'(0)=\lim_n\frac{1}{n}\mathbb E_\nu[H_n Z_{A,n}],
 \qquad |K_A|\le\mathcal S_r^\infty.
 $$
 
-Poslední krok používá $\|Z_{A,n}\|_2=\sqrt{n-d}$. Chyba od délky $N$ k limitě je nejvýše $B/((\sqrt2-1)\sqrt N)$. V nule lze použít i všechna sudá $n$, protože odhad je jednotný ve výchozí délce. Limitní normalizace souhlasí s objemem na křížení, neboť stacionární řetězec s kladnými přechody je ergodický, původní četnosti mají střední délku $3/2$ a objemy jsou lineárně omezené.
+Poslední krok používá $`\|Z_{A,n}\|_2=\sqrt{n-d}`$. Chyba od délky $N$ k limitě je nejvýše $B/((\sqrt2-1)\sqrt N)$. V nule lze použít i všechna sudá $n$, protože odhad je jednotný ve výchozí délce. Limitní normalizace souhlasí s objemem na křížení, neboť stacionární řetězec s kladnými přechody je ergodický, původní četnosti mají střední délku $3/2$ a objemy jsou lineárně omezené.
 
 ### Kontrola lokální aproximace
 
-Podle tabulky 1 v [2] pro sousední parametry $(u,v,w)$ volíme $x=u+v-w$ v předělu a $x=u+w$ uvnitř dvojky. Dále $y=2v-x$ a $z=\pi-2v$. Objem vrstvy je součet tří Lobačevského funkcí $\Lambda(q)=\mathrm{Im}\,\mathrm{Li}_2(e^{2iq})/2$. Pro lokální volbu parametrů označme $F$ součet objemů a $g$ jeho gradient. Ověřujeme kladnost úhlů a $3\sin x\sin y>1$. Záporný hessián vrstvy má determinant 1, takže kvadratická forma ve změnách úhlů má dolní mez $4\sin x\sin y\,(dv)^2/\sin z$. Na úsečce k optimu v čase $s$ jsou oba siny v čitateli alespoň $(1-s)$ násobkem výchozích hodnot. Taylorův zbytek s vahou $1-s$ proto omezuje ztrátu vůči tečně zdola hodnotou $(dv)^2/3$. Maximalizací této kvadratické horní meze získáme $0\le T-F\le3\sum_i g_i^2/4$.
+Podle tabulky 1 v [2] pro sousední parametry $(u,v,w)$ volíme $x=u+v-w$ v předělu a $x=u+w$ uvnitř dvojky. Dále $y=2v-x$ a $z=\pi-2v$. Objem vrstvy je součet tří Lobačevského funkcí $`\Lambda(q)=\mathrm{Im}\,\mathrm{Li}_2(e^{2iq})/2`$. Pro lokální volbu parametrů označme $F$ součet objemů a $g$ jeho gradient. Ověřujeme kladnost úhlů a $3\sin x\sin y>1$. Záporný hessián vrstvy má determinant 1, takže kvadratická forma ve změnách úhlů má dolní mez $`4\sin x\sin y\,(dv)^2/\sin z`$. Na úsečce k optimu v čase $s$ jsou oba siny v čitateli alespoň $(1-s)$ násobkem výchozích hodnot. Taylorův zbytek s vahou $1-s$ proto omezuje ztrátu vůči tečně zdola hodnotou $(dv)^2/3$. Maximalizací této kvadratické horní meze získáme $0\le T-F\le3\sum_i g_i^2/4$.
 
 Pro poloměr 9 tabulky parametrů potřebujeme $m=22$ vstupních bloků na lokální příspěvek. Skript `response.py` ověřuje v aritmetice Arb tabulkové hodnoty na všech $2^{22}$ oknech. Po přenásobení faktorem $4/3$ je chyba omezená součtem nezáporných lokálních členů $e_i$ z druhých mocnin gradientu, jejichž střední hodnota je nejvýše $\epsilon=3{,}252\cdot10^{-9}$. Zaokrouhlení samotného $F$ se ošetřuje zvlášť.
 

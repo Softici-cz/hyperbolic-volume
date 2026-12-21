@@ -28,12 +28,12 @@ where $v_3$ and $v_8$ are the volumes of the regular ideal tetrahedron and octah
 
 We use [Guéritaud's parameterization and Futer's appendix](https://msp.org/gt/2006/10-3/gt-v10-n3-p01-s.pdf), in particular Table 1, §6 and Appendix A. Each block starts with a hinge layer $H$ followed by $a_j-1$ non-hinge layers $N$. Divide both layer parameters and angles by $\pi/2$. For three consecutive parameters $(u,v,w)$ in $[0,1]$, the angles of the middle layer are, up to permutation,
 
-$$
+```math
 \begin{aligned}
 H &: (u+v-w,\ w+v-u,\ 2-2v),\\
 N &: (u+w,\ 2v-u-w,\ 2-2v).
 \end{aligned}
-$$
+```
 
 Admissibility means that all angles are nonnegative. The volume of a layer is a nonnegative concave function of its angles, continuous up to the boundary. The maximum of the sum on a cycle is $T_k$. Removing the hinge at a cut and fixing its parameter at 1 on both ends gives the open-chain maximum $P_k$. The missing layer can be reinserted as a flat layer since $|u-w|\le1$. This construction also works for several cuts.
 
@@ -78,7 +78,7 @@ The intersection of these full-measure events over even $m$ still has full measu
 
 ## What the conjecture involving π means
 
-Let $q_k$ be the denominator of $[0;a_1,\ldots,a_k]$ and $\lambda$ the larger eigenvalue of the monodromy. With $M(a)=\left(\begin{smallmatrix}a&1\\1&0\end{smallmatrix}\right)$ we have $M(a)M(b)=L^a R^b$. The upper left entry of the product is $q_k$ and dominates all other entries. Hence $q_k\le\lambda\le2q_k$. Increasing each end digit by one gives a denominator $q'_k\in[q_k,4q_k]$, since each modified factor grows entrywise by at most a factor of two. It follows from [Lévy's theorem, Proposition 4.2.1](https://webspace.science.uu.nl/~kraai101/LectureNotesMM-2.pdf#page=70) that
+Let $q_k$ be the denominator of $[0;a_1,\ldots,a_k]$ and $\lambda$ the larger eigenvalue of the monodromy. With $`M(a)=\left(\begin{smallmatrix}a&1\\1&0\end{smallmatrix}\right)`$ we have $M(a)M(b)=L^a R^b$. The upper left entry of the product is $q_k$ and dominates all other entries. Hence $q_k\le\lambda\le2q_k$. Increasing each end digit by one gives a denominator $q'_k\in[q_k,4q_k]$, since each modified factor grows entrywise by at most a factor of two. It follows from [Lévy's theorem, Proposition 4.2.1](https://webspace.science.uu.nl/~kraai101/LectureNotesMM-2.pdf#page=70) that
 
 $$
 \frac{\log\lambda}{k},\quad \frac{\log q_k}{k},\quad \frac{\log q'_k}{k}

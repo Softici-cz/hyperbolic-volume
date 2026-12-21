@@ -66,7 +66,7 @@ The independent enclosure used `long double` floating-point arithmetic. The obse
 
 The shared CPU time limit interrupted the $h=9$ run. The table excludes that run. Both the original interval $(1.857783175667,1.857783175674)$ and the earlier interval $(1.8577831752140,1.8577831784660)$ contain the extrapolated value and lie inside the independent enclosure.
 
-A hand check of $F(w)\le T\le F(w)+\tfrac34\lVert g\rVert^2$ used $\det A=1$, the minimum of the quadratic form at fixed $dx+dy$, concavity of sine and $\int_0^1(1-t)^3\,dt=1/4$. The numerical test found no violation in 225 cases.
+A hand check of $F(w)\le T\le F(w)+\tfrac34\lVert g\rVert^2$ used $\det A=1$, the minimum of the quadratic form at fixed $dx+dy$, concavity of sine and $`\int_0^1(1-t)^3\,dt=1/4`$. The numerical test found no violation in 225 cases.
 
 Superadditivity of $P$ with $w=\pi$ at the cut, Kingman's theorem and the bounded difference $T-P$ give the almost sure limit. A uniform local approximation gives an alternative approach. At the optimum the observed spectrum of $-\nabla^2 F$ in $v$ coordinates was in $[2.03,20.7]\subset[1,49]$. The effect of one changed block decayed by a factor of about 0.35 per block.
 

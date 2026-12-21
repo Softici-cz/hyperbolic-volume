@@ -6,7 +6,7 @@
 
 **Abstract.** Two cyclic words, `11221122` and `11211222`, each contain four ones, four twos and four changes of symbol. They give different hyperbolic volumes. How much of the geometry survives if we keep only those three counts?
 
-For once-punctured torus bundles with alternating exponents in $\{1,2\}$, we give sharp bounds on the volume loss per change. The two extremal patterns are `1122` and `12`. The bounds determine every possible limiting density at fixed composition. For independent blocks with $p=\Pr(a_i=2)$ the limiting density $D_\ast(p)$ is real analytic and strictly convex. Its minimum occurs at $p\simeq0.8901687050$. At $p\simeq0.7843534030$ a random source has the same density as the deterministic all-two source.
+For once-punctured torus bundles with alternating exponents in $`\{1,2\}`$, we give sharp bounds on the volume loss per change. The two extremal patterns are `1122` and `12`. The bounds determine every possible limiting density at fixed composition. For independent blocks with $p=\Pr(a_i=2)$ the limiting density $D_\ast(p)$ is real analytic and strictly convex. Its minimum occurs at $p\simeq0.8901687050$. At $p\simeq0.7843534030$ a random source has the same density as the deterministic all-two source.
 
 ![Possible densities at fixed composition and the minimum for independent blocks](../experiments/issue-17-entropy-volume/density/curve-en.svg)
 
@@ -26,12 +26,12 @@ This fixes 11 decimal places after rounding. Two numerical extrapolations agree 
 
 ## 1. Sharp bounds from three counts
 
-Let $a=(a_1,\ldots,a_k)$ have even positive length, with $a_i\in\{1,2\}$. Write $T(a)$ for the volume of the once-punctured torus bundle with monodromy
+Let $a=(a_1,\ldots,a_k)$ have even positive length, with $`a_i\in\{1,2\}`$. Write $T(a)$ for the volume of the once-punctured torus bundle with monodromy
 
-$$
+```math
 L^{a_1}R^{a_2}\cdots L^{a_{k-1}}R^{a_k},\qquad
 L=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad R=L^\top.
-$$
+```
 
 Let $n_1,n_2$ count the two symbols, $s=n_1+2n_2$ and $S$ count changes between consecutive symbols, including the last-to-first pair. The normalized density is $2T/s$. Section 9 explains the crossing interpretation.
 
@@ -69,30 +69,30 @@ At $p=1/2$ the range is approximately $[1.777829856,1.897915197]$. The lower end
 
 Following Guéritaud [1, Table 1 and §6], each block starts with a hinge layer $H$. A double block adds one non-hinge layer $N$. With consecutive parameters $u,v,w\in[0,\pi/2]$ in cyclic order, the middle layer has angles, up to exchange of $x$ and $y$,
 
-$$
+```math
 x=\begin{cases}u+v-w&(H),\\u+w&(N),\end{cases}
 \qquad y=2v-x,\qquad z=\pi-2v.
-$$
+```
 
-Feasibility requires nonnegative angles. With $\Lambda(t)=-\int_0^t\log(2\sin r)\,dr$, the layer contributes $f=\Lambda(x)+\Lambda(y)+\Lambda(z)$. The maximum of $F=\sum_i f_i$ equals $T$. For pure singles the optimum is $v_H=\pi/3$. For pure doubles it is $v_H=\pi/4,\ v_N=3\pi/8$. Substitution gives zero gradients and the values in §1 using $\Lambda(\pi/4)=G/2$.
+Feasibility requires nonnegative angles. With $`\Lambda(t)=-\int_0^t\log(2\sin r)\,dr`$, the layer contributes $f=\Lambda(x)+\Lambda(y)+\Lambda(z)$. The maximum of $F=\sum_i f_i$ equals $T$. For pure singles the optimum is $v_H=\pi/3$. For pure doubles it is $v_H=\pi/4,\ v_N=3\pi/8$. Substitution gives zero gradients and the values in §1 using $\Lambda(\pi/4)=G/2$.
 
 ### A posteriori error bound
 
 At a strictly feasible vector $w$ let $g=\nabla F(w)$. If $\sin x\sin y>1/3$ in every layer, the maximizer $w^\ast$ satisfies
 
-$$
+```math
 0\le T-F(w)\le\tfrac34\|g\|_2^2,\qquad
 \|w-w^\ast\|_2\le3\|g\|_2.
-$$
+```
 
-The negative layer Hessian in $(x,y)$ has diagonal entries $\cot x+\cot z,\cot y+\cot z$ and off-diagonal entry $\cot z$. It is positive definite with determinant one. Minimizing its quadratic form at fixed $dx+dy=2\,dv$ gives the lower bound
+The negative layer Hessian in $(x,y)$ has diagonal entries $\cot x+\cot z,\cot y+\cot z$ and off-diagonal entry $\cot z$. It is positive definite with determinant one. Minimizing its quadratic form at fixed $`dx+dy=2\,dv`$ gives the lower bound
 
 $$
 \frac{4(dv)^2}{\cot x+\cot y}
 =4\frac{\sin x\sin y}{\sin z}(dv)^2.
 $$
 
-Along the segment from $w$ to $w^\ast$, concavity of sine preserves at least $1-t$ times each initial sine. For $d=w^\ast-w$, Taylor’s integral remainder with weight $1-t$ gives $T-F(w)\le g^\top d-\|d\|_2^2/3$, using $\int_0^1(1-t)^3dt=1/4$. Continuity handles a boundary endpoint. Completing the square gives the first bound, and nonnegative gain gives the second.
+Along the segment from $w$ to $w^\ast$, concavity of sine preserves at least $1-t$ times each initial sine. For $d=w^\ast-w$, Taylor’s integral remainder with weight $1-t$ gives $`T-F(w)\le g^\top d-\|d\|_2^2/3`$, using $\int_0^1(1-t)^3dt=1/4$. Continuity handles a boundary endpoint. Completing the square gives the first bound, and nonnegative gain gives the second.
 
 **Example.** Applying the local rule of §3 and rounding outwards gives disjoint intervals for the opening pair. The three counts alone give the same bounds for both.
 
@@ -130,25 +130,25 @@ The potentials telescope. Before the margin, the weight error is below $10^{-7}$
 
 ## 4. A uniform local approximation
 
-Use a second local rule, with $h=12$, on every word. The [integer verifier](../experiments/issue-17-entropy-volume/density/certificate.cpp) checks all $2^{28}$ windows. At its starting vector $w_0$ it gives $\|g_0\|_\infty<10^{-4}$. Set $g_n=\nabla F(w_n)$ and $w_{n+1}=w_n+\alpha g_n$ with $\alpha=1/25$.
+Use a second local rule, with $h=12$, on every word. The [integer verifier](../experiments/issue-17-entropy-volume/density/certificate.cpp) checks all $2^{28}$ windows. At its starting vector $w_0$ it gives $`\|g_0\|_\infty<10^{-4}`$. Set $g_n=\nabla F(w_n)$ and $w_{n+1}=w_n+\alpha g_n$ with $\alpha=1/25$.
 
 ### Control independent of word length
 
-On the tube $\|w-w_0\|_\infty\le0.01$ we have $I\preceq-\nabla^2 F\preceq49 I$. The initial open intervals checked by both verifiers are
+On the tube $`\|w-w_0\|_\infty\le0.01`$ we have $I\preceq-\nabla^2 F\preceq49 I$. The initial open intervals checked by both verifiers are
 
 | Layer | $x$ | $y$ | $z$ |
 |:--|:--|:--|:--|
 | $H$ | $(0.64,1.25)$ | $(0.64,1.25)$ | $(0.89,1.85)$ |
 | $N$ | $(1.46,1.94)$ | $(0.48,0.87)$ | $(0.71,0.82)$ |
 
-Enlarge the endpoints by $(0.03,0.03,0.02)$ and $(0.02,0.04,0.02)$ respectively. The quadratic form in §2 gives the lower bound. For the upper bound drop negative terms in $\sum_\theta\cot\theta\,(d\theta)^2$. Upper bounds on positive cotangents are $(1.5,1.5,0.85)$ and $(0.2,2.2,1.3)$. By weighted Cauchy–Schwarz, $(\sum a_i d_i)^2\le\sum|a_i|\sum|a_i|d_i^2$. The middle variable contributes at most $22.8$ and each neighbor at most $9.2$. Even their sum is below 49.
+Enlarge the endpoints by $(0.03,0.03,0.02)$ and $(0.02,0.04,0.02)$ respectively. The quadratic form in §2 gives the lower bound. For the upper bound drop negative terms in $`\sum_\theta\cot\theta\,(d\theta)^2`$. Upper bounds on positive cotangents are $(1.5,1.5,0.85)$ and $(0.2,2.2,1.3)$. By weighted Cauchy–Schwarz, $(\sum a_i d_i)^2\le\sum|a_i|\sum|a_i|d_i^2$. The middle variable contributes at most $22.8$ and each neighbor at most $9.2$. Even their sum is below 49.
 
-Along one step the gradient is multiplied by $I+\alpha\int_0^1\nabla^2F(w_n+t\alpha g_n)\,dt$. Its spectral norm is at most $\rho=24/25$, and it reaches at most two layers away. Each row of a product of $n$ such matrices has at most $4n+1$ nonzero entries. Thus
+Along one step the gradient is multiplied by $`I+\alpha\int_0^1\nabla^2F(w_n+t\alpha g_n)\,dt`$. Its spectral norm is at most $\rho=24/25$, and it reaches at most two layers away. Each row of a product of $n$ such matrices has at most $4n+1$ nonzero entries. Thus
 
-$$
+```math
 \|g_n\|_\infty\le10^{-4}\sqrt{4n+1}\,\rho^n,\qquad
 \sum_{n\ge0}\alpha\|g_n\|_\infty\le10^{-4}\sqrt{97}<0.001.
-$$
+```
 
 The second estimate is Jensen’s inequality with weights $\alpha\rho^n$. Inductively bound each planned step using the current gradient before applying the Hessian estimate along it. The smaller radius $0.001$ ensures $\sin x\sin y>1/3$ throughout. The iterates converge to the interior optimum.
 
@@ -168,7 +168,7 @@ Let $F_0$ be the expected initial volume per block and $E$ the tabulated upper b
 
 **Step gains.** Let $P_n$ be the expected gain per block from step $n$ to $n+1$. A window of length $M_n=30+4n$ suffices. For either layer of block $j$, the first updated parameter uses only $[j-h-2,j+h+1]$. At distance two to the right it can reach $H_{j+2}$ but never $N_{j+2}$. Each further update adds at most two blocks per side, and evaluating volume adds one per side.
 
-Condition on the number of doubles in a cycle of exactly $M_n$ blocks. A full window uses each position once. Averaging over rotations converts the local gain into total gain divided by length. Total gain is nonnegative because $\alpha<2/49$. Concavity and contraction bound it above by $\alpha\rho^{2n}\|g_0\|_2^2$. The conditional law on a shorter window is a mixture over counts. Hence every Bernstein coefficient of $P_n$ lies in $[0,\alpha\rho^{2n}E_{\max}]$, and pointwise $P_n(p)\le\alpha\rho^{2n}E(p)$.
+Condition on the number of doubles in a cycle of exactly $M_n$ blocks. A full window uses each position once. Averaging over rotations converts the local gain into total gain divided by length. Total gain is nonnegative because $\alpha<2/49$. Concavity and contraction bound it above by $`\alpha\rho^{2n}\|g_0\|_2^2`$. The conditional law on a shorter window is a mixture over counts. Hence every Bernstein coefficient of $P_n$ lies in $[0,\alpha\rho^{2n}E_{\max}]$, and pointwise $P_n(p)\le\alpha\rho^{2n}E(p)$.
 
 Write $a_j=\alpha\sum_{n\ge0}\rho^{2n}M_n^j$ and $R=F_\infty-F_0=\sum_n P_n$. The series converges locally uniformly for complex $z$ with $\rho^2(|z|+|1-z|)^4<1$, by the binomial theorem. This proves analyticity. First and second Bernstein differences give
 
@@ -191,21 +191,21 @@ $$
 \Lambda(t)=t\left[1-\log(2t)+\sum_{j\ge1}\frac{C_j}{2j+1}y^j\right].
 $$
 
-After reflection the argument lies in $[0.4,1.6]$. Euler’s sine product gives $C_j y^j=\zeta(2j)(t/\pi)^{2j}/j$. The tail after 32 terms is at most $2(0.26)^{33}/(33\cdot0.74)<\varepsilon$. Evaluate both $\log t$ and $\log 2$ via $\log t=2\,\mathrm{atanh}((t-1)/(t+1))$. The argument has magnitude at most $3/7$. The tail after power 47 is at most $2(3/7)^{49}/(49(1-9/49))<\varepsilon$.
+After reflection the argument lies in $[0.4,1.6]$. Euler’s sine product gives $C_j y^j=\zeta(2j)(t/\pi)^{2j}/j$. The tail after 32 terms is at most $2(0.26)^{33}/(33\cdot0.74)<\varepsilon$. Evaluate both $\log t$ and $\log 2$ via $`\log t=2\,\mathrm{atanh}((t-1)/(t+1))`$. The argument has magnitude at most $3/7$. The tail after power 47 is at most $2(3/7)^{49}/(49(1-9/49))<\varepsilon$.
 
-Every division or scaled product loses less than one unit. Reflection costs at most one unit. The squared arguments and the argument of the inverse hyperbolic tangent cost at most five units each. Both Horner schemes have multiplier below $0.65$ in magnitude, coefficients at most one and exact intermediates below three. Thus $e_{i+1}\le0.65e_i+20\varepsilon$ gives less than $60\varepsilon$ per polynomial. Including final products and sums we allow $20\,000\varepsilon$ per log or $\Lambda$, $60\,000\varepsilon$ per layer volume and $200\,000\varepsilon$ per gradient component.
+Every division or scaled product loses less than one unit. Reflection costs at most one unit. The squared arguments and the argument of the inverse hyperbolic tangent cost at most five units each. Both Horner schemes have multiplier below $0.65$ in magnitude, coefficients at most one and exact intermediates below three. Thus $e_{i+1}\le0.65e_i+20\varepsilon$ gives less than $60\varepsilon$ per polynomial. Including final products and sums we allow $`20\,000\varepsilon`$ per log or $\Lambda$, $`60\,000\varepsilon`$ per layer volume and $`200\,000\varepsilon`$ per gradient component.
 
 For §3 the additional $10^{-11}$ parameter perturbation changes angles by at most $4\cdot10^{-11}$. Here $|\Lambda'|<1$, the absolute Hessian row sums are below 49 by §4, and $|g_i|<0.1$ before perturbation. The sine product condition persists. Including the period constants, each weight changes by less than $10^{-7}$.
 
 **Rational checks.** [check_curve.py](../experiments/issue-17-entropy-volume/density/check_curve.py) differences lower and upper coefficient bounds outwards. It brackets both roots by opposite signs, then bounds the minimum by a supporting line at the left endpoint and the value there. The results are
 
-$$
+```math
 \begin{aligned}
 0.89016870497 &<p_0<0.89016870504,\\
 1.8301357899118 &<D_\ast(p_0)<1.8301357899121,\\
 0.78435340294 &<p_1<0.78435340296 .
 \end{aligned}
-$$
+```
 
 The same calculation gives the interval at $1/2$ on the first page. The auxiliary [rational checks](../experiments/issue-17-entropy-volume/density/check_constants.py) verify the trigonometric bounds, the two tails and the size of the graph margin.
 

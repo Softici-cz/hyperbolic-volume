@@ -30,7 +30,7 @@ Modrá oblast ukazuje možné limitní hustoty při pevném složení a libovoln
 
 ## 1. Ostré meze z počtu změn
 
-Pro slovo sudé délky $a=(a_1,\ldots,a_k)$, $a_i\in\{1,2\}$, je $T(a)$ objem svazku s vláknem jednou propíchnutého toru a monodromií $L^{a_1}R^{a_2}\cdots L^{a_{k-1}}R^{a_k}$, kde $L=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ a $R=L^\top$. Počty jedniček a dvojek označíme $n_1,n_2$. Dále $s=n_1+2n_2$ a $S=\#\{i:a_i\ne a_{i+1}\}$ včetně spojení konce se začátkem. Konečná hustota svazkového modelu je $2T/s$.
+Pro slovo sudé délky $a=(a_1,\ldots,a_k)$, $`a_i\in\{1,2\}`$, je $T(a)$ objem svazku s vláknem jednou propíchnutého toru a monodromií $L^{a_1}R^{a_2}\cdots L^{a_{k-1}}R^{a_k}$, kde $`L=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)`$ a $R=L^\top$. Počty jedniček a dvojek označíme $n_1,n_2$. Dále $s=n_1+2n_2$ a $`S=\#\{i:a_i\ne a_{i+1}\}`$ včetně spojení konce se začátkem. Konečná hustota svazkového modelu je $2T/s$.
 
 Položme $A=T(11)/2=v_3$ a $B=T(22)/2=2G$, kde $v_3$ je objem pravidelného ideálního čtyřstěnu a $G$ je Catalanova konstanta. Definujme dvě hodnoty pomocí **konečných** slov,
 
@@ -66,32 +66,32 @@ Pro stejné zastoupení obou symbolů vychází interval od $1{,}777829856$ do $
 
 Používáme [Guéritaudovu tabulku 1 a oddíl 6](https://msp.org/gt/2006/10-3/gt-v10-n3-p01-s.pdf). Každý blok začíná vrstvou $H$ na předělu a dvojka obsahuje ještě vrstvu $N$. Uspořádání je cyklické. Parametry tří sousedních vrstev označme $u,v,w\in[0,\pi/2]$. Úhly prostřední vrstvy jsou
 
-$$
+```math
 x=\begin{cases}u+v-w& (H),\\u+w&(N),\end{cases}
 \qquad y=2v-x,\qquad z=\pi-2v.
-$$
+```
 
-Záměna $x,y$ objem zachová. Přípustnost znamená nezápornost všech úhlů. Pro $\Lambda(t)=-\int_0^t\log(2\sin r)\,dr$ položme $f=\Lambda(x)+\Lambda(y)+\Lambda(z)$. Pak $T$ je maximum součtu $F=\sum_i f_i$. V čistém slově jedniček je optimální $v_H=\pi/3$. U dvojek je to $v_H=\pi/4,\ v_N=3\pi/8$. Dosazením mizí gradient a z $\Lambda(\pi/4)=G/2$ vyjdou $A$ a $B$.
+Záměna $x,y$ objem zachová. Přípustnost znamená nezápornost všech úhlů. Pro $`\Lambda(t)=-\int_0^t\log(2\sin r)\,dr`$ položme $f=\Lambda(x)+\Lambda(y)+\Lambda(z)$. Pak $T$ je maximum součtu $F=\sum_i f_i$. V čistém slově jedniček je optimální $v_H=\pi/3$. U dvojek je to $v_H=\pi/4,\ v_N=3\pi/8$. Dosazením mizí gradient a z $\Lambda(\pi/4)=G/2$ vyjdou $A$ a $B$.
 
 ### Jak zaručit horní mez bez znalosti optima
 
 Pro přípustný vnitřní bod $w$ označme $g=\nabla F(w)$. Jestliže v každé vrstvě $\sin x\sin y>1/3$, platí
 
-$$
+```math
 0\le T-F(w)\le\tfrac34\|g\|_2^2,\qquad
 \|w-w^\ast\|_2\le3\|g\|_2
-$$
+```
 
-pro optimum $w^\ast$. Skutečně, záporný hessián vrstvy v souřadnicích $x,y$ má diagonálu $\cot x+\cot z,\cot y+\cot z$ a mimo diagonálu $\cot z$. Je pozitivně definitní s determinantem 1. Při pevném $dx+dy=2\,dv$ je jeho kvadratická forma alespoň
+pro optimum $w^\ast$. Skutečně, záporný hessián vrstvy v souřadnicích $x,y$ má diagonálu $\cot x+\cot z,\cot y+\cot z$ a mimo diagonálu $\cot z$. Je pozitivně definitní s determinantem 1. Při pevném $`dx+dy=2\,dv`$ je jeho kvadratická forma alespoň
 
 $$
 \frac{4(dv)^2}{\cot x+\cot y}
 =4\frac{\sin x\sin y}{\sin z}(dv)^2.
 $$
 
-Na úsečce od $w$ do $w^\ast$ jsou první dva siny v čase $t$ nejméně $(1-t)$ krát své výchozí hodnoty. Integrální zbytek Taylorova vzorce s vahou $1-t$ po sečtení dává $T-F(w)\le g^\top d-\|d\|_2^2/3$, kde $d=w^\ast-w$. Odtud plynou obě meze. Do krajního bodu přejdeme spojitostí.
+Na úsečce od $w$ do $w^\ast$ jsou první dva siny v čase $t$ nejméně $(1-t)$ krát své výchozí hodnoty. Integrální zbytek Taylorova vzorce s vahou $1-t$ po sečtení dává $`T-F(w)\le g^\top d-\|d\|_2^2/3`$, kde $d=w^\ast-w$. Odtud plynou obě meze. Do krajního bodu přejdeme spojitostí.
 
-Například pro $11211222$ dává samotná věta 1 interval $[1{,}8378725260;\,1{,}8751260832]$. Lokální tabulka a gradient zúží interval na $[1{,}871704987811;\,1{,}871791665139]$. Skript `predict.py` provede jediný průchod slovem bez řešení soustavy pro celý svazek. Pro $11221122$ dostaneme disjunktní interval $[1{,}875126083188; 1{,}875126083189]$. Na všech 4 096 slovech délky 12 spadl přímý numerický výsledek do vypočtených mezí.
+Například pro $11211222$ dává samotná věta 1 interval $`[1{,}8378725260;\,1{,}8751260832]`$. Lokální tabulka a gradient zúží interval na $`[1{,}871704987811;\,1{,}871791665139]`$. Skript `predict.py` provede jediný průchod slovem bez řešení soustavy pro celý svazek. Pro $11221122$ dostaneme disjunktní interval $[1{,}875126083188; 1{,}875126083189]$. Na všech 4 096 slovech délky 12 spadl přímý numerický výsledek do vypočtených mezí.
 
 <!--page-->
 
@@ -118,25 +118,25 @@ Chyba původní váhy je pod $10^{-7}$ podle oddílu 6. Kritické cykly jsou vrc
 
 ## 4. Od každého slova k limitě
 
-Pro všechna slova současně zvolíme výchozí lokální pravidlo s $h=12$. Kód ověřil všech $2^{28}$ oken. V bodě $w_0$ je $\|g_0\|_\infty<10^{-4}$. Krokem délky $\alpha=1/25$ iterujeme $w_{n+1}=w_n+\alpha g_n$, kde $g_n=\nabla F(w_n)$.
+Pro všechna slova současně zvolíme výchozí lokální pravidlo s $h=12$. Kód ověřil všech $2^{28}$ oken. V bodě $w_0$ je $`\|g_0\|_\infty<10^{-4}`$. Krokem délky $\alpha=1/25$ iterujeme $w_{n+1}=w_n+\alpha g_n$, kde $g_n=\nabla F(w_n)$.
 
 ### Stejná kontrola pro každý rozměr
 
-V okolí $\|w-w_0\|_\infty\le0{,}01$ platí $I\preceq-\nabla^2 F\preceq49 I$. Pro kontrolu kód v počátku ověřuje následující otevřené intervaly.
+V okolí $`\|w-w_0\|_\infty\le0{,}01`$ platí $I\preceq-\nabla^2 F\preceq49 I$. Pro kontrolu kód v počátku ověřuje následující otevřené intervaly.
 
 | Vrstva | $x$ | $y$ | $z$ |
 |:--|:--|:--|:--|
 | $H$ | $(0{,}64;1{,}25)$ | $(0{,}64;1{,}25)$ | $(0{,}89;1{,}85)$ |
 | $N$ | $(1{,}46;1{,}94)$ | $(0{,}48;0{,}87)$ | $(0{,}71;0{,}82)$ |
 
-V okolí zvětšíme krajní odchylky o $(0{,}03;0{,}03;0{,}02)$, resp. $(0{,}02;0{,}04;0{,}02)$. Dolní mez pak plyne z kvadratické formy v oddílu 2. Pro horní mez použijeme $\sum_{\theta=x,y,z}\cot\theta\,(d\theta)^2$ a záporné členy vynecháme. Horní meze pro kladné části kotangensů jsou $(1{,}5;1{,}5;0{,}85)$ a $(0{,}2;2{,}2;1{,}3)$. Z $(\sum a_i d_i)^2\le\sum|a_i|\sum|a_i|d_i^2$ přispívá střední proměnná nejvýše $22{,}8$ a každá sousední nejvýše $9{,}2$. Součet je menší než 49.
+V okolí zvětšíme krajní odchylky o $(0{,}03;0{,}03;0{,}02)$, resp. $(0{,}02;0{,}04;0{,}02)$. Dolní mez pak plyne z kvadratické formy v oddílu 2. Pro horní mez použijeme $`\sum_{\theta=x,y,z}\cot\theta\,(d\theta)^2`$ a záporné členy vynecháme. Horní meze pro kladné části kotangensů jsou $(1{,}5;1{,}5;0{,}85)$ a $(0{,}2;2{,}2;1{,}3)$. Z $(\sum a_i d_i)^2\le\sum|a_i|\sum|a_i|d_i^2$ přispívá střední proměnná nejvýše $22{,}8$ a každá sousední nejvýše $9{,}2$. Součet je menší než 49.
 
-Gradient se násobí maticí $I+\alpha\int_0^1\nabla^2 F(w_n+t\alpha g_n)\,dt$ s normou nejvýše $\rho=24/25$ a dosahem dvou vrstev. Řádek součinu $n$ takových matic má nejvýše $4n+1$ nenulových položek. Platí tedy
+Gradient se násobí maticí $`I+\alpha\int_0^1\nabla^2 F(w_n+t\alpha g_n)\,dt`$ s normou nejvýše $\rho=24/25$ a dosahem dvou vrstev. Řádek součinu $n$ takových matic má nejvýše $4n+1$ nenulových položek. Platí tedy
 
-$$
+```math
 \|g_n\|_\infty\le10^{-4}\sqrt{4n+1}\,\rho^n,\qquad
 \sum_{n\ge0}\alpha\|g_n\|_\infty\le 10^{-4}\sqrt{97}<0{,}001.
-$$
+```
 
 Druhá nerovnost je Jensenova pro geometrické váhy $\alpha\rho^n$. Indukčně ohraničíme nejprve celý příští krok pomocí již známého $g_n$, až pak použijeme hessián na této úsečce. V užším okolí s poloměrem $0{,}001$ platí stále $\sin x\sin y>1/3$. Iterace konverguje do vnitřního optima.
 
@@ -152,7 +152,7 @@ Nechť $F_0(p)$ je střední výchozí objem na blok a $E(p)$ je horní odhad st
 
 **Rozvoj po krocích.** Nechť $P_n$ je střední přírůstek objemu na blok v kroku $n\to n+1$. Stačí okno $M_n=30+4n$. Po prvním kroku používají obě vrstvy jen bloky od $j-h-2$ do $j+h+1$. Vpravo dosáhnou nejvýše k $H_{j+2}$, vrstva $N_{j+2}$ už je příliš daleko. Další krok přidá nejvýše dva bloky na každé straně, vyčíslení objemu ještě jeden. Vezmeme cyklus délky přesně $M_n$ a podmíníme počtem dvojek. Každé okno pak obsahuje každou pozici právě jednou. Průměr po rotacích přemění místní přírůstek na celkový přírůstek dělený délkou.
 
-Krok zvyšuje celkový objem, protože $\alpha<2/49$. Konkávnost a kontrakce dávají pro celý cyklus horní mez $\alpha\rho^{2n}\|g_0\|_2^2$. Každý koeficient $P_n$ je tudíž mezi nulou a $\alpha\rho^{2n}E_{\max}$, neboť podmíněný průměr pro kratší okno je směsí podmíněných průměrů. Bodově $P_n(p)\le\alpha\rho^{2n}E(p)$.
+Krok zvyšuje celkový objem, protože $\alpha<2/49$. Konkávnost a kontrakce dávají pro celý cyklus horní mez $`\alpha\rho^{2n}\|g_0\|_2^2`$. Každý koeficient $P_n$ je tudíž mezi nulou a $\alpha\rho^{2n}E_{\max}$, neboť podmíněný průměr pro kratší okno je směsí podmíněných průměrů. Bodově $P_n(p)\le\alpha\rho^{2n}E(p)$.
 
 Položme $a_j=\alpha\sum_{n\ge0}\rho^{2n}M_n^j$ a $R=F_\infty-F_0=\sum_n P_n$. Pro komplexní $z$ s $\rho^2(|z|+|1-z|)^4<1$ řada podle binomické věty konverguje lokálně stejnoměrně. Odtud plyne analyticita. První a druhé diference Bernsteinových koeficientů dávají
 
@@ -175,21 +175,21 @@ $$
 \Lambda(t)=t\left[1-\log(2t)+\sum_{j\ge1}\frac{C_j}{2j+1}y^j\right].
 $$
 
-Po odrazu kolem $\pi/2$ leží argument v $[0{,}4;1{,}6]$. Z Eulerova součinu pro sinus je $C_j y^j=\zeta(2j)(t/\pi)^{2j}/j$. Zbytek za 32. členem je nanejvýš $2(0{,}26)^{33}/(33\cdot0{,}74)<\varepsilon$. Pro logaritmus použijeme $\log t=2\,\mathrm{atanh}((t-1)/(t+1))$ a totéž pro $\log 2$. Absolutní hodnota argumentu je nejvýše $3/7$. Zbytek za mocninou 47 je nejvýše $2(3/7)^{49}/(49(1-9/49))<\varepsilon$.
+Po odrazu kolem $\pi/2$ leží argument v $[0{,}4;1{,}6]$. Z Eulerova součinu pro sinus je $C_j y^j=\zeta(2j)(t/\pi)^{2j}/j$. Zbytek za 32. členem je nanejvýš $2(0{,}26)^{33}/(33\cdot0{,}74)<\varepsilon$. Pro logaritmus použijeme $`\log t=2\,\mathrm{atanh}((t-1)/(t+1))`$ a totéž pro $\log 2$. Absolutní hodnota argumentu je nejvýše $3/7$. Zbytek za mocninou 47 je nejvýše $2(3/7)^{49}/(49(1-9/49))<\varepsilon$.
 
-Každé celočíselné dělení nebo zkrácení součinu ztratí méně než $\varepsilon$. Odraz změní argument nanejvýš o $\varepsilon$, výpočet $y$ a argumentu pro atanh nejvýše o $5\varepsilon$. Pro oba Hornerovy výpočty má násobitel absolutní hodnotu pod $0{,}65$, koeficienty nejvýše 1 a přesné mezihodnoty pod 3. Z rekurence chyby $e_{i+1}\le0{,}65e_i+20\varepsilon$ vyjde méně než $60\varepsilon$ na polynom. I po závěrečném násobení a sčítání používáme rezervu $20\,000\varepsilon$ pro každou $\Lambda$ a každý logaritmus, $60\,000\varepsilon$ pro objem vrstvy a $200\,000\varepsilon$ pro složku gradientu.
+Každé celočíselné dělení nebo zkrácení součinu ztratí méně než $\varepsilon$. Odraz změní argument nanejvýš o $\varepsilon$, výpočet $y$ a argumentu pro atanh nejvýše o $5\varepsilon$. Pro oba Hornerovy výpočty má násobitel absolutní hodnotu pod $0{,}65$, koeficienty nejvýše 1 a přesné mezihodnoty pod 3. Z rekurence chyby $e_{i+1}\le0{,}65e_i+20\varepsilon$ vyjde méně než $60\varepsilon$ na polynom. I po závěrečném násobení a sčítání používáme rezervu $`20\,000\varepsilon`$ pro každou $\Lambda$ a každý logaritmus, $`60\,000\varepsilon`$ pro objem vrstvy a $`200\,000\varepsilon`$ pro složku gradientu.
 
 U krátkého důkazu z oddílu 3 navíc mění posun parametrů o $10^{-11}$ každý úhel nejvýše o $4\cdot10^{-11}$. Na uvedených intervalech je $|\Lambda'|<1$, absolutní řádkové součty hessiánu jsou pod 49 a $|g_i|<0{,}1$ před posunem. I po zahrnutí referenčních period je chyba váhy pod $10^{-7}$. Podmínka součinu sinů zůstane splněna.
 
 **Výstup kontroly.** Označíme-li minimum bodem $p_0$ a druhý kořen rovnice $D_\ast(p)=D_\ast(1)$ bodem $p_1<1$, dostaneme
 
-$$
+```math
 \begin{aligned}
 0{,}89016870497 &<p_0<0{,}89016870504,\\
 1{,}8301357899118 &<D_\ast(p_0)<1{,}8301357899121,\\
 0{,}78435340294 &<p_1<0{,}78435340296 .
 \end{aligned}
-$$
+```
 
 Kořeny uzavírají opačná znaménka na krajích. Dolní mez minima používá tečnu v levém kraji a horní mez hodnotu tamtéž. [Pomocný skript](check_constants.py) ověřuje meze goniometrických funkcí, zbytky řad a rezervu na grafu.
 

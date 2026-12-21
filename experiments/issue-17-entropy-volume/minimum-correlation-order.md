@@ -8,22 +8,22 @@ Working mathematical note on entropy and volume · 18 December 2026
 
 ## 1. What the statistic measures
 
-Encode lengths $a_i\in\{1,2\}$ by signs $x_i=2a_i-3$. For finite words of length $n$, use the uniform reference measure $\nu$ on all $2^n$ words. Positions start at zero. For an observable $D$, define
+Encode lengths $`a_i\in\{1,2\}`$ by signs $x_i=2a_i-3$. For finite words of length $n$, use the uniform reference measure $\nu$ on all $2^n$ words. Positions start at zero. For an observable $D$, define
 
-$$
+```math
 f_n(x)=\frac{1}{n}\sum_{j=0}^{n-1}D(\sigma^j x),\qquad
 h_n=f_n-\mathbb E_\nu[f_n\mid M],\qquad M=\#\{i:x_i=1\}.
-$$
+```
 
 Here $\sigma$ cyclically shifts the input. Averaging removes the choice of a starting point. Conditional centering removes every dependence explained by the number of twos alone. At each fixed number of twos, the centered observable has mean zero. An application with a physically meaningful starting point, or one intended to detect changes in symbol frequency, would need a different convention.
 
 For a set $A$ of distinct positions, let $\chi_A(x)=\prod_{i\in A}x_i$ and $\widehat h_n(A)=\mathbb E_\nu[h_n\chi_A]$. Using the orthonormal Walsh characters, define
 
-$$
+```math
 \mathcal S_{r,n}=\left(\sum_{|A|=r}\widehat h_n(A)^2\right)^{1/2},
 \qquad
 r_{\star,n}=\min\{r\ge 1:\mathcal S_{r,n}>0\},\qquad \min\varnothing=\infty.
-$$
+```
 
 The definition depends on the family, observable, encoding and reference measure. Its standard ingredient is the Fourier weight of a given degree [1]. To retain the size of the effect we also report $\mathcal S_{r,n}^2/\mathrm{Var}_\nu(h_n)$ when the denominator is positive. These shares sum to 1.
 
@@ -79,9 +79,9 @@ Divide the parameters by $\pi/2$ and let $b$ be the cyclic optimum. Set an auxil
 
 At the cuts the layers are flat and the chains separate. Both $T_{m+n}$ and $T_m+T_n$ lie between $P_m+P_n$ and $P_m+P_n+26v_3$. Thus for any two even segments,
 
-$$
+```math
 |H_{m+n}-H_m-H_n|\le B,\qquad B=\tfrac43\,26v_3.
-$$
+```
 
 ### Why the square-root scaling arises
 
@@ -95,25 +95,25 @@ Thus $p_{2^jn}/\sqrt{2^jn}$ converges with cumulative error at most $B/((\sqrt2-
 
 Permutation averaging does not affect the limit. The unit symmetric vector in degree $r$ is $e_{r,n}=\binom{n}{r}^{-1/2}\sum_{|A|=r}\chi_A$. For $b_n=\langle H_n,e_{r,n}\rangle$ we obtain
 
-$$
+```math
 |b_{m+n}|\le B+\sqrt{\frac{\binom{m}{r}}{\binom{m+n}{r}}}\,|b_m|
 +\sqrt{\frac{\binom{n}{r}}{\binom{m+n}{r}}}\,|b_n|.
-$$
+```
 
 A piece shorter than $r$ contributes zero. The two multipliers sum to at most 1 since each is at most the fraction of total length in its piece. Splitting into two nearly equal even parts gives $b_n=O(\log n)$, so $b_n/\sqrt n\to0$.
 
-Finally we can pass from $H_n/n$ to the actual volume per crossing. Set $A_n=H_n/n$, $s=\sum_i a_i$ and $u_n=(s+c_0)/(3n/2)$ with $c_0=0$ for B3 and $c_0=2$ for R. After cyclic averaging, $f_n=A_n/u_n+O(1/n)$ uniformly in the words because $T_n$ is cyclically invariant. The same argument as for $p_n$, now projecting onto the orthogonal complement of the constants, gives $\mathrm{Var}(A_n)=O(1/n)$. Boundedness of $A_n$ yields $\Vert A_n-\mathbb E A_n\Vert _4=O(n^{-1/4})$. The binomial count and $u_n\ge2/3$ give $\Vert 1/u_n-1\Vert _4=O(n^{-1/2})$. The product therefore has $L^2$ norm at most $O(n^{-3/4})$. Conditional centering removes the remaining term $\mathbb E[A_n]\,(1/u_n-1)$ exactly. For both families and $r\ge2$ we obtain the same well-defined limit
+Finally we can pass from $H_n/n$ to the actual volume per crossing. Set $A_n=H_n/n$, $s=\sum_i a_i$ and $u_n=(s+c_0)/(3n/2)$ with $c_0=0$ for B3 and $c_0=2$ for R. After cyclic averaging, $f_n=A_n/u_n+O(1/n)$ uniformly in the words because $T_n$ is cyclically invariant. The same argument as for $p_n$, now projecting onto the orthogonal complement of the constants, gives $\mathrm{Var}(A_n)=O(1/n)$. Boundedness of $A_n$ yields $\Vert A_n-\mathbb E A_n\Vert _4=O(n^{-1/4})$. The binomial count and $u_n\ge2/3$ give $\Vert 1/u_n-1\Vert _4=O(n^{-1/2})$. The product therefore has $L^2$ norm at most $O(n^{-3/4})$. Conditional centering removes the remaining term $`\mathbb E[A_n]\,(1/u_n-1)`$ exactly. For both families and $r\ge2$ we obtain the same well-defined limit
 
-$$
+```math
 \boxed{\mathcal S_r^\infty=\lim_{n\to\infty,\ n\ \mathrm{even}}
 \sqrt n\,\mathcal S_{r,n}=\lim_{n\to\infty,\ n\ \mathrm{even}}\frac{p_n}{\sqrt n}.}
-$$
+```
 
 For other families existence of this limit remains open in this note. A further argument or a different scaling may be necessary.
 
 ## 4. Establishing nonzero limiting sensitivity
 
-Fix a pattern $A\subseteq\{0,\dots,d\}$ containing $0,d$ and let $r=|A|\ge2$. For input length $n>d$, define
+Fix a pattern $`A\subseteq\{0,\dots,d\}`$ containing $0,d$ and let $r=|A|\ge2$. For input length $n>d$, define
 
 $$
 p_t(x)=2^{-n}\prod_{j=0}^{n-d-1}(1+t\chi_{j+A}(x)),\qquad |t|<1.
@@ -133,9 +133,9 @@ The last step uses $\Vert Z_{A,n}\Vert _2=\sqrt{n-d}$. The error from length $N$
 
 ### Checking the local approximation
 
-For neighboring parameters $(u,v,w)$, Table 1 in [2] gives $x=u+v-w$ at a hinge and $x=u+w$ inside a double. Set $y=2v-x$ and $z=\pi-2v$. The layer volume is the sum of three Lobachevsky functions $\Lambda(q)=\mathrm{Im}\,\mathrm{Li}_2(e^{2iq})/2$. For a local choice of parameters let $F$ be the sum of volumes and $g$ its gradient. We check positive angles and $3\sin x\sin y>1$.
+For neighboring parameters $(u,v,w)$, Table 1 in [2] gives $x=u+v-w$ at a hinge and $x=u+w$ inside a double. Set $y=2v-x$ and $z=\pi-2v$. The layer volume is the sum of three Lobachevsky functions $`\Lambda(q)=\mathrm{Im}\,\mathrm{Li}_2(e^{2iq})/2`$. For a local choice of parameters let $F$ be the sum of volumes and $g$ its gradient. We check positive angles and $3\sin x\sin y>1$.
 
-The negative Hessian of a layer has determinant 1, so its quadratic form in the angle variations has lower bound $4\sin x\sin y\,(dv)^2/\sin z$. At time $s$ on the segment toward the optimum, both sines in the numerator are at least $(1-s)$ times their initial values. The Taylor remainder with weight $1-s$ therefore bounds the loss relative to the tangent from below by $(dv)^2/3$. Maximizing this quadratic upper bound gives $0\le T-F\le3\sum_i g_i^2/4$.
+The negative Hessian of a layer has determinant 1, so its quadratic form in the angle variations has lower bound $`4\sin x\sin y\,(dv)^2/\sin z`$. At time $s$ on the segment toward the optimum, both sines in the numerator are at least $(1-s)$ times their initial values. The Taylor remainder with weight $1-s$ therefore bounds the loss relative to the tangent from below by $(dv)^2/3$. Maximizing this quadratic upper bound gives $0\le T-F\le3\sum_i g_i^2/4$.
 
 At radius 9 the parameter table requires $m=22$ input blocks for a local contribution. The script `response.py` checks the tabulated values on all $2^{22}$ windows using Arb arithmetic. After multiplication by $4/3$, the error is bounded by the sum of nonnegative local terms $e_i$ from squared gradient components, with mean at most $\epsilon=3.252\cdot10^{-9}$. Rounding of $F$ itself is handled separately.
 

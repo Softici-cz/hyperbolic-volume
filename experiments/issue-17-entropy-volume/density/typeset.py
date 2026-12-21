@@ -14,6 +14,9 @@ BASE = "https://github.com/Softici-cz/hyperbolic-volume/blob/main/"
 def build(language, source, figure, series, date):
     template = (HERE / 'note.tex').read_text()
     text = source.read_text()
+    # GitHub needs literal math delimiters for expressions with Markdown escapes.
+    text = re.sub(r"^```math\n(.*?)\n```$", r"$$\n\1\n$$", text, flags=re.M | re.S)
+    text = re.sub(r"\$`([^`\n]+)`\$", r"$\1$", text)
     title = text.splitlines()[0].removeprefix('# ')
     for token, value in [('TITLE', title), ('SERIES', series), ('DATE', date)]:
         template = template.replace('@' + token + '@', value)
