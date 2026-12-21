@@ -25,7 +25,7 @@ $$
 r_{\star,n}=\min\{r\ge 1:\mathcal S_{r,n}>0\},\qquad \min\varnothing=\infty.
 $$
 
-Závislost na rodině, pozorované veličině, kódování i referenční míře je součástí definice. Standardní složkou je Fourierova váha daného stupně [1]. Aby se v klasifikaci neztratila intenzita, uvádím i podíl $\mathcal S_{r,n}^2/\operatorname{Var}_\nu(h_n)$, pokud je jmenovatel kladný. Součet podílů je 1.
+Závislost na rodině, pozorované veličině, kódování i referenční míře je součástí definice. Standardní složkou je Fourierova váha daného stupně [1]. Aby se v klasifikaci neztratila intenzita, uvádím i podíl $\mathcal S_{r,n}^2/\mathrm{Var}_\nu(h_n)$, pokud je jmenovatel kladný. Součet podílů je 1.
 
 **První řád mizí přesně.** Cyklická invariance dává stejnou hodnotu všech koeficientů stupně 1. Jejich součet je $\mathbb E[h_n(2M-n)]=0$. Bez těchto úprav by první řád mohl měřit četnost symbolu nebo polohu konce slova.
 
@@ -95,7 +95,7 @@ $$
 
 Pro délku menší než $r$ se příspěvek bere jako nula. Součet obou násobitelů je nejvýše 1, neboť každý je nanejvýš podíl délky příslušné části na celku. Rozštěpení na dvě téměř stejné sudé části dává $b_n=O(\log n)$, tedy $b_n/\sqrt n\to0$.
 
-Nakonec lze přejít z $H_n/n$ ke skutečnému objemu na křížení. Položme $A_n=H_n/n$, $s=\sum_i a_i$ a $u_n=(s+c_0)/(3n/2)$ s $c_0=0$ pro B3 a $c_0=2$ pro R. Po cyklickém průměru máme $f_n=A_n/u_n+O(1/n)$ rovnoměrně ve slovech, protože $T_n$ je cyklicky invariantní. Stejný argument jako pro $p_n$, nyní pro projekci na všechny nekonstantní funkce, dává $\operatorname{Var}(A_n)=O(1/n)$. Z omezenosti $A_n$ plyne $\|A_n-\mathbb E A_n\|_4=O(n^{-1/4})$. Binomické četnosti a dolní mez $u_n\ge2/3$ dávají $\|1/u_n-1\|_4=O(n^{-1/2})$. Součin má tedy normu $L^2$ řádu nejvýše $O(n^{-3/4})$. Zbývající člen $\mathbb E[A_n]\,(1/u_n-1)$ odstraní podmíněné centrování přesně. Tím pro obě rodiny a $r\ge2$ dostaneme společnou, dobře určenou limitu
+Nakonec lze přejít z $H_n/n$ ke skutečnému objemu na křížení. Položme $A_n=H_n/n$, $s=\sum_i a_i$ a $u_n=(s+c_0)/(3n/2)$ s $c_0=0$ pro B3 a $c_0=2$ pro R. Po cyklickém průměru máme $f_n=A_n/u_n+O(1/n)$ rovnoměrně ve slovech, protože $T_n$ je cyklicky invariantní. Stejný argument jako pro $p_n$, nyní pro projekci na všechny nekonstantní funkce, dává $\mathrm{Var}(A_n)=O(1/n)$. Z omezenosti $A_n$ plyne $\|A_n-\mathbb E A_n\|_4=O(n^{-1/4})$. Binomické četnosti a dolní mez $u_n\ge2/3$ dávají $\|1/u_n-1\|_4=O(n^{-1/2})$. Součin má tedy normu $L^2$ řádu nejvýše $O(n^{-3/4})$. Zbývající člen $\mathbb E[A_n]\,(1/u_n-1)$ odstraní podmíněné centrování přesně. Tím pro obě rodiny a $r\ge2$ dostaneme společnou, dobře určenou limitu
 
 $$
 \boxed{\mathcal S_r^\infty=\lim_{n\to\infty,\ n\ {\rm sudé}}
@@ -126,7 +126,7 @@ Poslední krok používá $\|Z_{A,n}\|_2=\sqrt{n-d}$. Chyba od délky $N$ k limi
 
 ### Kontrola lokální aproximace
 
-Podle tabulky 1 v [2] pro sousední parametry $(u,v,w)$ volíme $x=u+v-w$ v předělu a $x=u+w$ uvnitř dvojky. Dále $y=2v-x$ a $z=\pi-2v$. Objem vrstvy je součet tří Lobačevského funkcí $\Lambda(q)=\operatorname{Im}\operatorname{Li}_2(e^{2iq})/2$. Pro lokální volbu parametrů označme $F$ součet objemů a $g$ jeho gradient. Ověřujeme kladnost úhlů a $3\sin x\sin y>1$. Záporný hessián vrstvy má determinant 1, takže kvadratická forma ve změnách úhlů má dolní mez $4\sin x\sin y\,(dv)^2/\sin z$. Na úsečce k optimu v čase $s$ jsou oba siny v čitateli alespoň $(1-s)$ násobkem výchozích hodnot. Taylorův zbytek s vahou $1-s$ proto omezuje ztrátu vůči tečně zdola hodnotou $(dv)^2/3$. Maximalizací této kvadratické horní meze získáme $0\le T-F\le3\sum_i g_i^2/4$.
+Podle tabulky 1 v [2] pro sousední parametry $(u,v,w)$ volíme $x=u+v-w$ v předělu a $x=u+w$ uvnitř dvojky. Dále $y=2v-x$ a $z=\pi-2v$. Objem vrstvy je součet tří Lobačevského funkcí $\Lambda(q)=\mathrm{Im}\,\mathrm{Li}_2(e^{2iq})/2$. Pro lokální volbu parametrů označme $F$ součet objemů a $g$ jeho gradient. Ověřujeme kladnost úhlů a $3\sin x\sin y>1$. Záporný hessián vrstvy má determinant 1, takže kvadratická forma ve změnách úhlů má dolní mez $4\sin x\sin y\,(dv)^2/\sin z$. Na úsečce k optimu v čase $s$ jsou oba siny v čitateli alespoň $(1-s)$ násobkem výchozích hodnot. Taylorův zbytek s vahou $1-s$ proto omezuje ztrátu vůči tečně zdola hodnotou $(dv)^2/3$. Maximalizací této kvadratické horní meze získáme $0\le T-F\le3\sum_i g_i^2/4$.
 
 Pro poloměr 9 tabulky parametrů potřebujeme $m=22$ vstupních bloků na lokální příspěvek. Skript `response.py` ověřuje v aritmetice Arb tabulkové hodnoty na všech $2^{22}$ oknech. Po přenásobení faktorem $4/3$ je chyba omezená součtem nezáporných lokálních členů $e_i$ z druhých mocnin gradientu, jejichž střední hodnota je nejvýše $\epsilon=3{,}252\cdot10^{-9}$. Zaokrouhlení samotného $F$ se ošetřuje zvlášť.
 

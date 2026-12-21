@@ -11,11 +11,11 @@ ROOT = HERE.parents[2]
 BASE = "https://github.com/Softici-cz/hyperbolic-volume/blob/main/"
 
 
-def build(language, source, figure, series, date, label):
+def build(language, source, figure, series, date):
     template = (HERE / 'note.tex').read_text()
     text = source.read_text()
     title = text.splitlines()[0].removeprefix('# ')
-    for token, value in [('TITLE', title), ('SERIES', series), ('DATE', date), ('NOTE', label)]:
+    for token, value in [('TITLE', title), ('SERIES', series), ('DATE', date)]:
         template = template.replace('@' + token + '@', value)
     text = re.sub(r'!\[[^\]]+\]\([^)]*\.svg\)', 'PLOTHERE', text)
     text = text.replace('<!--page-->', 'PAGEHERE')
@@ -44,6 +44,6 @@ def build(language, source, figure, series, date, label):
 
 if __name__ == '__main__':
     build('cs', HERE / 'studie.md', 'curve.pdf', 'GEOMETRIE A INFORMACE',
-          '18. prosince 2026', 'Výzkumná poznámka 27 · v1')
+          '21. prosince 2026')
     build('en', ROOT / 'research' / '27-block-order.md', 'curve-en.pdf',
-          'GEOMETRY AND INFORMATION', '18 December 2026', 'Research Note 27 · v1')
+          'GEOMETRY AND INFORMATION', '21 December 2026')

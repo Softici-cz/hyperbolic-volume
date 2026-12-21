@@ -1,6 +1,6 @@
 # Pořadí bloků a hyperbolický objem
 
-*The Universe Knowing Itself contributors · Výzkumná poznámka 27 · Preprint v1*
+*Miroslav Koci · Softici s.r.o. · Výzkumná poznámka 27 · 21. prosince 2026*
 
 [České PDF](../../../research/block-order-cs.pdf) · [English version](../../../research/27-block-order.md) · [Výpočty a data](README.cs.md) · [Experimenty](../README.cs.md)
 
@@ -175,7 +175,7 @@ $$
 \Lambda(t)=t\left[1-\log(2t)+\sum_{j\ge1}\frac{C_j}{2j+1}y^j\right].
 $$
 
-Po odrazu kolem $\pi/2$ leží argument v $[0{,}4;1{,}6]$. Z Eulerova součinu pro sinus je $C_j y^j=\zeta(2j)(t/\pi)^{2j}/j$. Zbytek za 32. členem je nanejvýš $2(0{,}26)^{33}/(33\cdot0{,}74)<\varepsilon$. Pro logaritmus použijeme $\log t=2\operatorname{atanh}((t-1)/(t+1))$ a totéž pro $\log 2$. Absolutní hodnota argumentu je nejvýše $3/7$. Zbytek za mocninou 47 je nejvýše $2(3/7)^{49}/(49(1-9/49))<\varepsilon$.
+Po odrazu kolem $\pi/2$ leží argument v $[0{,}4;1{,}6]$. Z Eulerova součinu pro sinus je $C_j y^j=\zeta(2j)(t/\pi)^{2j}/j$. Zbytek za 32. členem je nanejvýš $2(0{,}26)^{33}/(33\cdot0{,}74)<\varepsilon$. Pro logaritmus použijeme $\log t=2\,\mathrm{atanh}((t-1)/(t+1))$ a totéž pro $\log 2$. Absolutní hodnota argumentu je nejvýše $3/7$. Zbytek za mocninou 47 je nejvýše $2(3/7)^{49}/(49(1-9/49))<\varepsilon$.
 
 Každé celočíselné dělení nebo zkrácení součinu ztratí méně než $\varepsilon$. Odraz změní argument nanejvýš o $\varepsilon$, výpočet $y$ a argumentu pro atanh nejvýše o $5\varepsilon$. Pro oba Hornerovy výpočty má násobitel absolutní hodnotu pod $0{,}65$, koeficienty nejvýše 1 a přesné mezihodnoty pod 3. Z rekurence chyby $e_{i+1}\le0{,}65e_i+20\varepsilon$ vyjde méně než $60\varepsilon$ na polynom. I po závěrečném násobení a sčítání používáme rezervu $20\,000\varepsilon$ pro každou $\Lambda$ a každý logaritmus, $60\,000\varepsilon$ pro objem vrstvy a $200\,000\varepsilon$ pro složku gradientu.
 
@@ -295,6 +295,6 @@ V [návodu k výpočtům](README.cs.md) jsou uvedeny závislosti a formáty soub
 
 ### Údaje o publikaci
 
-The Universe Knowing Itself contributors (2026). *Pořadí bloků a hyperbolický objem*. Výzkumná poznámka 27, v1. [Historie verzí](https://github.com/Softici-cz/hyperbolic-volume/commits/main/experiments/issue-17-entropy-volume/density/studie.md) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+První verze z 18. prosince 2026 uváděla kolektiv The Universe Knowing Itself contributors. Toto vydání aktualizuje údaje o autorovi, licenci a sazbu. [Historie verzí](https://github.com/Softici-cz/hyperbolic-volume/commits/main/experiments/issue-17-entropy-volume/density/studie.md) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 Otázka vznikla v dialogu člověka s ChatGPT. AI pomohla s důkazy, programy, výpočty i textem. Uvítáme nezávislou kontrolu lokálních pravidel, mezí chyb a přenosu výsledků na oba typy článků.

@@ -1,8 +1,12 @@
 cff-version: 1.2.0
-message: "If you use the software or data, cite this repository and include the file path and commit you used."
+type: software
+message: "Please cite the software and data archive with its DOI. The code uses MIT. Research texts, figures and data use CC BY 4.0."
 title: "Hyperbolic Volume, Continued Fractions and the Gauss Measure"
 authors:
-  - name: "The Universe Knowing Itself contributors"
+  - family-names: "Koci"
+    given-names: "Miroslav"
+    affiliation: "Softici s.r.o."
 repository-code: "https://github.com/Softici-cz/hyperbolic-volume"
 url: "https://github.com/Softici-cz/hyperbolic-volume"
-license: CC-BY-SA-4.0
+doi: "10.5281/zenodo.25468225"
+license: MIT

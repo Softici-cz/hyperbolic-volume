@@ -1,6 +1,6 @@
 # Block Order and Hyperbolic Volume
 
-*The Universe Knowing Itself contributors · Research Note 27 · Preprint v1 · 18 December 2026*
+*Miroslav Koci · Softici s.r.o. · Research Note 27 · 21 December 2026*
 
 [English PDF](block-order-en.pdf) · [Česky](../experiments/issue-17-entropy-volume/density/studie.md) · [České PDF](block-order-cs.pdf) · [Code and data](../experiments/issue-17-entropy-volume/density/) · [Experiments](../experiments/issue-17-entropy-volume/README.md)
 
@@ -191,7 +191,7 @@ $$
 \Lambda(t)=t\left[1-\log(2t)+\sum_{j\ge1}\frac{C_j}{2j+1}y^j\right].
 $$
 
-After reflection the argument lies in $[0.4,1.6]$. Euler’s sine product gives $C_j y^j=\zeta(2j)(t/\pi)^{2j}/j$. The tail after 32 terms is at most $2(0.26)^{33}/(33\cdot0.74)<\varepsilon$. Evaluate both $\log t$ and $\log 2$ via $\log t=2\operatorname{atanh}((t-1)/(t+1))$. The argument has magnitude at most $3/7$. The tail after power 47 is at most $2(3/7)^{49}/(49(1-9/49))<\varepsilon$.
+After reflection the argument lies in $[0.4,1.6]$. Euler’s sine product gives $C_j y^j=\zeta(2j)(t/\pi)^{2j}/j$. The tail after 32 terms is at most $2(0.26)^{33}/(33\cdot0.74)<\varepsilon$. Evaluate both $\log t$ and $\log 2$ via $\log t=2\,\mathrm{atanh}((t-1)/(t+1))$. The argument has magnitude at most $3/7$. The tail after power 47 is at most $2(3/7)^{49}/(49(1-9/49))<\varepsilon$.
 
 Every division or scaled product loses less than one unit. Reflection costs at most one unit. The squared arguments and the argument of the inverse hyperbolic tangent cost at most five units each. Both Horner schemes have multiplier below $0.65$ in magnitude, coefficients at most one and exact intermediates below three. Thus $e_{i+1}\le0.65e_i+20\varepsilon$ gives less than $60\varepsilon$ per polynomial. Including final products and sums we allow $20\,000\varepsilon$ per log or $\Lambda$, $60\,000\varepsilon$ per layer volume and $200\,000\varepsilon$ per gradient component.
 
@@ -320,6 +320,6 @@ The [reproduction guide](../experiments/issue-17-entropy-volume/density/) gives 
 
 ### Publication record
 
-The Universe Knowing Itself contributors (2026). *Block Order and Hyperbolic Volume*. Research Note 27, v1. [Repository and revision history](https://github.com/Softici-cz/hyperbolic-volume/commits/main/research/27-block-order.md) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+The first edition of 18 December 2026 credited The Universe Knowing Itself contributors. This edition updates the byline, license and typesetting. [Repository and revision history](https://github.com/Softici-cz/hyperbolic-volume/commits/main/research/27-block-order.md) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 The question originated in a human–ChatGPT research project. AI assisted with the arguments, code, calculations and writing. Independent checks of the local rules, error budgets and geometric transfer are especially welcome.

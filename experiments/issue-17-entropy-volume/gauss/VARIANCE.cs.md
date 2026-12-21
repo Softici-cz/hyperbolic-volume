@@ -8,17 +8,23 @@ Navazuje na [README](README.cs.md). Nahrazuje hrubý odhad $\sigma_T^2\approx0{,
 
 ## Výsledky
 
-Pro cifry řetězového zlomku skoro každého reálného čísla, s $T_k=T(a_1,\ldots,a_k)$ a jmenovatelem $q_k$ sblíženého zlomku:
+Označme $T_k=T(a_1,\ldots,a_k)$ objem svazku pro prvních $k$ cifer řetězového zlomku při výběru podle Gaussovy míry. Počet cifer $k$ je v každém experimentu pevný. Nechť $q_k$ je jmenovatel příslušného sblíženého zlomku a $L_0=\pi^2/(12\ln 2)$. Numerické odhady obou předpokládaných limit jsou
 
 $$
-\sigma_V^2=\lim_{k\to\infty}\frac{\operatorname{Var}(T_k)}{k}=0{,}7595\pm0{,}0002
+\sigma_V^2 = \lim_{k\to\infty}\frac{\mathrm{Var}(T_k)}{k}
+\approx 0{,}7595 \pm 0{,}0002
 $$
 
+a
+
 $$
-\lim_{k\to\infty}\frac{\operatorname{Var}(2T_k-\pi\ln q_k)}{k\cdot\pi^2/(12\ln 2)}=2{,}7549\pm0{,}0004
+\lim_{k\to\infty}\frac{\mathrm{Var}(2T_k-\pi\ln q_k)}{kL_0}
+\approx 2{,}7549 \pm 0{,}0004.
 $$
 
-Druhá hodnota je na cifru $3{,}2689\pm0{,}0004$. Protože reziduum $2T_k-\pi\ln q_k$ má nulovou střední hodnotu a $\mathrm{vol}-2T$ je omezené, měla by stejná konstanta popisovat i rozptyl objemu dvoumůstkového článku při pevném $q$, tedy $\operatorname{Var}(\mathrm{vol})/\ln q\to2{,}7549$. Tento přechod stojí na větě o obnově a zde ověřen nebyl.
+Před dělením konstantou $L_0$ vychází druhý odhad na cifru $3{,}2689\pm0{,}0004$. Nejistoty popisují rozdíly mezi běhy, nikoli meze systematické chyby.
+
+**Pevný jmenovatel.** Z [hypotézy o středním objemu](gauss-limit.cs.md) by plynul nulový asymptotický trend rezidua $2T_k-\pi\ln q_k$. Rozdíl mezi objemem příslušného dvoumůstkového článku a $2T_k$ je omezený. To motivuje odhad $\mathrm{Var}(\mathrm{vol})/\ln q\to2{,}7549$ při pevném $q$. Potřebný přechod pomocí teorie obnovy zatím nebyl ověřen.
 
 Uzavřený tvar neznáme. Čtyři až pět cifer na jeho hledání nestačí. Stejného typu je Hensleyho konstanta pro Eukleidův algoritmus.
 
@@ -34,7 +40,7 @@ $$
 - $\gamma_{gr}$ a $\gamma_{rr}$ z 2,4e7 řešených bloků ve dvou bězích.
 - Pro reziduum se místo $g$ bere $h=2g-\pi(\ell-\bar\ell)$ a místo $r$ dvojnásobek, kde $\ell_i=\ln q_i-\ln q_{i-1}$.
 
-| Složka | $\operatorname{Var}(T_k)/k$ | reziduum na cifru |
+| Složka | $\mathrm{Var}(T_k)/k$ | reziduum na cifru |
 |:--|--:|--:|
 | tabulková část | 0,76207 a 0,76231 | 3,24892 a 3,24944 |
 | křížové členy | −0,00272 a −0,00273 | 0,01904 a 0,01911 |

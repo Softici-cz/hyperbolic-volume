@@ -23,7 +23,7 @@ The conjecture has three equivalent forms.
 $$
 V_G=\frac{\pi^3}{24\ln 2}
 \quad\Longleftrightarrow\quad T\sim\frac{\pi}{2}\log\lambda=\frac{\pi}{4}\ell
-\quad\Longleftrightarrow\quad \operatorname{vol}(S^3\setminus K)\sim\pi\log q'_k.
+\quad\Longleftrightarrow\quad \mathrm{vol}(S^3\setminus K)\sim\pi\log q'_k.
 $$
 
 Here $K$ is the two-bridge link obtained from the first $k$ digits by increasing the first and last digit by one each. The denominator of the modified continued fraction with leading zero is $q'_k$. Prefixes of a typical real number carry different weights from rational numbers sampled uniformly with a bound on the denominator.
@@ -129,7 +129,7 @@ python3 snappy_check.py link 3 40 80
 ./gv var 12000000 1000 51
 ```
 
-The original mean differences $\operatorname{vol}-2T$ were −9.060 at $k=20$ and −9.050 at $k=40$. The [geometric bound](gauss-limit.md) controls the absolute difference uniformly in length. Its distribution may still vary with $k$.
+The original mean differences $\mathrm{vol}-2T$ were −9.060 at $k=20$ and −9.050 at $k=40$. The [geometric bound](gauss-limit.md) controls the absolute difference uniformly in length. Its distribution may still vary with $k$.
 
 The `var` mode reports the window length and count, two means, two variances and a covariance. It divides the statistics of the sums by the window length. The two quantities are the volume at the chosen cap and $\sum_i -2\log y_i$, which differs from the geodesic length $\ell$ of the generated word by a bounded endpoint term. The first two runs, totaling 24 million blocks, suggested a variance per digit near 0.775. The [later covariance study](VARIANCE.md) refines this rough estimate.
 

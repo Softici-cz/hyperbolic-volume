@@ -2,6 +2,8 @@
 
 **English** · [Česky](README.cs.md)
 
+**Miroslav Koci** · Softici s.r.o. · [Zenodo archive](https://doi.org/10.5281/zenodo.25468225)
+
 How much hyperbolic volume does a typical continued-fraction digit contribute? For a once-punctured torus bundle, the estimated answer is **1.86386 per digit**. The proposed exact value $\pi^3/(24\ln 2)$ would give a simple asymptotic formula for a related family of two-bridge links.
 
 [Gauss digit experiment](experiments/issue-17-entropy-volume/gauss/README.md) · [Proof of existence](experiments/issue-17-entropy-volume/gauss/gauss-limit.md) · [Variance estimates](experiments/issue-17-entropy-volume/gauss/VARIANCE.md) · [Research Note 27](research/27-block-order.md)
@@ -22,9 +24,9 @@ For an even number $k$ of positive digits, let $T_k$ be the volume of the once-p
 For the Gauss model, form the two-bridge link $K_k$ by increasing the first and last digits by one. Write $q'_k$ for the denominator of the modified continued fraction with leading zero. The [normalization argument](experiments/issue-17-entropy-volume/gauss/gauss-limit.md) makes these two conjectures equivalent for prefixes of almost every real number.
 
 $$
-V_G=\frac{\pi^3}{24\ln 2}
-\quad\Longleftrightarrow\quad
-\operatorname{vol}(S^3\setminus K_k)\sim\pi\ln q'_k.
+V_G = \frac{\pi^3}{24\ln 2}
+\qquad\Longleftrightarrow\qquad
+\mathrm{vol}(S^3 \setminus K_k) \sim \pi\,\ln q'_k.
 $$
 
 Both statements remain open. Drawing a numerator uniformly at a fixed denominator gives a different sampling rule.
@@ -33,7 +35,13 @@ Both statements remain open. Drawing a numerator uniformly at a fixed denominato
 
 The [sensitivity analysis](experiments/issue-17-entropy-volume/gauss/sensitivity.txt) uses 56 million blocks. The original seven-digit estimate was 1.86385838. Changing the weights or the treatment of sparse classes shifts the last digits. The observed agreement with the conjecture does not establish equality.
 
-The [variance study](experiments/issue-17-entropy-volume/gauss/VARIANCE.md) estimates $\operatorname{Var}(T_k)/k$ at $0.7595\pm0.0002$ for large fixed $k$. The uncertainty comes from comparing runs. The study treats the residual $2T_k-\pi\ln q_k$ separately and leaves the fixed-denominator question open.
+The [variance study](experiments/issue-17-entropy-volume/gauss/VARIANCE.md) measures the bundle volume $T_k$ at a fixed even digit count $k$. For large $k$, the estimated variance per digit is
+
+$$
+\frac{\mathrm{Var}(T_k)}{k} \approx 0.7595 \pm 0.0002.
+$$
+
+The uncertainty reflects differences between runs. The study treats the residual $2T_k-\pi\ln q_k$ separately. The variance at a fixed denominator $q$ remains an open question.
 
 ## Reproducibility
 
@@ -52,6 +60,13 @@ The [experiment archive](experiments/issue-17-entropy-volume/README.md) contains
 
 For the geometric construction, see [Guéritaud with an appendix by Futer](https://msp.org/gt/2006/10-3/gt-v10-n3-p01-s.pdf). [Research Note 27](research/27-block-order.md) gives the bibliography and the citation for the preprint.
 
-For code and data, cite *The Universe Knowing Itself contributors, Hyperbolic Volume, Continued Fractions and the Gauss Measure* (2026). Include the file path and [commit](https://github.com/Softici-cz/hyperbolic-volume/commits/main/) you used. This repository contains AI-assisted research. The preprint and numerical studies are working documents.
+For code and data, please cite Miroslav Koci (2026), *Hyperbolic Volume, Continued Fractions and the Gauss Measure*, Softici s.r.o., Zenodo, [doi:10.5281/zenodo.25468225](https://doi.org/10.5281/zenodo.25468225). Include the version and file path used. This repository contains AI-assisted research. The preprint and numerical studies are working documents.
 
-[Citation metadata](CITATION.cff) · [Research Note 27](research/27-block-order.md) · [Independent checks](verification/issue-17/README.md) · [Data and checksums](experiments/issue-17-entropy-volume/README.md#file-checksums) · [CC BY-SA 4.0](LICENSE)
+[Citation metadata](CITATION.cff) · [Research Note 27](research/27-block-order.md) · [Independent checks](verification/issue-17/README.md) · [Data and checksums](experiments/issue-17-entropy-volume/README.md#file-checksums)
+
+## Licensing
+
+- Source code, scripts and build files use the [MIT License](LICENSE). Copyright © 2026 Softici s.r.o.
+- The articles, documentation, figures and data in this edition use [CC BY 4.0](docs/CC-BY-4.0.txt). When sharing these materials, credit the author, link to the [license](https://creativecommons.org/licenses/by/4.0/) and indicate any changes.
+
+The same terms apply by file type inside the ZIP archives. Third-party material retains its own terms. The [previous edition](https://github.com/Softici-cz/hyperbolic-volume/tree/9c198ce60f2469304b187304dd57bcf759027b6a) remains available under its original terms.

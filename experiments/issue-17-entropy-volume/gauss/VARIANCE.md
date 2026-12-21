@@ -11,7 +11,7 @@ This study refines the preliminary estimate $\sigma_T^2\approx0.775\pm0.01$ from
 Let $T_k=T(a_1,\ldots,a_k)$ denote the bundle volume for the first $k$ continued-fraction digits sampled under the Gauss measure. Write $q_k$ for the denominator of the corresponding convergent and $L_0=\pi^2/(12\ln 2)$ for the mean logarithmic growth of the denominator per digit. The reported estimates for the proposed limits are
 
 $$
-\sigma_V^2=\lim_{k\to\infty}\frac{\operatorname{Var}(T_k)}{k}
+\sigma_V^2=\lim_{k\to\infty}\frac{\mathrm{Var}(T_k)}{k}
 \approx 0.7595\pm0.0002
 $$
 
@@ -19,13 +19,13 @@ and
 
 $$
 \lim_{k\to\infty}
-\frac{\operatorname{Var}(2T_k-\pi\ln q_k)}{kL_0}
+\frac{\mathrm{Var}(2T_k-\pi\ln q_k)}{kL_0}
 \approx 2.7549\pm0.0004.
 $$
 
 The residual variance per digit, before dividing by $L_0$, is estimated at $3.2689\pm0.0004$. The uncertainties describe variation between runs. They do not bound systematic error.
 
-**Fixed denominators.** The proposed [mean-volume identity](gauss-limit.md) would give the residual $2T_k-\pi\ln q_k$ zero asymptotic drift. The difference between the associated two-bridge link volume and $2T_k$ is bounded. These observations motivate the prediction $\operatorname{Var}(\mathrm{vol})/\ln q\to2.7549$ for links sampled at fixed $q$. Transferring the variance requires a renewal argument that has yet to be verified for this model.
+**Fixed denominators.** The proposed [mean-volume identity](gauss-limit.md) would give the residual $2T_k-\pi\ln q_k$ zero asymptotic drift. The difference between the associated two-bridge link volume and $2T_k$ is bounded. These observations motivate the prediction $\mathrm{Var}(\mathrm{vol})/\ln q\to2.7549$ for links sampled at fixed $q$. Transferring the variance requires a renewal argument that has yet to be verified for this model.
 
 No closed form is known here. Four or five significant digits give little basis for a search. Hensley's constant for the Euclidean algorithm is an analogous variance constant.
 
@@ -33,7 +33,7 @@ No closed form is known here. Four or five significant digits give little basis 
 
 Write the volume contribution $f_i$ of a block as a table lookup $g_i=g(a_{i-3},\ldots,a_{i+3})$ plus a remainder $r_i=f_i-g_i$. The table uses class means from [gauss_volume.c](gauss_volume.c). The [table builder](gauss_variance.py) uses a seven-digit class when it has at least three observations. Otherwise it falls back to the central five-digit class, or to the central triple if necessary. Constant centering shifts leave the covariances unchanged.
 
-With $\gamma_{uv}(n)=\operatorname{Cov}(u_i,v_{i+n})$, the long-run variance is estimated by truncating the covariance sums
+With $\gamma_{uv}(n)=\mathrm{Cov}(u_i,v_{i+n})$, the long-run variance is estimated by truncating the covariance sums
 
 $$
 \sigma^2=\sum_n\gamma_{gg}(n)+2\sum_n\gamma_{gr}(n)+\sum_n\gamma_{rr}(n).

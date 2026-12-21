@@ -25,7 +25,7 @@ $$
 r_{\star,n}=\min\{r\ge 1:\mathcal S_{r,n}>0\},\qquad \min\varnothing=\infty.
 $$
 
-The definition depends on the family, observable, encoding and reference measure. Its standard ingredient is the Fourier weight of a given degree [1]. To retain the size of the effect we also report $\mathcal S_{r,n}^2/\operatorname{Var}_\nu(h_n)$ when the denominator is positive. These shares sum to 1.
+The definition depends on the family, observable, encoding and reference measure. Its standard ingredient is the Fourier weight of a given degree [1]. To retain the size of the effect we also report $\mathcal S_{r,n}^2/\mathrm{Var}_\nu(h_n)$ when the denominator is positive. These shares sum to 1.
 
 **The first degree vanishes exactly.** Cyclic invariance makes all degree-one coefficients equal. Their sum is $\mathbb E[h_n(2M-n)]=0$. Without these adjustments, the first degree could measure symbol frequency or the location of a word boundary.
 
@@ -102,7 +102,7 @@ $$
 
 A piece shorter than $r$ contributes zero. The two multipliers sum to at most 1 since each is at most the fraction of total length in its piece. Splitting into two nearly equal even parts gives $b_n=O(\log n)$, so $b_n/\sqrt n\to0$.
 
-Finally we can pass from $H_n/n$ to the actual volume per crossing. Set $A_n=H_n/n$, $s=\sum_i a_i$ and $u_n=(s+c_0)/(3n/2)$ with $c_0=0$ for B3 and $c_0=2$ for R. After cyclic averaging, $f_n=A_n/u_n+O(1/n)$ uniformly in the words because $T_n$ is cyclically invariant. The same argument as for $p_n$, now projecting onto the orthogonal complement of the constants, gives $\operatorname{Var}(A_n)=O(1/n)$. Boundedness of $A_n$ yields $\Vert A_n-\mathbb E A_n\Vert _4=O(n^{-1/4})$. The binomial count and $u_n\ge2/3$ give $\Vert 1/u_n-1\Vert _4=O(n^{-1/2})$. The product therefore has $L^2$ norm at most $O(n^{-3/4})$. Conditional centering removes the remaining term $\mathbb E[A_n]\,(1/u_n-1)$ exactly. For both families and $r\ge2$ we obtain the same well-defined limit
+Finally we can pass from $H_n/n$ to the actual volume per crossing. Set $A_n=H_n/n$, $s=\sum_i a_i$ and $u_n=(s+c_0)/(3n/2)$ with $c_0=0$ for B3 and $c_0=2$ for R. After cyclic averaging, $f_n=A_n/u_n+O(1/n)$ uniformly in the words because $T_n$ is cyclically invariant. The same argument as for $p_n$, now projecting onto the orthogonal complement of the constants, gives $\mathrm{Var}(A_n)=O(1/n)$. Boundedness of $A_n$ yields $\Vert A_n-\mathbb E A_n\Vert _4=O(n^{-1/4})$. The binomial count and $u_n\ge2/3$ give $\Vert 1/u_n-1\Vert _4=O(n^{-1/2})$. The product therefore has $L^2$ norm at most $O(n^{-3/4})$. Conditional centering removes the remaining term $\mathbb E[A_n]\,(1/u_n-1)$ exactly. For both families and $r\ge2$ we obtain the same well-defined limit
 
 $$
 \boxed{\mathcal S_r^\infty=\lim_{n\to\infty,\ n\ \mathrm{even}}
@@ -133,7 +133,7 @@ The last step uses $\Vert Z_{A,n}\Vert _2=\sqrt{n-d}$. The error from length $N$
 
 ### Checking the local approximation
 
-For neighboring parameters $(u,v,w)$, Table 1 in [2] gives $x=u+v-w$ at a hinge and $x=u+w$ inside a double. Set $y=2v-x$ and $z=\pi-2v$. The layer volume is the sum of three Lobachevsky functions $\Lambda(q)=\operatorname{Im}\operatorname{Li}_2(e^{2iq})/2$. For a local choice of parameters let $F$ be the sum of volumes and $g$ its gradient. We check positive angles and $3\sin x\sin y>1$.
+For neighboring parameters $(u,v,w)$, Table 1 in [2] gives $x=u+v-w$ at a hinge and $x=u+w$ inside a double. Set $y=2v-x$ and $z=\pi-2v$. The layer volume is the sum of three Lobachevsky functions $\Lambda(q)=\mathrm{Im}\,\mathrm{Li}_2(e^{2iq})/2$. For a local choice of parameters let $F$ be the sum of volumes and $g$ its gradient. We check positive angles and $3\sin x\sin y>1$.
 
 The negative Hessian of a layer has determinant 1, so its quadratic form in the angle variations has lower bound $4\sin x\sin y\,(dv)^2/\sin z$. At time $s$ on the segment toward the optimum, both sines in the numerator are at least $(1-s)$ times their initial values. The Taylor remainder with weight $1-s$ therefore bounds the loss relative to the tangent from below by $(dv)^2/3$. Maximizing this quadratic upper bound gives $0\le T-F\le3\sum_i g_i^2/4$.
 
