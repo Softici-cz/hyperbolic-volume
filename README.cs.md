@@ -4,6 +4,10 @@
 
 **Miroslav Koci** · Softici s.r.o. · [Archiv na Zenodu](https://doi.org/10.5281/zenodo.25468225)
 
+**Pracovní verze k posouzení** · [Hyperbolic volume along typical continued fractions (anglické PDF)](research/gauss-volume-review.pdf) · [LaTeX](research/gauss-volume-review.tex)
+
+Na stranách 3–6 zkoumáme, proč by průměrování přes směry geodetik mohlo vést k hodnotě $\pi/4$. Návrh důkazu čeká na nezávislou kontrolu. Připomínky prosím pište do [issue #1](https://github.com/Softici-cz/hyperbolic-volume/issues/1).
+
 ## Hlavní výsledky
 
 Pro typické reálné číslo se hyperbolický objem svazku na jednu cifru řetězového zlomku blíží společné limitě $V_G$. Původní odhad $1{,}86385838$ je blízko $\pi^3/(24\ln 2)$. Při změně tříd a vah se poslední číslice mění i o více než jednu odhadnutou výběrovou chybu. **Přesná rovnost je otevřená.** Existence limity ani její normalizace na této hypotéze nezávisejí.

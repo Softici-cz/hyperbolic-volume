@@ -4,6 +4,10 @@
 
 **Miroslav Koci** · Softici s.r.o. · [Zenodo archive](https://doi.org/10.5281/zenodo.25468225)
 
+**Working draft for review** · [Hyperbolic volume along typical continued fractions (PDF)](research/gauss-volume-review.pdf) · [LaTeX](research/gauss-volume-review.tex)
+
+Pages 3–6 explore why averaging over geodesic directions might give $\pi/4$. The proposed proof awaits independent review. Please leave comments in [issue #1](https://github.com/Softici-cz/hyperbolic-volume/issues/1).
+
 How much hyperbolic volume does a typical continued-fraction digit contribute? For a once-punctured torus bundle, the estimated answer is **1.86386 per digit**. The proposed exact value $\pi^3/(24\ln 2)$ would give a simple asymptotic formula for a related family of two-bridge links.
 
 [Gauss digit experiment](experiments/issue-17-entropy-volume/gauss/README.md) · [Proof of existence](experiments/issue-17-entropy-volume/gauss/gauss-limit.md) · [Variance estimates](experiments/issue-17-entropy-volume/gauss/VARIANCE.md) · [Research Note 27](research/27-block-order.md)

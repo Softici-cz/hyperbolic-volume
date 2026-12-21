@@ -1,0 +1,355 @@
+% Build with XeLaTeX twice to resolve the last page number.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm,top=22mm,bottom=22mm,headheight=25pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,titlesec,fancyhdr,xcolor,hyperref}
+\setmainfont{lmroman10-regular.otf}[ItalicFont=lmroman10-italic.otf,BoldFont=lmroman10-bold.otf,BoldItalicFont=lmroman10-bolditalic.otf,Scale=1.04]
+\setsansfont{lmsans10-regular.otf}[ItalicFont=lmsans10-oblique.otf,BoldFont=lmsans10-bold.otf,Scale=1.03]
+\setmonofont{lmmono10-regular.otf}[ItalicFont=lmmono10-italic.otf,BoldFont=lmmonolt10-bold.otf,Scale=.94]
+\definecolor{ink}{HTML}{183348}
+\definecolor{teal}{HTML}{006B66}
+\definecolor{muted}{HTML}{50677A}
+\definecolor{tint}{HTML}{E8F4F2}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Hyperbolic volume along typical continued fractions},pdfsubject={Working draft for independent review of the Gauss volume conjecture}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{teal}WORKING NOTE\quad\color{muted} GEOMETRY AND DYNAMICS}
+\fancyhead[R]{\sffamily\small\color{muted}21 December 2026}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal}\leaders\hrule height .85pt\hfill}}
+\fancyfoot[L]{\sffamily\small\color{muted}Working draft for review\quad /\quad AI-assisted mathematical argument}
+\fancyfoot[R]{\sffamily\small\bfseries\color{teal}\thepage\quad/\quad \pageref*{endpage}}
+\titleformat{\section}{\sffamily\bfseries\fontsize{23}{26}\selectfont\color{ink}}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\fontsize{19}{23}\selectfont\color{ink}}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\fontsize{13}{16}\selectfont\color{teal}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{9pt}
+\titlespacing*{\subsection}{0pt}{0pt}{8pt}
+\titlespacing*{\subsubsection}{0pt}{7pt}{3pt}
+\setcounter{secnumdepth}{-1}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.13}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\vol}{\mathrm{vol}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Cov}{\mathrm{Cov}}
+\newcommand{\WP}{\mathrm{WP}}
+\newcommand{\Teich}{\mathcal T}
+\newcommand{\topic}[1]{\clearpage\subsection{#1}}
+\newcommand{\subt}[1]{\subsubsection{#1}}
+\newcommand{\focus}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{teal}#1}}\par\endgroup}
+\newcommand{\paper}[3]{\par\hangindent=11mm\noindent\makebox[11mm][l]{\textbf{[#1]}}\href{#2}{#3}}
+\begin{document}
+\color{ink}\raggedright
+\linespread{1.14}\selectfont
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\section[Hyperbolic volume along typical continued fractions]{Hyperbolic volume along\\typical continued fractions}
+\textit{A proposed mean law, a fixed-denominator limit and fluctuations at fixed length}
+
+\textbf{Question.} Choose $x=[0;a_1,a_2,\ldots]$ from $d\mu(x)=dx/((1+x)\log 2)$ on $(0,1)$.
+For even $k$, let $T_k$ be the volume of the once-punctured torus bundle associated with the alternating exponents $a_1,\ldots,a_k$. Write $\lambda_k$ for its expanding eigenvalue and $\ell_k=2\log\lambda_k$ for the modular geodesic length. Hyperbolic metrics have curvature $-1$.
+
+\focus{\textbf{Proposed mean law.} For almost every $x$ under Gauss or Lebesgue measure, as $k$ tends to infinity through even integers,
+\[
+ \frac{T_k}{\ell_k}\longrightarrow\frac{\pi}{4},
+ \qquad
+ \frac{T_k}{k}\longrightarrow V_G=\frac{\pi^3}{24\log 2}.
+\]
+In this proposal the factor $\pi/4$ comes from the ratio of two areas after averaging the first variation of renormalized volume over directions.}
+
+\subsubsection*{What is being averaged?}
+For the two-digit period $(1,1)$ the volume is $2v_3$ and the length is $2\log((3+\sqrt5)/2)$. Their ratio is about $1.055$, or $1.343$ times $\pi/4$. For $(a,a)$ the volume is bounded by $2v_8$ while the length grows without bound [G]. The proposed constant concerns periods whose normalized arclength measures tend to Liouville probability. A single periodic word can have a very different ratio.
+
+\subsubsection*{How the argument is organized}
+Sections 1--5 compare the cusped bundles to closed mapping tori. For each fixed cover a bounded function on the modular unit tangent bundle records the closed volumes through its periods. Its average is a Weil--Petersson area divided by hyperbolic area. The covering error is uniform over all words.
+
+Sections 6--7 use the cutting estimate from the experiment [K] and continued-fraction statistics [D] to treat a uniform reduced numerator at a fixed denominator. Sections 8--9 give a separate argument for the existence and positivity of a variance rate and a central limit theorem at fixed digit count.
+
+\subsubsection*{Status}
+This draft builds on the Gauss experiment by Miroslav Koci, Softici s.r.o. [K]. The arguments were developed with ChatGPT and await independent review. The estimates $0.7595$ and $2.7549$ remain numerical. The latter is not established for a fixed denominator. Section 10 gives a reproducible check. Please report gaps or corrections in \href{https://github.com/Softici-cz/hyperbolic-volume/issues/1}{GitHub issue \#1}.
+
+\topic{1\quad Periodic words and typical geodesics}
+Let $Y=\mathrm{PSL}_2(\mathbb Z)\backslash\HH$ with curvature $-1$, let $g_t$ denote geodesic flow on $T^1Y$, and let $\nu$ be Liouville probability. Put
+\[
+ B(a)=\begin{pmatrix}0&1\\1&a\end{pmatrix},\qquad
+ A_k=B(a_1)\cdots B(a_k)=
+ \begin{pmatrix}p_{k-1}&p_k\\q_{k-1}&q_k\end{pmatrix}.
+\]
+Here $p_j/q_j$ is the $j$th convergent of $x$. For even $k$, the product is hyperbolic in $\mathrm{SL}_2(\mathbb Z)$. Interchanging basis vectors gives the other usual convention for $L,R$. Basis conjugacy and reversal of the mapping-torus direction preserve volume. The central sign does as well, since opposite lifts have the same square.
+
+\subt{Length and endpoints}
+The attracting endpoint of the axis is $\alpha_k=[0;\overline{a_1,\ldots,a_k}]$. The repelling endpoint is $\beta_k=-1/[0;\overline{a_k,\ldots,a_1}]<-1$, by transposition and orthogonality of left and right eigenvectors for distinct eigenvalues. The cylinder bound and the eigenvector $(\alpha_k,1)$ give
+\[
+ |x-\alpha_k|\le q_k^{-2},\qquad
+ q_k\le\lambda_k=q_k+q_{k-1}\alpha_k\le2q_k.
+\]
+Let $\nu_k$ average arclength over one $A_k$-period of length $\ell_k$, including repetitions when the word is a power. Orient it toward the attractor. Then $\nu_k\Rightarrow\nu$ for almost every $x$.
+
+\subt{Proof of convergence}
+By ergodicity of the modular geodesic flow [H], Birkhoff's theorem applies to a countable dense family of compactly supported continuous tests. In coordinates given by two endpoints and flow time, Liouville measure has a smooth positive density off the diagonal. Thus almost every forward endpoint $x$ has a generic ray. Every ray to $x$ is generic for these tests by asymptoticity after a constant time shift. In particular use the ray from $i$.
+
+Rays from $i$ to $x$ and $\alpha_k$ have initial angle $O(q_k^{-2})$. At time $t\ge0$ their unit tangents are at distance $O(e^t q_k^{-2})$ by the Jacobi field for varying the initial angle. Map $\alpha_k$ to infinity by $z\mapsto -1/(z-\alpha_k)$. The image of $i$ has height between $1/2$ and $1$, and its horizontal distance from the vertical axis through the image of $\beta_k$ is bounded by $2$. Match initial heights. The two upward unit tangents are then $O(e^{-t})$ apart.
+
+On $[h,\ell_k-h]$ the combined error is $O(e^{-h})$. The two omitted ends cost at most $4h\|f\|_\infty/\ell_k$ in a comparison of averages. Let $k$ grow and then $h$ grow. This proves convergence on compactly supported tests, hence weak convergence since the limiting measure has mass one. By the portmanteau theorem this includes bounded tests continuous almost everywhere for $\nu$.
+
+\textbf{Sampling.} Viaggi [I] treats finite symmetric generating support on a closed-surface mapping class group. Here the Gauss digits are dependent and unbounded.
+
+\topic{2\quad A uniform comparison by Dehn filling}
+The goal is to use the closed-surface theory of renormalized volume. For a once-punctured torus, Masai and Matsuda [M2] compare convex core and mapping-torus volumes for powers of one map. Their subsequent preprint [M3, Conjecture 7.2] treats uniform comparison of renormalized and convex core volumes in the punctured setting as conjectural. We avoid that comparison.
+
+\subt{Covers with prescribed peripheral degree}
+Fix any integer $m\ge7$. Let $F_2=\langle u,v\rangle$ be the fundamental group of the punctured torus. Map $u,v$ to $I+E_{12}, I+E_{23}$ in the finite upper unitriangular group over $\mathbb Z/m\mathbb Z$. The commutator maps to $I+E_{13}$ up to inversion, of order $m$. Intersect the automorphism translates of the kernel. There are finitely many because a finitely generated group has only finitely many subgroups of a fixed finite index. Each automorphism sends the peripheral commutator to a conjugate of itself or its inverse, as can also be checked on Nielsen generators. Its order in the resulting quotient is therefore exactly $m$.
+
+The associated characteristic cover has degree $d=d_m$. Completing the ends gives a regular branched cover $S_m\to E$ of a torus, ramified with local degree $m$ at every point over the origin and nowhere else. Riemann--Hurwitz gives $2g(S_m)-2=d(1-1/m)$. Each linear map $A\in\mathrm{SL}_2(\mathbb Z)$ lifts. For hyperbolic $A$ the extended lift $\widetilde A$ is pseudo-Anosov. Indeed the stable and unstable linear foliations lift with $2m$ prongs at each branch point.
+
+\subt{A bound independent of the word}
+Write $T(A)$ for the original punctured mapping-torus volume. The mapping torus of the lift before completion covers the original with degree $d$. Capping the fibres fills all its cusps along the lifted peripheral circles. Even if the lift permutes punctures, the primitive fibre slope on each cusp projects to $m$ times the downstairs fibre slope. Primitivity follows from the boundary circle of the fibre in the mapping torus of a cycle of boundary components.
+
+On a maximal cusp downstairs every nonzero translation has length at least $1$. Normalize the horoball at infinity to height $1$. A tangent horoball has Euclidean diameter $1$ and its distinct translates have disjoint interiors. Pull back this cusp, shrinking slightly and taking a limit if necessary. The filling lengths are at least $m$. Hyperbolic Dehn filling decreases volume, and [F, Theorem 1.1] gives
+\[
+ c_m T(A)\ \le\ \frac{\vol M_{\widetilde A}}{d}\ \le\ T(A),
+ \qquad c_m=\big(1-(2\pi/m)^2\big)^{3/2}. \tag{1}
+\]
+The important feature is $c_m\to1$ uniformly in $A$, including arbitrarily deep cusp excursions.
+
+\textbf{Why the slope projects with degree $m$.} A component of the preimage of a peripheral circle is the connected cover classified by the intersection of its infinite cyclic subgroup with the characteristic subgroup. This intersection is generated by the $m$th power of the peripheral element. The covering map preserves the fibre parameter, so no additional direction around the mapping torus is added at filling.
+
+\topic{3\quad A function with the desired periods}
+Varying the marked base torus $E$ in $\HH$ and pulling its complex structure back gives a Teichmüller disk $\Phi_m:\HH\to\Teich(S_m)$. In flat coordinates this is the disk of the pulled-back differential $dz^2$. The affine stretch shows that the Teichmüller distance is half the curvature $-1$ distance. The disk is holomorphic in the usual complex parameter, and changing the marking lifts to the cover. All lifts differ by deck transformations, which fix every point of the disk in Teichmüller space. For $A=\left(\begin{smallmatrix}a&b\\ c&d'\end{smallmatrix}\right)$ acting on $\tau$, multiplication by $1/(c\tau+d')$ maps the basis $(1,\tau)$ to $(a-cA\tau,-b+d'A\tau)$ in the new plane. Thus the change on homology differs from $A$ by a fixed integral conjugacy. We use $\widetilde A$ for the lift in this convention.
+
+Let $R(X,Z)$ denote renormalized volume for the \emph{closed} surface $S_m$, normalized to vanish on the diagonal. Set
+\[
+ W(y,z)=d^{-1}R(\Phi_m y,\Phi_m z).
+\]
+Simultaneous changes of marking preserve $W$, so it is invariant under the diagonal modular action. The first-variation formula and the Nehari bound [M, §§3, 6] make $W$ Lipschitz in each variable. The bound can depend on $m$.
+
+\subt{Taking the backward endpoint}
+For $v\in T^1\HH$ let $z_t$ be its unit speed geodesic. For positive real $r$ define
+\[
+ B_r(v)=W(z_{-r},z_1)-W(z_{-r},z_0),\qquad
+ B(v)=\limsup_{n\to\infty} B_n(v).
+\]
+These bounded functions descend to $T^1Y$. We need an actual limit and continuity at all irrational backward endpoints, including those of hyperbolic elements.
+
+The surface is square-tiled. A direction of irrational slope admits no saddle connection, since a saddle connection projects to an integral displacement. The Veech dichotomy [V] makes that direction uniquely ergodic and filling. If $y_j$ tends to such an endpoint of the disk, $\Phi_m y_j$ tends to its projective foliation in the Thurston boundary. To see this, take the contracted measured foliation along each radial segment to $y_j$, normalized at the center. These foliations converge to the indicated foliation, and their extremal lengths at the far ends tend to zero by the Teichmüller stretch formula. Their hyperbolic lengths tend to zero by the area bound for extremal length. Thus any Thurston limit has zero intersection with the limiting foliation, by uniform convergence on compact sets of measured foliations of the rescaled length functions. Filling and unique ergodicity force the stated limit.
+
+By [M, Corollary 4.7], at every fixed base point the Bers coordinates have a unique limit. Integrating the first variation along any fixed segment and using the Nehari bound therefore gives a unique limit of $W(y_j,z')-W(y_j,z)$ for fixed $z,z'$. The Lipschitz bound allows both endpoints to vary convergently. Hence $B_{r_j}(v_j)\to B(v)$ whenever $v_j\to v$, $r_j\to\infty$ and $v$ has irrational past. A diagonal choice of integers approaching each limsup proves continuity of $B$ there.
+
+\topic{4\quad Recovering volumes and averaging directions}
+\subt{A period gives the volume of a closed mapping torus}
+Suppose $z_{t+L}=Az_t$ on the axis of a hyperbolic matrix $A$. Its backward endpoint is irrational. By Section 3, for each real $t$ there is a limit
+\[
+ b(t)=\lim_{n\to\infty}\big(W(z_{-nL},z_t)-W(z_{-nL},z_0)\big).
+\]
+It is Lipschitz. Uniqueness of the endpoint limit gives $B(g_t v)=b(t+1)-b(t)$. Equivariance gives $b(t+L)=b(t)+b(L)$. If $R_n=W(z_0,z_{nL})$, then $R_{n+1}-R_n\to b(L)$. Taking Cesàro means and using the closed-surface limit in [M, Proposition 6.18] yields
+\[
+ \int_0^L B(g_t v)\,dt
+ =\int_0^1\big(b(t+L)-b(t)\big)\,dt
+ =b(L)=\lim_{n\to\infty}\frac{R_n}{n}
+ =\frac{\vol M_{\widetilde A}}d. \tag{2}
+\]
+This uses powers only for a fixed closed mapping torus. It requires no uniform rate of convergence in the closed-surface limit.
+
+\subt{The first Fourier mode}
+Write $d^{-1}\Phi_m^*g_{\WP}=h_m g_{\HH}$, with the real WP metric given by the $L^2$ norm of harmonic Beltrami differentials. Fix $z$ and a hyperbolic unit vector $e$ there. The function $H_e(y)=D_2W(y,z)[e]$ is harmonic in $y$. Indeed the first variation is a real pairing with a Bers coordinate, holomorphic in the opposite complex structure [M, Theorem 3.4]. At the diagonal,
+\[
+ D_1 H_e(z)[e]=-\tfrac12 h_m(z). \tag{3}
+\]
+For the sign and scale, take the same real tangent in each argument. The Bers differential at the origin has magnitude $1/2$ times WP duality [L, Theorem 5.11]. Equivalently, on the disk with density $2/(1-|u|^2)$, Ahlfors--Weill inversion [T, §2.1.3] identifies the reflected Beltrami variation with $-2$ times the harmonic representative dual to the Schwarzian. The real first-variation pairing has coefficient of magnitude one. This fixes the absolute value in (3). Since $D_2 W(z,z)=0$ identically, $D_{12}W[e,e]=-D_{22}W[e,e]$ there, and the diagonal is a minimum [M, Remark 6.7 and proof of Theorem 7.6].
+
+Center a unit disk at $z$ and write $v_\theta=e_1\cos\theta+e_2\sin\theta$ in a hyperbolic orthonormal frame. The backward point at distance $r$ is $-s e^{i\theta}$, $s=\tanh(r/2)$. At the center $\partial_j=2e_j$. Only first harmonics survive, so
+\[
+ \int_0^{2\pi} H_{v_\theta}(-s e^{i\theta})\,\frac{d\theta}{2\pi}
+ =-\frac{s}{2}\sum_{j=1}^2\partial_j H_{e_j}(0)
+ =s\,h_m(z). \tag{4}
+\]
+
+For example, the cosine coefficient of $H_{e_1}$ at radius $s$ is $s\,\partial_1H_{e_1}(0)$ by harmonicity. Pairing with $\cos\theta$ gives a factor $1/2$, and using the backward point gives a minus sign. The sine coefficient works identically. No assertion about higher Fourier modes of an individual geodesic is needed.
+
+\topic{5\quad The area ratio and the proposed constant}
+\subt{From the circle to the modular surface}
+Put $A_Y=\mathrm{area}(Y)=\pi/3$. Integrate $D_2W(z_{-r},z_t)[\dot z_t]$ over $0\le t\le 1$. Liouville invariance moves the base point to $z_t$ and the backward time becomes $r+t$. By (4) and dominated convergence,
+\[
+ \int B\,d\nu=\lim_{r\to\infty}\int B_r\,d\nu
+ =\lim_{r\to\infty}\int_0^1\tanh((r+t)/2)\,dt
+ \ \frac{1}{A_Y}\int_Y h_m\,dA_{\HH}
+ =:I_m .
+\]
+The discontinuities of $B$ have $\nu$-measure zero by Section 3. Thus Section 1 gives $\int B\,d\nu_k\to I_m$ for this bounded Borel function, despite the noncompact cusp.
+
+\subt{Convergence of the pulled-back metrics}
+At a fixed marked torus $E$ the hyperbolic metric upstairs descends to a cone metric $\rho_m(u)|du|$ with angle $2\pi/m$ at the origin. Write $\rho_\infty$ for the complete punctured metric. The densities increase to $\rho_\infty$ almost everywhere. In fact for $m<m'$ the ratio $\rho_m/\rho_{m'}$ tends to zero at the origin, by the local powers $|u|^{1/m-1}$, or by the cusp asymptotic when $m'=\infty$. An interior maximum of the log ratio cannot be positive since its flat Laplacian is $\rho_m^2-\rho_{m'}^2$. The areas $2\pi(1-1/m)$ tend to the cusp area $2\pi$, proving the claim.
+
+The harmonic representative upstairs of a lifted deformation is deck-invariant by uniqueness. Invariant holomorphic quadratic differentials descend with at most a simple pole, since a pole of order $b$ pulls back with order $2m-2-mb$. On a torus this leaves only multiples of $du^2$ by the residue theorem applied to the coefficient times $du$. For a unit tangent represented downstairs by $\mu$, WP duality gives
+\[
+ h_m(z)=\frac{|\int_E\mu\,du^2|^2}{\int_E \rho_m^{-2}\,d^2u}
+ \ \uparrow\ h_\infty(z).
+\]
+Both the pairing and the squared cotangent norm upstairs acquire a factor $d$, which cancels after division of the metric by $d$. Dominated convergence for the denominator uses $\rho_7^{-2}$. The limit is the usual punctured WP metric relative to $g_{\HH}$. The integrals use flat coordinates, with $\int_E\mu\,du^2$ denoting the cotangent pairing. This derivation uses regularity of the cover, but no nesting among different covers.
+
+\subt{The two limits in order}
+On the effective modular quotient, [W, §5] gives $\int_Y 2\omega_{\WP}=\pi^2/6$ in the $L^2$ Kähler convention. The generic elliptic involution is omitted on both sides of the area ratio. Hence $I_m\uparrow (\pi^2/12)/(\pi/3)=\pi/4$. Equations (1) and (2) give
+\[
+ I_m\le\liminf_k T_k/\ell_k\le\limsup_k T_k/\ell_k\le I_m/c_m .
+\]
+First $k$ tends to infinity for fixed $m$, then $m$ tends to infinity. Finally Lévy's theorem [E] and Section 1 give $\ell_k/k\to\pi^2/(6\log 2)$, yielding the proposed mean law.
+
+\topic{6\quad A cut costs a bounded volume}
+For a positive digit word $w$ of \emph{any} length let $P(w)$ be the open-chain maximum below. For at least two digits this is half the volume of the two-bridge complement with the two exterior digits increased by one. This is the extra crossing at each end of the braid in [G, Appendix A]. Let $P(\varnothing)=0$. Write $v_3,v_8$ for the volumes of a regular ideal tetrahedron and octahedron.
+
+\subt{Geometry of the estimate}
+Use the angle model of [G, Table 1, §§5--9, Appendix A] and the weights of [K]. In a cycle place a hinge at each block start, followed by $a-1$ non-hinges for a digit $a$. With parameters in $[0,1]$ and angles in units of $\pi/2$, the triples for consecutive parameters $(u,v,w)$ are
+\[
+ H=(u+v-w,w+v-u,2-2v),\qquad N=(u+w,2v-u-w,2-2v).
+\]
+Require nonnegative angles and sum the ideal tetrahedron volumes. The even cyclic maximum is $T$. To open the chain remove the initial hinge, fixing that parameter and its terminal copy at $1$. The open maximum is $P$. There are two tetrahedra per layer in the link. A single block has $P=0$ by discrete concavity with both ends fixed at $1$.
+
+The total non-hinge volume inside any block is at most $v_8$. Reflect the parameters between two hinges to make a cycle with two identical digit lengths. The neighbors of each hinge agree, hence it is admissible. Twice the non-hinge contribution is at most $T(a,a)<2v_8$ by [G, Theorem B.1] with one pair of syllables. In particular $0\le P(w)\le |w|(v_3+v_8)$.
+
+\subt{One internal cut, or one cut of a cycle}
+Set $C=5v_3+6v_8$. For any words $u,v$ and any even nonempty $w$,
+\[
+ 0\le P(uv)-P(u)-P(v)\le C,\qquad 0\le T(w)-P(w)\le C. \tag{5}
+\]
+Insert a flat hinge to obtain the lower bounds. For the upper bounds take maximizing parameters $b_i$ and put $b'_i=(1-\eta_i)b_i+\eta_i$. Assign a hinge $(2/3)^j$ at distance $j$ in blocks from the cut and each non-hinge the larger of the two adjacent hinge weights for its block. Include the fixed endpoints as bounding hinges in an open chain.
+
+At layer $i$ the new angles mix the old ones with weight $1-\eta_i$ and auxiliary angles with weight $\eta_i$. The auxiliary center is $1$ and the neighboring parameters are $1+(\eta_j/\eta_i-1)(1-b_j)$. For $N$ they lie in $[0,1]$. For $H$ they lie in $[2/3,3/2]$, so their difference has magnitude at most $5/6$. The auxiliary angles are admissible. By concavity, the loss is bounded by the weighted original volumes. The hinge weights sum to at most $5$ and block weights to at most $6$ by the geometric series. The cut hinge has zero final volume. This proves (5) without a parity assumption on the open pieces.
+
+For a Gauss prefix of even length, let $q'_k$ be the denominator after adding one to both exterior digits. Entrywise comparison in the matrix product gives $q_k\le q'_k\le4q_k$. Thus (5) and the proposed law would imply $2P_k/\log q'_k\to\pi$ almost surely. The next section uses a different sampling rule.
+
+\topic{7\quad A uniform numerator at fixed denominator}
+\textbf{Proposed consequence of (5).} Let $p$ be uniform on $1\le p<q$, $\gcd(p,q)=1$, and take the two-bridge link with Schubert fraction $q/p$. Put $U_q$ equal to its complement volume, with value zero in the nonhyperbolic cases. As $q\to\infty$ the argument below gives
+\[
+ \frac{U_q}{\log q}\ \xrightarrow{\ \PP\ }\ \frac{2V_G}{L_0},
+ \qquad L_0=\frac{\pi^2}{12\log 2}. \tag{6}
+\]
+The right side equals $\pi$ if Sections 1--5 hold. The reduction to $V_G$ is independent of the exact-value argument. Sampling is over reduced numerators, with multiplicities if different fractions give equivalent links.
+
+\subt{A deterministic sliding-window estimate}
+Let $w$ have $n\ge m$ digits. Partition it into disjoint windows of length $m$ and two possible shorter end pieces. Average (5) over the $m$ possible starting offsets. Each complete window occurs once. With $D=v_3+v_8$,
+\[
+ 0\le \frac{P(w)}{n}-\frac{1}{mn}\sum_{i=1}^{n-m+1}P(w_i,\ldots,w_{i+m-1})
+ \le\frac{C}{m}+\frac{C+2mD}{n}. \tag{7}
+\]
+For stationary Gauss digits the means $p_n=\EE P(a_1,\ldots,a_n)$ satisfy (5) in expectation. Hence $p_n/n\to V_G$ and $0\le n V_G-p_n\le C$ by superadditivity and comparison on multiples of $n$. This is the same constant as the almost sure limit, by (5), boundedness and [K], or by (7) and the ergodic theorem.
+
+\subt{End digits and odd lengths}
+Replace $p$ by $p_*=\min(p,q-p)$. This changes the link at most by reflection, preserving volume [S]. For $q>2$, $p_*/q$ is uniform on the lower half of reduced fractions, a conditioning of probability $1/2$. In its canonical expansion $[0;b_1,\ldots,b_n]$ both exterior digits are at least two. For $n\ge2$ subtract one at each end to obtain $w$. Then $U_q=2P(w)$ for either parity. Only the two exterior windows in (7) can change. If $n=1$, the link is a torus link.
+
+By [D, Theorems 1.1--1.2], $n/\log q\to1/L_0$ and each fixed word frequency converges in probability to its Gauss cylinder mass. For fixed $m$, choose finitely many $m$-words carrying mass $>1-\delta$. Convergence of their frequencies controls the remaining mass as well, and $P/m\le D$. Thus the window sum in (7) tends to $p_m/m$. Let $m$ grow to obtain (6). The same truncation gives a polynomial exceptional probability for each fixed tolerance, since only finitely many tests are needed.
+
+Burton [B, Theorems 3.1 and 3.5] gives $\det K=q$ and $U_q<2\pi\log q$ in the hyperbolic case. Hence (6) also holds in every finite $L^s$, $s\ge1$. The proposed ratio to Burton's upper bound tends to $1/2$. This gives no coefficient for $\Var(U_q)/\log q$. Baladi--Vallée [A] concern additive costs and a denominator cutoff. The order-sensitive volume here has a bounded defect and the denominator is exact.
+
+\topic{8\quad Fluctuations for a fixed number of digits}
+Here is a separate argument, independent of Sections 1--5, for a joint Gaussian limit with positive definite covariance for $(T_k,\log q_k)$ under Gauss measure at even $k$. It uses (5) and the elementary mixing estimate below. The proposed statement is
+\[
+  \frac{(T_k-kV_G,\ \log q_k-kL_0)}{\sqrt k}\ \Rightarrow\
+  \mathcal N(0,\Sigma),\qquad \frac{\Cov((T_k,\log q_k))}{k}\longrightarrow\Sigma>0.
+\]
+It does not evaluate the entries of $\Sigma$. The first diagonal entry corresponds to the estimate $0.7595$ in [K]. The projected rate $(2,-\pi)\Sigma(2,-\pi)^\top/L_0$ corresponds to the proposed $2.7549$ for the residual at fixed $k$.
+
+\subt{A uniform bound on the conditional density}
+Let $G$ be the Gauss map, $a_i$ its stationary digit process, and $\mathcal F_j$ the first $j$ digits. Conditional on a prefix of length $j$, the density of $G^j x$ relative to $\mu$ is a normalized multiple of
+\[
+ f(t)=\frac{1+t}{1+h(t)}\frac{1}{(1+rt)^2},\qquad
+ r=q_{j-1}/q_j,
+\]
+where $h$ is the prefix inverse branch. This follows by substitution. Since $|h'|\le1$ and $0\le r\le1$, these normalized densities have a common Lipschitz bound and a common strictly positive lower bound. After $b$ further iterations the relative density is obtained by applying $\mathcal L^b$, where
+\[
+ \mathcal L f(t)=\sum_{a\ge1}p_a(t) f(1/(a+t)),\qquad
+ p_a(t)=\frac{1+t}{(a+t)(a+1+t)}.
+\]
+We have $\mathrm{Lip}(\mathcal L f)\le(7/8)\mathrm{Lip}(f)$. Differentiating the arguments costs at most $p_1+(1-p_1)/4\le5/8$. For the weights use summation by parts. The partial sums of $p_a'$ are $-a/(a+1+t)^2$ of magnitude at most $1/4$. The successive differences of $f(1/(a+t))$ have absolute sum at most $\mathrm{Lip}(f)$. The estimate extends from smooth to Lipschitz functions by approximation. Preservation of the mean gives a uniform density error $O((7/8)^b)$ relative to stationarity.
+
+\subt{A uniform approximation by a martingale}
+For fixed real $s,t$ put $F(w)=sP(w)+t\log q(w)$, with $q(\varnothing)=1$. Its absolute concatenation error is at most $D_F=|s|C+|t|\log 2$ since continuants obey $1\le q(uv)/(q(u)q(v))\le2$. Put $F_j=F(a_1,\ldots,a_j)$ and $\gamma=s V_G+t L_0$. Then $|\EE F_j-j\gamma|\le D_F$ by comparison on multiples. For the log term use $0\le\sum_{i=0}^{j-1}-\log G^ix-\log q_j\le\log 2$, from the derivative of the inverse branch.
+
+For $j\le n$, telescope the future block into suffix differences $F(a_i,\ldots,a_n)-F(a_{i+1},\ldots,a_n)$ for $i>j$. Each is bounded in absolute value by $|t|\log a_i+D_F$, with uniformly bounded first moment. Its expectation given $\mathcal F_j$ differs from its stationary expectation by $O((7/8)^{i-j-1})$. Summing and using the defect at the split gives, uniformly in $j,n$ and the prefix,
+\[
+ M_j^{(n)}=\EE[F_n-\EE F_n\mid\mathcal F_j]=F_j-j\gamma+O(1). \tag{8}
+\]
+
+\topic{9\quad Variance growth and a Gaussian limit}
+\subt{Existence of the variance rate}
+By (8) and the defect bound at the last digit, the martingale increments are bounded by $|t|\log a_j+O(1)$. Their first four absolute conditional moments are uniformly bounded by Section 8, since $\mu(a_1\ge A)=\log(1+1/A)/\log 2$. Orthogonality gives $v_n=\Var(F_n)=O(n)$. Also $\EE|F_n-\EE F_n|^4=O(n^2)$. Indeed expand the fourth power after each increment. The cubic term in the previous martingale value has mean zero, and the remaining increase is at most a constant times $1+\EE|M_{j-1}^{(n)}|^2=O(j)$.
+
+Split a word of length $n+r$ after $n$. The future statistic has a conditional mean within $O(1)$ of its mean by the suffix calculation. Its covariance with the first statistic is therefore $O(\sqrt n)$. The bounded concatenation error contributes $O(\sqrt{n+r})$ to the variance by Cauchy--Schwarz. Thus
+\[
+ |v_{n+r}-v_n-v_r|\le K\sqrt{n+r}.
+\]
+It follows that $w_n=\lim_{j\to\infty}2^{-j}v_{2^j n}$ exists, since the successive differences are $O(2^{-j/2}\sqrt n)$. We have $w_n=v_n+O(\sqrt n)$ and $w_{n+r}=w_n+w_r$ by scaling the same bound. Consequently $v_n=n\sigma^2(s,t)+O(\sqrt n)$.
+
+\subt{Strict positivity}
+For each $(s,t)\ne(0,0)$ choose two words of the same fixed length $b$ whose $F$ values differ by more than twice the uniform error in (8) plus $2D_F+1$. For $t\ne0$, one digit can be arbitrarily large. For $t=0$, compare long even constant words of ones and twos. The former have $T\le b v_3$. For the latter the cyclic normalized hinge and non-hinge parameters $1/2,3/4$ give two tetrahedra per digit, each of volume $v_8/4$ by subdivision of the regular octahedron. Thus $T\ge b v_8/2$ and $v_8/2>v_3$. Apply (5).
+
+Given any prefix at a multiple of $b$, each word has conditional probability at least some fixed $\delta>0$. By (8) and the defect, the corresponding next martingale values differ by at least one. Their conditional variance is at least $\delta^2$ by the independent-copy formula. Summing over whole blocks yields $v_n\ge\lfloor n/b\rfloor\delta^2$.
+
+\subt{Blocking}
+Take blocks of length $\lfloor n^{2/3}\rfloor$ with gaps $\lceil20\log n\rceil$. Allow a shorter final block. The discarded terms and all defects cost $O(n^{1/3}\log n)$ in $L^1$, including centering. The joint block law differs from its independent product by $O(n^{1/3}(7/8)^{\lceil20\log n\rceil})$ in total variation, by conditioning successively. Independent centered blocks have total variance $n\sigma^2+o(n)$ and sum of fourth moments $O(n^{5/3})$. Lyapunov's theorem gives the scalar CLT. Polarization and Cramér--Wold give the joint result. For even $n$, replacing $P$ by $T$ changes a centered sum by $O(1)$ and its variance by $O(\sqrt n)$, by (5).
+
+\topic{10\quad Numerical checks and review priorities}
+\subt{Replication with the archived solver}
+I built the unmodified \texttt{gauss\_volume.c} from [K] with GCC, using \texttt{-O3 -march=native} and linking \texttt{-lm}. The following values come from rerunning the solver. They check reproducibility and share its implementation.
+
+\begin{center}\small
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+\textbf{Input to \texttt{gv word}}&\textbf{Bundle volume}\\
+\midrule
+\texttt{3 1}&2.989120282929\\
+\texttt{3 1 1 1 4 1 14 3 30 3 2 5 19 2}&29.741450941259\\
+\texttt{1 1}&2.029883212819\\
+\texttt{900 900}&7.327676014250\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The published 56-million-block sensitivity table [K] spans $1.86385127$ to $1.86385947$ across its seven-digit variants. Its width is $8.20\cdot10^{-6}$. The proposed value is $1.863858400129\ldots$. The range is dependent on method and sample, with no confidence level attached. If the cap bias really were $c/A^3$, the observed difference of $1.1\cdot10^{-6}$ between caps 250 and 1000 would imply a remaining bias of about $1.75\cdot10^{-8}$ at 1000. This extrapolation supplies no rigorous bound.
+
+\subt{A small held-out check of the control variate}
+Run \texttt{./gv var 500000 1000 617} and repeat with seed \texttt{618}. Use only the first row, 1,000 windows of 500 digits per run. Write $X$ for window volume and $Y=\sum_i -2\log y_i$. For the ideal stationary recursion $\EE Y/500=\pi^2/(6\log 2)$. The code caps the state digit at $10^9$ and the volume digit at 1000, so exact centering of the implemented process needs a separate check.
+
+Training on seed 617 gives $\beta=1.3084895149/3.5374072769=0.36990072\ldots$.
+On seed 618 the sample variance divided by 500 changes from $0.73484927$ to
+\[
+ 0.7348492714-2\beta(1.2734842472)+\beta^2(3.3923323918)
+ =0.25688490\ldots .
+\]
+That is a $65.0\%$ reduction in window variance. Centering $Y$ leaves this comparison unchanged. The variance of $X-\beta Y$ measures the corrected estimator. The original bundle variance still concerns $X$.
+
+\subt{What needs review}
+Check the closed-cover comparison (1), the moving-endpoint argument for (2), and the WP convention in (3)--(4) before treating the proposed mean as established. For a numerical follow-up, pair samples for $(p_{m+2}-p_m)/2$. Bounded defect alone permits oscillatory boundary terms. For instance $a_{2j}=2jV-c_j$, with $c_j$ alternating between 1 and 2, is superadditive with defect at most 3 on even lengths and has oscillating differences.
+
+\clearpage
+\linespread{1.01}\small
+\setlength{\parskip}{4pt}
+\subsection{Sources and scope}
+\textit{Theorem and section numbers refer to the linked versions.}
+\subt{Renormalized volume, covers and dynamics}
+\paper{M}{https://arxiv.org/pdf/2108.06059}{H. Masai, \emph{Compactification and distance on Teichmüller space via renormalized volume}.} Theorem 3.4, Corollary 4.7, Proposition 6.18 and Theorem 7.6. We use these for closed surfaces only.
+\paper{L}{https://brice.loustau.eu/ressources/BiLagrangian.pdf}{B. Loustau and A. Sanders, \emph{Bi-Lagrangian structures and Teichmüller theory}.} Theorem 5.11, differential of the Bers embedding.
+\paper{T}{https://www.math.stonybrook.edu/~mlyubich/Archive/Geometry/Teichmuller\%20Space/Leon1.pdf}{L. A. Takhtajan and L.-P. Teo, \emph{Weil-Petersson metric on the universal Teichmüller space I}.} §2.1.3, equation (2.4) and the inverse formula.
+\paper{W}{https://www.math.umd.edu/~swolpert/preprints/Cusps.pdf}{S. A. Wolpert, \emph{Cusps and the family hyperbolic metric}.} §5 explains the two normalizations of the WP form and the generic elliptic stabilizer.
+\paper{F}{https://arxiv.org/abs/math/0612138}{D. Futer, E. Kalfagianni and J. S. Purcell, \emph{Dehn filling, volume, and the Jones polynomial}.} Theorem 1.1 on simultaneous fillings.
+\paper{V}{https://www.math.uchicago.edu/~masur/hs.pdf}{P. Hubert and T. Schmidt, \emph{An Introduction to Veech Surfaces}.} Veech dichotomy and square-tiled examples.
+\paper{H}{https://people.math.harvard.edu/~ctm/papers/home/text/class/notes/ergodic/course.pdf}{C. McMullen, \emph{Ergodic theory, geometry and dynamics}.} Theorem 7.2. One can first pass to a torsion-free finite cover, then project invariant measure.
+\paper{E}{https://webspace.science.uu.nl/~kraai101/LectureNotesMM-2.pdf}{K. Dajani, \emph{Introduction to Ergodic Theory and its Applications to Number Theory}.} Proposition 4.2.1, Lévy's growth law.
+
+\subt{Links, digit statistics and the experiment}
+\paper{G}{https://msp.org/gt/2006/10-3/gt-v10-n3-p01-s.pdf}{F. Guéritaud, with Appendix A by D. Futer, \emph{On canonical triangulations of once-punctured torus bundles and two-bridge link complements}.} Table 1, §§5--9, Appendices A and B. Theorem B.1 is on p. 1278.
+\paper{D}{https://doi.org/10.1007/s00029-025-01026-9}{O. David, T. Kim, R. Mor and U. Shapira, \emph{On the rate of convergence of continued fraction statistics of random rationals}.} Theorems 1.1 and 1.2.
+\paper{B}{https://arxiv.org/pdf/1704.02344}{S. D. Burton, \emph{The determinant and volume of 2-bridge links and alternating 3-braids}.} Theorems 3.1 and 3.5.
+\paper{S}{https://arxiv.org/pdf/1402.5727}{Y. Liu, \emph{Heegaard Floer homology of surgeries on two-bridge links}.} Fact 3.4, Schubert equivalence. Negating the rational tangle gives the mirror.
+\paper{K}{https://doi.org/10.5281/zenodo.25468225}{M. Koci, \emph{Hyperbolic Volume, Continued Fractions and the Gauss Measure}.} Zenodo, version \texttt{8fd0485}. See the
+\href{https://github.com/Softici-cz/hyperbolic-volume/tree/8fd0485ef92c3a0baa761a5b657a0779a9e28ab2/experiments/issue-17-entropy-volume/gauss}{Gauss directory} for the cut estimate, data, solver and variance experiment.
+
+\subt{Related work}
+\paper{M2}{https://arxiv.org/abs/2607.25319}{H. Masai and R. Matsuda, \emph{On the Asymptotics of Convex Core Volumes of Once-Punctured Torus Groups}.}
+\paper{M3}{https://arxiv.org/abs/2612.08535}{H. Masai and R. Matsuda, \emph{Numerical analysis on one-dimensional Teichmüller spaces via renormalized volume}.} §7, Conjecture 7.2 and equation (7.1).
+\paper{I}{https://arxiv.org/pdf/1905.04935}{G. Viaggi, \emph{Volumes of random 3-manifolds}.} Theorem 1.
+\paper{A}{https://doi.org/10.1016/j.jnt.2004.08.008}{V. Baladi and B. Vallée, \emph{Euclidean algorithms are Gaussian}.}
+\label{endpage}
+\end{document}
