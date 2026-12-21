@@ -2,7 +2,7 @@
 
 *The Universe Knowing Itself contributors · Research Note 27 · Preprint v1 · 18 December 2026*
 
-[English PDF](block-order-en.pdf) · [České PDF](block-order-cs.pdf) · [Code and data](../experiments/issue-17-entropy-volume/density/) · [Discussion](https://github.com/Softici-cz/the-universe-knowing-itself/issues/17)
+[English PDF](block-order-en.pdf) · [Česky](../experiments/issue-17-entropy-volume/density/studie.md) · [České PDF](block-order-cs.pdf) · [Code and data](../experiments/issue-17-entropy-volume/density/) · [Experiments](../experiments/issue-17-entropy-volume/README.md)
 
 **Abstract.** Two cyclic words, `11221122` and `11211222`, each contain four ones, four twos and four changes of symbol. They give different hyperbolic volumes. How much of the geometry survives if we keep only those three counts?
 
@@ -275,13 +275,13 @@ At $h=8,9$ and both $b=0.84$ and $b\simeq\pi/3$, all four estimates round to $1.
 
 ### Two-bridge links and three-braid closures
 
-The sharp finite-word inequalities concern bundles. For the two link families of [issue 17](https://github.com/Softici-cz/the-universe-knowing-itself/issues/17) the results transfer in the limit. A two-bridge link with continued fraction $[a_1+1,a_2,\ldots,a_{k-1},a_k+1]$ has $s+2$ crossings. By Futer [1, Appendix A], half its volume is the maximum after cutting at a hinge with both endpoints fixed to $\pi/2$. The omitted layer is flat, giving the upper bound $T$.
+The sharp finite-word inequalities concern bundles. For the two link families in the [entropy study](../experiments/issue-17-entropy-volume/entropy-and-volume.pdf), the results transfer in the limit. A two-bridge link with continued fraction $[a_1+1,a_2,\ldots,a_{k-1},a_k+1]$ has $s+2$ crossings. By Futer [1, Appendix A], half its volume is the maximum after cutting at a hinge with both endpoints fixed to $\pi/2$. The omitted layer is flat, giving the upper bound $T$.
 
 For a lower bound divide parameters by $\pi/2$. Set $q_i=1$ at the cut and on non-hinge layers, and $q_i=2/3$ elsewhere. Replace optimal $b_i$ by $(1-\lambda_i)b_i+\lambda_i q_i$ with $\lambda_i=(6/7)^{d(i,0)}$, using cyclic distance in layers. In the triple for an uncut layer $i$, factor out the same weight $\lambda_i$ at all three positions. Neighbor $j$ in the auxiliary triple acquires a correction $(\lambda_j/\lambda_i-1)(q_j-b_j)$ of magnitude at most $1/6$. The first two normalized auxiliary angles initially have slack at least $1/3$. The third is unchanged by neighbors. Feasibility follows, and concavity bounds the loss by $v_3\sum_i\lambda_i\le13v_3$, including the removed layer.
 
 For sufficiently long even words, the alternating diagram is reduced. The two-block case can be exceptional. For instance, the closure of $\sigma_1\sigma_2^{-1}$ is the unknot. For the closure of $\sigma_1^{a_1}\sigma_2^{-a_2}\cdots\sigma_1^{a_{k-1}}\sigma_2^{-a_k}$ with $s$ crossings, drilling the axis gives volume $2T$. The filling estimate of Futer, Kalfagianni and Purcell [2, §§2.3–2.4 and proof of Theorem 5.6] gives a multiplicative factor $(1-O(k^{-2}))^{3/2}$. Since $T=O(k)$, the loss is $O(1/k)$. In both families normalizing by crossings removes the discrepancy.
 
-**A different source.** [The continued-fraction experiment](../experiments/issue-17-entropy-volume/gauss/README.cs.md) uses dependent Gauss digits of unbounded size and divides bundle volume by the number of digits. The [existence argument](../experiments/issue-17-entropy-volume/gauss/gauss-limit.md) extends the cutting method to these blocks. The proposed value $\pi^3/(24\ln 2)$ for that limit remains conjectural.
+**A different source.** [The continued-fraction experiment](../experiments/issue-17-entropy-volume/gauss/README.md) uses dependent Gauss digits of unbounded size and divides bundle volume by the number of digits. The [existence argument](../experiments/issue-17-entropy-volume/gauss/gauss-limit.md) extends the cutting method to these blocks. The proposed value $\pi^3/(24\ln 2)$ for that limit remains conjectural.
 
 ### Recovering a source
 
@@ -320,6 +320,6 @@ The [reproduction guide](../experiments/issue-17-entropy-volume/density/) gives 
 
 ### Publication record
 
-The Universe Knowing Itself contributors (2026). *Block Order and Hyperbolic Volume*. Research Note 27, v1. [Repository and revision history](https://github.com/Softici-cz/the-universe-knowing-itself/commits/main/research/27-block-order.md) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+The Universe Knowing Itself contributors (2026). *Block Order and Hyperbolic Volume*. Research Note 27, v1. [Repository and revision history](https://github.com/Softici-cz/hyperbolic-volume/commits/main/research/27-block-order.md) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 The question originated in a human–ChatGPT research project. AI assisted with the arguments, code, calculations and writing. Independent checks of the local rules, error budgets and geometric transfer are especially welcome.

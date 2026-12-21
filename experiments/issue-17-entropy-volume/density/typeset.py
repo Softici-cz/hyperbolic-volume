@@ -8,7 +8,7 @@ from urllib.parse import urljoin
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-BASE = "https://github.com/Softici-cz/the-universe-knowing-itself/blob/main/"
+BASE = "https://github.com/Softici-cz/hyperbolic-volume/blob/main/"
 
 
 def build(language, source, figure, series, date, label):

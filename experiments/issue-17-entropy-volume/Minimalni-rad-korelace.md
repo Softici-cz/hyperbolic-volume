@@ -1,6 +1,8 @@
 # Minimální detekovatelný řád korelace
 
-Pracovní matematická poznámka k [issue #17](https://github.com/Softici-cz/the-universe-knowing-itself/issues/17) · 18. prosince 2026
+[English](minimum-correlation-order.md) · **Česky** · [Data a přepočet](README.cs.md) · [Přehled projektu](../../README.cs.md)
+
+Pracovní matematická poznámka o entropii a objemu · 18. prosince 2026
 
 **Závěr.** Pro posuzování vlivu pořadí při pevném rozdělení četností navrhuji definovat první viditelný řád pomocí Walshova rozvoje. Pro všechna slova délky 12 vychází numericky řád 2 v pěti rodinách. Ve stejných rodinách má rozdíl vůči záměně symbolů řád 3. Pro dvoumůstkové články a uzavřené třípramenné copy odvozuji i pracovní meze pro limitní odezvu. Výsledky nejsou recenzované. Netvrdím prvenství.
 
@@ -53,7 +55,7 @@ Tabulka uvádí $\Delta_2=\mathbb E_+D-\mathbb E_-D$. Poslední sloupec měří 
 | Pretzelové články P | pod $10^{-14}$ v absolutní hodnotě | pod $10^{-14}$ | pod $10^{-14}$ | neurčeno |
 | Uzavřené svazky rodu dva G2 | 0,00156118 | 0,00188498 | 0,00483249 | 99,41 % |
 
-U článků je $D$ objem doplňku ve sféře $S^3$ při křivosti $-1$ na jedno křížení. U R se používá řetězový zlomek $[a_1+1,a_2,\dots,a_n+1]$. U Bp se opakují generátory $1,\ldots,p-1$ se střídáním znamének podle parity generátoru, vždy s příslušnou mocninou $a_i$. U P jsou parametry $1+a_i$. U G2 se střídají mocniny slov `a0*b2*c` a `B1*B3` v programu Twister [5]. Měří se objem dělený počtem jednotlivých Dehnových twistů v daném zápisu, vždy před průměrováním přes fáze. Výsledky v `summary.csv` zahrnují též kontrolu samotného objemu bez dělení. Protokol navazuje na [předchozí experiment](README.md).
+U článků je $D$ objem doplňku ve sféře $S^3$ při křivosti $-1$ na jedno křížení. U R se používá řetězový zlomek $[a_1+1,a_2,\dots,a_n+1]$. U Bp se opakují generátory $1,\ldots,p-1$ se střídáním znamének podle parity generátoru, vždy s příslušnou mocninou $a_i$. U P jsou parametry $1+a_i$. U G2 se střídají mocniny slov `a0*b2*c` a `B1*B3` v programu Twister [5]. Měří se objem dělený počtem jednotlivých Dehnových twistů v daném zápisu, vždy před průměrováním přes fáze. Výsledky v `summary.csv` zahrnují též kontrolu samotného objemu bez dělení. Protokol navazuje na [předchozí experiment](Entropie-a-objem.pdf).
 
 Celkem 352 tříd rotací reprezentuje 4 096 slov. Výpočet obsahuje 8 268 záznamů po využití známých rotačních symetrií. U B3, B4, B5 a P mají výsledné triangulace v SnapPy stav 1. R používá Newtonovu metodu pro úhlový funkcionál [2]. U G2 mají výsledné numerické triangulace 93krát stav 1 a 607krát stav 2 se záporně orientovanými čtyřstěny. Kontrolují se dvě shodná řešení v toleranci $10^{-7}$, včetně opakování na cyklických zápisech. Výsledky této tabulky jsou numerické. Nejde o intervalový důkaz pro každou z 8 268 reprezentací.
 

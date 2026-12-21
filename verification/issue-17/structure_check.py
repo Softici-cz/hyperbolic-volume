@@ -1,4 +1,4 @@
-"""Doplnkove strukturni kontroly pro #17 (vlastni kod):
+"""Doplnkove strukturni kontroly objemu (vlastni kod):
  (a) spektrum -Hess F v optimu (v jednotkach v=w/2; autor tvrdi I <= -Hess <= 49 I na okoli pravidla),
  (b) exponencialni zapominani: zmena jednoho bloku ve vzdalenosti d -> |delta w| ~ rho^d,
  (c) nerovnost F(w) <= T <= F(w)+(3/4)|g_v|^2 na nahodne porusenych w (podminka sin x sin y > 1/3),

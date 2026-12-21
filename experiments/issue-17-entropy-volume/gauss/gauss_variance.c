@@ -1,4 +1,4 @@
-// Variance constants for #17. Builds on gauss_volume.c (same directory).
+// Variance constants for Gauss digits. Builds on gauss_volume.c (same directory).
 //   gcov <digits> <seed> <g7.bin>        autocovariances of the window function g (digits only)
 //   rcov <blocks> <A> <seed> <g7.bin>    covariances with the residual r = f - g (solver)
 //   hcov, scov                           the same for h = 2g - pi*(l - lbar) and r = 2(f - g),

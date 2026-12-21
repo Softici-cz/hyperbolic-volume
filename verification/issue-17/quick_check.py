@@ -1,4 +1,4 @@
-"""Small regression and input checks for the independent issue 17 solvers."""
+"""Small regression and input checks for the independent volume solvers."""
 from math import comb, isclose
 from pathlib import Path
 import subprocess

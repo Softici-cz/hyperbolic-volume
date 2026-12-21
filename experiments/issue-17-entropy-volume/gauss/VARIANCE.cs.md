@@ -1,6 +1,8 @@
 # Rozptylové konstanty objemu pro Gaussovy cifry
 
-[Issue #17](https://github.com/Softici-cz/the-universe-knowing-itself/issues/17) · 21. prosince 2026 · numerický odhad s asistencí AI (Claude), bez nezávislé kontroly
+[English](VARIANCE.md) · **Česky** · [Experiment](README.cs.md) · [Přehled projektu](../../../README.cs.md)
+
+21. prosince 2026 · numerický odhad s asistencí AI (Claude), bez nezávislé kontroly
 
 Navazuje na [README](README.cs.md). Nahrazuje hrubý odhad $\sigma_T^2\approx0{,}775\pm0{,}01$ z oddílu Rozptyl.
 

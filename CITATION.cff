@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use the software or data, cite this repository and include the file path and commit you used."
+title: "Hyperbolic Volume, Continued Fractions and the Gauss Measure"
+authors:
+  - name: "The Universe Knowing Itself contributors"
+repository-code: "https://github.com/Softici-cz/hyperbolic-volume"
+url: "https://github.com/Softici-cz/hyperbolic-volume"
+license: CC-BY-SA-4.0

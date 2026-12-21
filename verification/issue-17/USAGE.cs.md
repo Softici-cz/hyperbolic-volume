@@ -1,4 +1,6 @@
-# Rychlá kontrola výpočtů k issue 17
+# Rychlá kontrola nezávislých výpočtů objemu
+
+[English](USAGE.md) · **Česky** · [Nezávislé ověření](README.cs.md) · [Přehled projektu](../../README.cs.md)
 
 Z kořene repozitáře spusťte v Pythonu 3.10 nebo novějším s GCC na 64bitovém Linuxu
 

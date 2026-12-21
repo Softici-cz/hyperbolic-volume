@@ -1,6 +1,6 @@
 # Reproducing Block Order and Hyperbolic Volume
 
-[Research Note 27](../../../research/27-block-order.md) · [English PDF](../../../research/block-order-en.pdf) · [České PDF](../../../research/block-order-cs.pdf) · [Český návod](README.cs.md) · [Issue 17](https://github.com/Softici-cz/the-universe-knowing-itself/issues/17)
+[Research Note 27](../../../research/27-block-order.md) · [English PDF](../../../research/block-order-en.pdf) · [České PDF](../../../research/block-order-cs.pdf) · [Český návod](README.cs.md) · [Experiments](../README.md)
 
 All commands below run from this directory. Keep assertions enabled. Use a standard Python 3.12 installation for the quick checks. The complete reference run used Linux x86-64, Python 3.12.16 and GCC 14.2.
 

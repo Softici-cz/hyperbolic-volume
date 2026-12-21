@@ -1,6 +1,8 @@
 # Hyperbolický objem na cifru řetězového zlomku
 
-[Poznámka 27](../../../research/27-block-order.md) · [Důkaz existence limity](gauss-limit.md) · [Původní experiment](https://github.com/Softici-cz/the-universe-knowing-itself/issues/17#issuecomment-7877067024)
+[English](README.md) · **Česky** · [Rozptylové konstanty](VARIANCE.cs.md) · [Přehled projektu](../../../README.cs.md)
+
+[Poznámka 27](../../../research/27-block-order.md) · [Důkaz existence limity](gauss-limit.cs.md) · [Výsledky výpočtu](sensitivity.txt)
 
 Pro typické reálné číslo se hyperbolický objem svazku na jednu cifru řetězového zlomku blíží společné limitě $V_G$. Původní odhad $1{,}86385838$ je blízko $\pi^3/(24\ln 2)$. Při změně tříd a vah se poslední číslice mění i o více než jednu odhadnutou výběrovou chybu. **Přesná rovnost je otevřená.** Existence limity ani její normalizace na této hypotéze nezávisejí.
 
@@ -11,7 +13,7 @@ Pro typické reálné číslo se hyperbolický objem svazku na jednu cifru řet�
 
 ## Od cifer k délce geodetiky
 
-Zvolme $x=[0;a_1,a_2,\ldots]$ s Gaussovou hustotou $1/((1+x)\ln 2)$ na $(0,1)$. Pro sudé $k$ označuje $T$ objem svazku s vláknem jednou propíchnutého toru a monodromií $L^{a_1}R^{a_2}\cdots L^{a_{k-1}}R^{a_k}$ při křivosti $-1$. Větší vlastní číslo této matice je dilatace $\lambda$. Příslušná délka na modulární ploše je $\ell=2\log\lambda$. Podle [Lévyho věty](https://webspace.science.uu.nl/~kraai101/LectureNotesMM-2.pdf#page=70) a [porovnání s konvergenty](gauss-limit.md) pro skoro každé $x$ platí
+Zvolme $x=[0;a_1,a_2,\ldots]$ s Gaussovou hustotou $1/((1+x)\ln 2)$ na $(0,1)$. Pro sudé $k$ označuje $T$ objem svazku s vláknem jednou propíchnutého toru a monodromií $L^{a_1}R^{a_2}\cdots L^{a_{k-1}}R^{a_k}$ při křivosti $-1$. Větší vlastní číslo této matice je dilatace $\lambda$. Příslušná délka na modulární ploše je $\ell=2\log\lambda$. Podle [Lévyho věty](https://webspace.science.uu.nl/~kraai101/LectureNotesMM-2.pdf#page=70) a [porovnání s konvergenty](gauss-limit.cs.md) pro skoro každé $x$ platí
 
 $$
 \frac{\log\lambda}{k}\to\frac{\pi^2}{12\ln 2},
@@ -28,7 +30,7 @@ $$
 
 Zde $K$ je dvoumůstkový článek vytvořený z prvních $k$ cifer se zvýšením první a poslední o jednu. Číslo $q'_k$ je jmenovatel takto upraveného zlomku začínajícího nulou. Výběr prefixu typického čísla má jiné váhy než rovnoměrný výběr racionálních čísel s omezeným jmenovatelem.
 
-V označení §7 poznámky 27 odpovídá vztah $T=6\pi\log\det_\Gamma M$ podmíněnému odhadu $\log\det_\Gamma M\sim(\log\lambda)/12=\ell/24$. Původní komentář k issue zaměnil $\ell$ a $\log\lambda$. Oprava faktoru dvě ponechává výpočet objemu beze změny.
+V označení §7 poznámky 27 odpovídá vztah $T=6\pi\log\det_\Gamma M$ podmíněnému odhadu $\log\det_\Gamma M\sim(\log\lambda)/12=\ell/24$. První popis zaměnil $\ell$ a $\log\lambda$. Oprava faktoru dvě ponechává výpočet objemu beze změny.
 
 ## Co měří experiment
 
@@ -129,7 +131,7 @@ python3 snappy_check.py link 3 40 80
 ./gv var 12000000 1000 51
 ```
 
-Původní průměry rozdílu $\operatorname{vol}-2T$ vyšly −9,060 při $k=20$ a −9,050 při $k=40$. [Matematický odhad](gauss-limit.md) omezuje absolutní hodnotu tohoto rozdílu nezávisle na délce. Netvrdí, že rozdělení rozdílu je stejné při libovolném $k$.
+Původní průměry rozdílu $\operatorname{vol}-2T$ vyšly −9,060 při $k=20$ a −9,050 při $k=40$. [Matematický odhad](gauss-limit.cs.md) omezuje absolutní hodnotu tohoto rozdílu nezávisle na délce. Netvrdí, že rozdělení rozdílu je stejné při libovolném $k$.
 
 Režim `var` vypisuje délku okna, počet oken, dva průměry, dva rozptyly a kovarianci. Součty se dělí délkou okna. První veličinou je objem při daném ořezu, druhou $\sum_i -2\log y_i$, která se od délky $\ell$ pro generované cifry liší o omezený okrajový člen. Původní dva běhy na 24 milionech bloků naznačily rozptyl objemu na cifru kolem 0,775. Pro tvrzení o přesné asymptotické hodnotě tento vzorek nestačí.
 

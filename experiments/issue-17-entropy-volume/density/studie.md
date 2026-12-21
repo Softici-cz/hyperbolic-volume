@@ -2,11 +2,11 @@
 
 *The Universe Knowing Itself contributors · Výzkumná poznámka 27 · Preprint v1*
 
-[České PDF](../../../research/block-order-cs.pdf) · [English version](../../../research/27-block-order.md) · [Výpočty a data](README.cs.md) · [Diskuse](https://github.com/Softici-cz/the-universe-knowing-itself/issues/17)
+[České PDF](../../../research/block-order-cs.pdf) · [English version](../../../research/27-block-order.md) · [Výpočty a data](README.cs.md) · [Experimenty](../README.cs.md)
 
 **Abstrakt.** Slova `11221122` a `11211222` mají každé čtyři jedničky, čtyři dvojky a čtyři změny délky. Přesto určují různé objemy. Ukážeme, jaké ostré meze pro hyperbolický objem svazku lze odvodit už z těchto tří počtů. Největší průměrnou ztrátu na změnu délky dává opakování $12$, nejmenší opakování $1122$.
 
-Pro nezávislé losování označme $p$ pravděpodobnost dvojky a $D_\ast(p)$ limitní hyperbolický objem na křížení v modelu [issue 17](https://github.com/Softici-cz/the-universe-knowing-itself/issues/17). Při křivosti $-1$ dostáváme numericky
+Pro nezávislé losování označme $p$ pravděpodobnost dvojky a $D_\ast(p)$ limitní hyperbolický objem na křížení v [modelu s bloky délek 1 a 2](../README.cs.md). Při křivosti $-1$ dostáváme numericky
 
 $$
 \boxed{D_\ast(1/2)\ \simeq\ 1{,}85778317566894661409216933}.
@@ -197,7 +197,7 @@ Kořeny uzavírají opačná znaménka na krajích. Dolní mez minima používá
 
 ## 7. Dvě definice bez společného integrálu
 
-**Geometrická definice.** Vytvoříme z nezávislého slova svazek a změříme limitu $2T/s$. Můžeme také použít dvoumůstkové články nebo uzávěry třípramenných copů z issue 17. Vztah k těmto dvěma rodinám popisuje oddíl 9.
+**Geometrická definice.** Vytvoříme z nezávislého slova svazek a změříme limitu $2T/s$. Můžeme také použít dvoumůstkové články nebo uzávěry třípramenných copů. Vztah k těmto dvěma rodinám popisuje oddíl 9.
 
 **Definice pomocí dynamiky.** Druhý postup začíná dvěma substitucemi ve volné grupě na generátorech $x,y$. Pro $L$ necháme $x$ a nahradíme $y$ slovem $xy$. Pro $R$ necháme $y$ a nahradíme $x$ slovem $xy$. Složíme automorfismus $\varphi$ podle mocnin v našem slově v pořadí maticového součinu. Položme
 
@@ -252,7 +252,7 @@ Pro $h=8,9$ a obě volby $b=0{,}84$ a $b\simeq\pi/3$ vyšlo po zaokrouhlení $1{
 
 ### Vztah k původním článkům a copům
 
-Pro svazek platí ostrá nerovnost už na konečném slově. Pro původní dva modely [issue 17](https://github.com/Softici-cz/the-universe-knowing-itself/issues/17) používáme až limitu. U dvoumůstkového článku s řetězovým zlomkem $[a_1+1,a_2,\ldots,a_{k-1},a_k+1]$ je počet křížení $s+2$. Podle [Futerova dodatku A](https://msp.org/gt/2006/10-3/gt-v10-n3-p01-s.pdf#page=36) je polovina objemu maximem po řezu v předělu s oběma konci $\pi/2$. Odstraněná vrstva je plochá, tedy toto maximum nepřevyšuje $T$.
+Pro svazek platí ostrá nerovnost už na konečném slově. Pro obě rodiny ze [studie o entropii](../Entropie-a-objem.pdf) používáme až limitu. U dvoumůstkového článku s řetězovým zlomkem $[a_1+1,a_2,\ldots,a_{k-1},a_k+1]$ je počet křížení $s+2$. Podle [Futerova dodatku A](https://msp.org/gt/2006/10-3/gt-v10-n3-p01-s.pdf#page=36) je polovina objemu maximem po řezu v předělu s oběma konci $\pi/2$. Odstraněná vrstva je plochá, tedy toto maximum nepřevyšuje $T$.
 
 Pro opačný odhad normalizujeme parametry dělením $\pi/2$. Vezmeme $q_i=1$ ve švu a uvnitř dvojek, $2/3$ jinde. Optimální $b_i$ změníme na $(1-\lambda_i)b_i+\lambda_i q_i$, kde $\lambda_i=(6/7)^{d(i,0)}$ pro vzdálenost ve vrstvách. Po vytknutí společné váhy $\lambda_i$ v trojici vrstvy $i$ se pomocná hodnota souseda $j$ opraví o $(\lambda_j/\lambda_i-1)(q_j-b_j)$, tedy nejvýše o $1/6$ v absolutní hodnotě. První dva normalizované úhly mají rezervu nejméně $1/3$, třetí sousedé nemění. Konkávnost omezuje celkovou ztrátu na $v_3\sum_i\lambda_i\le13v_3$.
 
@@ -295,6 +295,6 @@ V [návodu k výpočtům](README.cs.md) jsou uvedeny závislosti a formáty soub
 
 ### Údaje o publikaci
 
-The Universe Knowing Itself contributors (2026). *Pořadí bloků a hyperbolický objem*. Výzkumná poznámka 27, v1. [Historie verzí](https://github.com/Softici-cz/the-universe-knowing-itself/commits/main/experiments/issue-17-entropy-volume/density/studie.md) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+The Universe Knowing Itself contributors (2026). *Pořadí bloků a hyperbolický objem*. Výzkumná poznámka 27, v1. [Historie verzí](https://github.com/Softici-cz/hyperbolic-volume/commits/main/experiments/issue-17-entropy-volume/density/studie.md) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Otázka vznikla v dialogu člověka s ChatGPT. AI pomohla s důkazy, programy, výpočty i textem. Uvítáme nezávislou kontrolu lokálních pravidel, mezí chyb a přenosu výsledků na oba typy článků.

@@ -1,6 +1,8 @@
 # Kolik objemu stojí změna délky bloku
 
-[Výzkumná poznámka 27](../../../research/27-block-order.md) · [České PDF](../../../research/block-order-cs.pdf) · 18. prosince 2026 · [issue 17](https://github.com/Softici-cz/the-universe-knowing-itself/issues/17). [Odvození a meze](studie.md) · [Křivka v 1 001 bodech](curve.csv) · [Výsledky](results.txt).
+[English](README.md) · **Česky** · [Přehled projektu](../../../README.cs.md)
+
+[Výzkumná poznámka 27](../../../research/27-block-order.md) · [České PDF](../../../research/block-order-cs.pdf) · 18. prosince 2026 · [Experimenty](../README.cs.md). [Odvození a meze](studie.md) · [Křivka v 1 001 bodech](curve.csv) · [Výsledky](results.txt).
 
 Pro svazky s exponenty 1 a 2 lze z počtu přechodů mezi různými délkami omezit objem dvěma ostrými konstantami. Obojí platí pro libovolnou sudou délku slova. V limitě nezávislého losování má objem na křížení jediné minimum. Dva postupy se shodují v numerickém odhadu na 26 desetinných místech. Zaručená přesnost v polovině je 11 desetinných míst po zaokrouhlení.
 

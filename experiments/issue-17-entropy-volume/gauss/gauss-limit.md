@@ -1,30 +1,32 @@
-# Gaussovy cifry, objem na cifru a délka geodetiky
+# Gauss digits, volume per digit and geodesic length
 
-Doplněk k [issue #17](https://github.com/Softici-cz/the-universe-knowing-itself/issues/17). Důkaz níže se týká existence limity a její normalizace. Rovnost $V_G=\pi^3/(24\log 2)$ zůstává hypotézou.
+**English** · [Česky](gauss-limit.cs.md) · [Experiment](README.md) · [Project overview](../../../README.md)
 
-## Tvrzení
+This supplement to the [Gauss digit experiment](README.md) proves existence of the limit and explains the normalization. Its proposed value $V_G=\pi^3/(24\log 2)$ remains conjectural. All logarithms are natural.
 
-Nechť $x=[0;a_1,a_2,\ldots]$ má Gaussovu míru $d\mu=dx/((1+x)\log 2)$ na $(0,1)$. Pro sudé $k\ge 2$ nechť $T_k$ je objem svazku s vláknem jednou propíchnutého toru a monodromií $L^{a_1}R^{a_2}\cdots R^{a_k}$ ve značení poznámky 27. Nechť $2P_k$ je objem doplňku dvoumůstkového článku se zlomkem $[a_1+1,a_2,\ldots,a_k+1]$, kde je první i poslední cifra zvýšena o jednu. Pro $k=2$ jde o $[a_1+1,a_2+1]$. Křivost je $-1$.
+## Statement
 
-Pro skoro každé $x$ vzhledem ke Gaussově i Lebesgueově míře platí
+Let $x=[0;a_1,a_2,\ldots]$ have Gauss measure $d\mu=dx/((1+x)\log 2)$ on $(0,1)$. For even $k\ge2$, let $T_k$ denote the volume of the once-punctured torus bundle with monodromy $L^{a_1}R^{a_2}\cdots R^{a_k}$ in the notation of [Research Note 27](../../../research/27-block-order.md). Let $2P_k$ denote the volume of the complement of the two-bridge link with continued fraction $[a_1+1,a_2,\ldots,a_k+1]$. Increase each of the two end digits by one, so the case $k=2$ reads $[a_1+1,a_2+1]$. We use sectional curvature $-1$.
+
+For almost every $x$ with respect to both Gauss and Lebesgue measure, there is a deterministic constant $V_G$ such that
 
 $$
-\lim_{k\to\infty,\ k\text{ sudé}}\frac{T_k}{k}
-=\lim_{k\to\infty,\ k\text{ sudé}}\frac{P_k}{k}=V_G
+\lim_{k\to\infty,\ k\text{ even}}\frac{T_k}{k}
+=\lim_{k\to\infty,\ k\text{ even}}\frac{P_k}{k}=V_G.
 $$
 
-s deterministickým $V_G$. Pro každé sudé $m\ge 2$ platí
+For every even $m\ge2$,
 
 $$
 \frac{\mathbb E_\mu P_m}{m}\le V_G\le
 \frac{\mathbb E_\mu P_m}{m}+\frac{5v_3+6v_8}{m},
 $$
 
-kde $v_3$ a $v_8$ jsou objemy pravidelného ideálního čtyřstěnu a osmistěnu. Mez je konzervativní. Nezdůvodňuje počet číslic v numerickém experimentu.
+where $v_3$ and $v_8$ are the volumes of the regular ideal tetrahedron and octahedron. This conservative bound alone cannot certify the decimal places reported in the numerical experiment.
 
-## Řez mezi bloky libovolné délky
+## Cutting between blocks of arbitrary length
 
-Použijeme [Guéritaudovu a Futerovu parametrizaci](https://msp.org/gt/2006/10-3/gt-v10-n3-p01-s.pdf), tabulku 1, §6 a dodatek A. Každý blok začíná vrstvou $H$ a pokračuje $a_j-1$ vrstvami $N$. Parametry vrstev i úhly dělíme $\pi/2$. Pro trojici po sobě jdoucích parametrů $(u,v,w)$ v $[0,1]$ mají úhly prostřední vrstvy až na pořadí tvar
+We use [Guéritaud's parameterization and Futer's appendix](https://msp.org/gt/2006/10-3/gt-v10-n3-p01-s.pdf), in particular Table 1, §6 and Appendix A. Each block starts with a hinge layer $H$ followed by $a_j-1$ non-hinge layers $N$. Divide both layer parameters and angles by $\pi/2$. For three consecutive parameters $(u,v,w)$ in $[0,1]$, the angles of the middle layer are, up to permutation,
 
 $$
 \begin{aligned}
@@ -33,33 +35,37 @@ N &: (u+w,\ 2v-u-w,\ 2-2v).
 \end{aligned}
 $$
 
-Přípustnost znamená nezápornost. Objem vrstvy je nezáporná konkávní funkce jejích úhlů spojitá až na hranici. Cyklické maximum součtu je $T_k$. Po vynechání vrstvy $H$ v místě řezu a zafixování jejího parametru na 1 na obou koncích je maximum $P_k$. Vynechanou vrstvu lze vložit zpět jako plochou, protože $|u-w|\le 1$. Totéž platí při několika řezech.
+Admissibility means that all angles are nonnegative. The volume of a layer is a nonnegative concave function of its angles, continuous up to the boundary. The maximum of the sum on a cycle is $T_k$. Removing the hinge at a cut and fixing its parameter at 1 on both ends gives the open-chain maximum $P_k$. The missing layer can be reinserted as a flat layer since $|u-w|\le1$. This construction also works for several cuts.
 
-**Objem uvnitř jednoho bloku.** Součet objemů všech vrstev $N$ mezi dvěma po sobě jdoucími vrstvami $H$ nepřesáhne $v_8$, ať má blok jakoukoli délku $a$. Stačí řetězec parametrů mezi oběma vrstvami $H$ doplnit zrcadlenou kopií zpět do začátku. V obou vrstvách $H$ jsou sousední parametry nyní stejné, a tedy přípustné. Vrstvy $N$ přispívají dvakrát stejným objemem. Celý součet je nejvýše $T(a,a)<2v_8$ podle věty B.1 uvedené práce.
+### Volume inside one block
 
-**Současné řezy.** Rozdělme cyklus na $r$ dílů $I_j$ sudé kladné délky a označme $P(I_j)$ otevřená maxima. Platí
+Between two consecutive hinges, the total volume of all non-hinge layers is at most $v_8$, irrespective of the block length $a$. Reflect the chain of parameters between the hinges and append the reflected copy to return to the start. At each hinge the two neighboring parameters now agree, so the hinge is admissible. Each non-hinge layer contributes twice its original volume. The total is at most $T(a,a)<2v_8$ by Theorem B.1 of the cited paper.
+
+### Simultaneous cuts
+
+Partition the cycle into $r$ pieces $I_j$, each containing a positive even number of blocks. Write $P(I_j)$ for the corresponding open-chain maxima. Then
 
 $$
-0\le T_k-\sum_{j=1}^r P(I_j)\le r C,\qquad C=5v_3+6v_8.
+0\le T_k-\sum_{j=1}^r P(I_j)\le rC,\qquad C=5v_3+6v_8.
 $$
 
-Dolní mez plyne z vložení plochých vrstev. Pro horní vezměme optimální cyklické parametry $b_i$ a změňme je na $b'_i=(1-\lambda_i)b_i+\lambda_i$. Na vrstvách $H$ položme $\lambda_i=(2/3)^{d_i}$, kde $d_i$ je nejkratší vzdálenost k řezu počítaná v blocích. Na všech vrstvách $N$ jednoho bloku použijme větší z vah jeho dvou krajních vrstev $H$. Na řezech pak $b'_i=1$.
+Inserting flat layers gives the lower bound. For the upper bound, take the optimal cyclic parameters $b_i$ and set $b'_i=(1-\lambda_i)b_i+\lambda_i$. At each hinge let $\lambda_i=(2/3)^{d_i}$, where $d_i$ is the shortest distance to a cut in blocks. Give every non-hinge layer of a block the larger of the weights at its two bounding hinges. At a cut we now have $b'_i=1$.
 
-Pro střední vrstvu $i$ je nová trojice úhlů konvexní kombinací původních úhlů s vahou $1-\lambda_i$ a pomocných úhlů s vahou $\lambda_i$. Pomocné úhly vzniknou dosazením středního parametru 1 a sousedních hodnot
+The new angles of layer $i$ are a convex combination of the original angles with weight $1-\lambda_i$ and auxiliary angles with weight $\lambda_i$. To obtain the auxiliary angles, set the central parameter to 1 and use the neighboring values
 
 $$
 u_j=1+(\lambda_j/\lambda_i-1)(1-b_j),\qquad j=i\pm1.
 $$
 
-U vrstvy $N$ leží obě hodnoty v $[0,1]$, takže pomocné úhly jsou nezáporné. U vrstvy $H$ leží obě v $[2/3,3/2]$, neboť poměr sousedních vah je v tomto intervalu. Rozdíl hodnot má velikost nejvýše $5/6$, což pro nezápornost úhlů stačí. Pomocné hodnoty zde slouží pouze k výpočtu úhlů jedné vrstvy. Všechny skutečné nové parametry $b'_i$ jsou v $[0,1]$.
+For a non-hinge layer the two values lie in $[0,1]$, so the auxiliary angles are nonnegative. At a hinge the ratio of adjacent weights lies in $[2/3,3/2]$, and so do the two values. Their absolute difference is at most $5/6$, which suffices for nonnegative angles. The auxiliary values only enter the angle calculation for one layer. All actual parameters $b'_i$ lie in $[0,1]$.
 
-Konkávnost omezuje ztrátu v každé vrstvě její původní hodnotou násobenou $\lambda_i$. Pro jediný řez se váhy na vrstvách $H$ sečtou nejvýše na $1+2\sum_{d\ge1}(2/3)^d=5$. Součet vah bloků, počítaných každá jen jednou pro všechny vrstvy $N$ uvnitř, je nejvýše $2\sum_{d\ge0}(2/3)^d=6$. Pro více řezů je maximum jednotlivých vah nejvýše jejich součet. Každá vrstva $H$ má objem nejvýše $v_3$, pro vrstvy $N$ použijeme odhad zrcadlením. Tím je mez dokázána.
+By concavity the loss in each layer is at most $\lambda_i$ times its original volume. For one cut the sum of hinge weights is at most $1+2\sum_{d\ge1}(2/3)^d=5$. Counting the common non-hinge weight once per block gives at most $2\sum_{d\ge0}(2/3)^d=6$. For multiple cuts the maximum of the separate weights is at most their sum. Each hinge has volume at most $v_3$, and the reflection argument bounds the non-hinge volume in a block by $v_8$. This proves the claimed bound.
 
-## Ergodický průměr
+## Ergodic average
 
-Fixujme sudé $m$ a rozdělme cyklus na $b=\lfloor k/m\rfloor$ dílů délky $m$ a případný zbytek sudé délky menší než $m$. Zprůměrujme odhad přes všech $k$ možných začátků. Cyklické maximum se rotací nemění. Součet za celé díly je v průměru $b$ krát průměr $P$ přes všechna cyklická okna délky $m$. Zbytek přispěje nejvýše $m v_8$ díky větě B.1 a vložení ploché vrstvy.
+Fix even $m$. Split the cycle into $b=\lfloor k/m\rfloor$ pieces of length $m$ and, if necessary, an even remainder shorter than $m$. Average the estimate over all $k$ starting positions. Rotation preserves the cyclic maximum. The full pieces contribute, on average, $b$ times the average of $P$ over all cyclic windows of length $m$. By Theorem B.1 and the flat-layer construction the remainder contributes at most $m v_8$.
 
-Po vydělení $k$ přejděme k limitě. Nejvýše $m-1$ oken překračuje konec slova. Funkce $P_m$ je omezená hodnotou $m v_8$, takže Birkhoffova věta pro [ergodické Gaussovo zobrazení, věta 4.2.1](https://webspace.science.uu.nl/~kraai101/LectureNotesMM-2.pdf#page=68) dává skoro jistě
+Divide by $k$ and take limits. At most $m-1$ windows cross the end of the word. The function $P_m$ is bounded by $m v_8$, so Birkhoff's theorem for the [ergodic Gauss map, Theorem 4.2.1](https://webspace.science.uu.nl/~kraai101/LectureNotesMM-2.pdf#page=68) gives, almost surely,
 
 $$
 \frac{\mathbb E_\mu P_m}{m}
@@ -68,18 +74,18 @@ $$
 \le \frac{\mathbb E_\mu P_m+C}{m}.
 $$
 
-Průnik těchto tvrzení přes sudá $m$ má stále plnou míru. Šířka deterministických intervalů jde k nule. Odhad s jediným řezem přenáší limitu na $P_k/k$. Nekonečná střední hodnota samotné cifry tomuto argumentu nevadí.
+The intersection of these full-measure events over even $m$ still has full measure. The widths of the deterministic intervals tend to zero. The one-cut bound transfers the limit to $P_k/k$. The argument uses bounded window volumes and therefore works even though a single digit has infinite mean.
 
-## Co znamená hypotéza s číslem π
+## What the conjecture involving π means
 
-Označme $q_k$ jmenovatel $[0;a_1,\ldots,a_k]$ a $\lambda$ větší vlastní číslo monodromie. Pro $M(a)=\left(\begin{smallmatrix}a&1\\1&0\end{smallmatrix}\right)$ platí $M(a)M(b)=L^a R^b$. Levý horní prvek součinu je $q_k$ a ostatní prvky jej nepřesahují. Proto $q_k\le\lambda\le 2q_k$. Zvýšením obou krajních cifer o jednu se jmenovatel změní na $q'_k\in[q_k,4q_k]$, protože každý měněný faktor vzroste po složkách nejvýše dvojnásobně. Z [Lévyho věty, tvrzení 4.2.1](https://webspace.science.uu.nl/~kraai101/LectureNotesMM-2.pdf#page=70) tedy plyne
+Let $q_k$ be the denominator of $[0;a_1,\ldots,a_k]$ and $\lambda$ the larger eigenvalue of the monodromy. With $M(a)=\left(\begin{smallmatrix}a&1\\1&0\end{smallmatrix}\right)$ we have $M(a)M(b)=L^a R^b$. The upper left entry of the product is $q_k$ and dominates all other entries. Hence $q_k\le\lambda\le2q_k$. Increasing each end digit by one gives a denominator $q'_k\in[q_k,4q_k]$, since each modified factor grows entrywise by at most a factor of two. It follows from [Lévy's theorem, Proposition 4.2.1](https://webspace.science.uu.nl/~kraai101/LectureNotesMM-2.pdf#page=70) that
 
 $$
-\frac{\log \lambda}{k},\quad\frac{\log q_k}{k},\quad\frac{\log q'_k}{k}
-\longrightarrow \frac{\pi^2}{12\log 2}.
+\frac{\log\lambda}{k},\quad \frac{\log q_k}{k},\quad \frac{\log q'_k}{k}
+\longrightarrow\frac{\pi^2}{12\log 2}.
 $$
 
-Při délce modulární geodetiky $\ell=2\log\lambda$ jsou tak pro skoro každou posloupnost cifer ekvivalentní tvrzení
+The length of the modular geodesic is $\ell=2\log\lambda$. For almost every digit sequence, the following statements are therefore equivalent.
 
 $$
 V_G=\frac{\pi^3}{24\log 2}
@@ -88,4 +94,4 @@ T_k\sim\frac{\pi}{2}\log\lambda=\frac{\pi}{4}\ell
 \quad\Longleftrightarrow\quad 2P_k\sim\pi\log q'_k.
 $$
 
-Jde o prefixy typického reálného čísla s uvedenou úpravou krajních cifer. Pro rovnoměrný výběr zlomků s omezeným jmenovatelem by byl zapotřebí další argument. Samotná ekvivalence žádné z těchto tří tvrzení nedokazuje.
+The sampling rule takes prefixes of a typical real number and modifies the two end digits as above. Uniform sampling of fractions with bounded denominator would require a separate argument. The equivalence alone leaves all three statements open.
