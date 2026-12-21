@@ -129,7 +129,7 @@ python3 snappy_check.py link 3 40 80
 ./gv var 12000000 1000 51
 ```
 
-The original mean differences $\mathrm{vol}-2T$ were −9.060 at $k=20$ and −9.050 at $k=40$. The [geometric bound](gauss-limit.md) controls the absolute difference uniformly in length. Its distribution may still vary with $k$.
+With the tangle closure corrected on 21 December 2026, the mean differences $\mathrm{vol}-2T$ are −3.893 at $k=20$ and −4.038 at $k=40$. The earlier values −9.060 and −9.050 came from the numerator closure of the tangle $p/q'$, which has determinant $p$ and omits the first digit. See the [verification note](../../../verification/issue-1/README.md). The [geometric bound](gauss-limit.md) controls the absolute difference uniformly in length. Its distribution may still vary with $k$.
 
 The `var` mode reports the window length and count, two means, two variances and a covariance. It divides the statistics of the sums by the window length. The two quantities are the volume at the chosen cap and $\sum_i -2\log y_i$, which differs from the geodesic length $\ell$ of the generated word by a bounded endpoint term. The first two runs, totaling 24 million blocks, suggested a variance per digit near 0.775. The [later covariance study](VARIANCE.md) refines this rough estimate.
 

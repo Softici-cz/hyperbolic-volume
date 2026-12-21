@@ -131,7 +131,7 @@ python3 snappy_check.py link 3 40 80
 ./gv var 12000000 1000 51
 ```
 
-Původní průměry rozdílu $\mathrm{vol}-2T$ vyšly −9,060 při $k=20$ a −9,050 při $k=40$. [Matematický odhad](gauss-limit.cs.md) omezuje absolutní hodnotu tohoto rozdílu nezávisle na délce. Netvrdí, že rozdělení rozdílu je stejné při libovolném $k$.
+Po opravě uzávěru tangle z 21. prosince 2026 vycházejí průměry rozdílu $\mathrm{vol}-2T$ −3,893 při $k=20$ a −4,038 při $k=40$. Dřívější hodnoty −9,060 a −9,050 pocházely z čitatelového uzávěru tangle $p/q'$, který má determinant $p$ a vynechává první cifru. Viz [ověřovací poznámku](../../../verification/issue-1/README.cs.md). [Matematický odhad](gauss-limit.cs.md) omezuje absolutní hodnotu tohoto rozdílu nezávisle na délce. Netvrdí, že rozdělení rozdílu je stejné při libovolném $k$.
 
 Režim `var` vypisuje délku okna, počet oken, dva průměry, dva rozptyly a kovarianci. Součty se dělí délkou okna. První veličinou je objem při daném ořezu, druhou $\sum_i -2\log y_i$, která se od délky $\ell$ pro generované cifry liší o omezený okrajový člen. Původní dva běhy na 24 milionech bloků naznačily rozptyl objemu na cifru kolem 0,775. Pro tvrzení o přesné asymptotické hodnotě tento vzorek nestačí.
 
