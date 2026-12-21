@@ -77,4 +77,4 @@ The first `sum` command reports the bundle variance. The second reports the resi
 
 1. Can a deterministic calculation with the transfer operator resolve ten or more digits?
 2. Does the proposed transfer to fixed $q$ agree with direct computations on two-bridge links in SnapPy?
-3. Is there a central limit theorem for hyperbolic volume in this model? The initial literature search found results for signature and genus. The search was limited.
+3. Check the proposed joint central limit theorem at fixed digit count in the [working draft, §§8–9](../../../research/gauss-volume-review.pdf). The transfer to a fixed denominator remains open.

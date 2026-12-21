@@ -9,6 +9,8 @@ For almost every real number, the volume of the associated once-punctured torus 
 | $D_\ast(1/2)$ | Independent blocks of length 1 or 2 with equal probability | $2T/\sum_i a_i$ | The [interval calculation](../density/README.md) gives $1.85778317567$ after rounding. |
 | $V_G$ | Dependent, unbounded digits under the Gauss measure | $T/k$ | Approximately $1.86386$ from numerical experiments. |
 
+The [second working draft](../../../research/gauss-volume-review.pdf) explores a geometric explanation for the proposed value. See the [verification notes](../../../verification/issue-1/README.md) for the SnapPy correction and remaining review questions.
+
 ## From digits to geodesic length
 
 Choose $x=[0;a_1,a_2,\ldots]$ from the Gauss density $1/((1+x)\ln 2)$ on $(0,1)$. For even $k$, write $T$ for the volume of the once-punctured torus bundle with monodromy $L^{a_1}R^{a_2}\cdots L^{a_{k-1}}R^{a_k}$ at curvature $-1$. The larger eigenvalue $\lambda$ of this matrix is the dilatation. The corresponding geodesic on the modular surface has length $\ell=2\log\lambda$. By [Lévy's theorem](https://webspace.science.uu.nl/~kraai101/LectureNotesMM-2.pdf#page=70) and the [comparison with convergents](gauss-limit.md), for almost every $x$,
@@ -129,7 +131,7 @@ python3 snappy_check.py link 3 40 80
 ./gv var 12000000 1000 51
 ```
 
-The original mean differences $\mathrm{vol}-2T$ were −9.060 at $k=20$ and −9.050 at $k=40$. The [geometric bound](gauss-limit.md) controls the absolute difference uniformly in length. Its distribution may still vary with $k$.
+With the tangle closure corrected on 21 December 2026, the mean differences $\mathrm{vol}-2T$ are −3.893 at $k=20$ and −4.038 at $k=40$. The earlier values −9.060 and −9.050 came from the numerator closure of the tangle $p/q'$, which has determinant $p$ and omits the first digit. See the [verification note](../../../verification/issue-1/README.md). The [geometric bound](gauss-limit.md) controls the absolute difference uniformly in length. Its distribution may still vary with $k$.
 
 The `var` mode reports the window length and count, two means, two variances and a covariance. It divides the statistics of the sums by the window length. The two quantities are the volume at the chosen cap and $\sum_i -2\log y_i$, which differs from the geodesic length $\ell$ of the generated word by a bounded endpoint term. The first two runs, totaling 24 million blocks, suggested a variance per digit near 0.775. The [later covariance study](VARIANCE.md) refines this rough estimate.
 

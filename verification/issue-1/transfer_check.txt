@@ -1,0 +1,1 @@
+Maximum sampled ratio over 300 trigonometric and 31 piecewise linear tests: 0.757078 (bound 0.875)

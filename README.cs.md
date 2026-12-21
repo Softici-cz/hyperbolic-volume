@@ -4,9 +4,15 @@
 
 **Miroslav Koci** · Softici s.r.o. · [Archiv na Zenodu](https://doi.org/10.5281/zenodo.25468225)
 
-## Hlavní výsledky
-
 Pro typické reálné číslo se hyperbolický objem svazku na jednu cifru řetězového zlomku blíží společné limitě $V_G$. Původní odhad $1{,}86385838$ je blízko $\pi^3/(24\ln 2)$. Při změně tříd a vah se poslední číslice mění i o více než jednu odhadnutou výběrovou chybu. **Přesná rovnost je otevřená.** Existence limity ani její normalizace na této hypotéze nezávisejí.
+
+## Hyperbolický objem typických řetězových zlomků
+
+[Druhá pracovní verze v angličtině (PDF)](research/gauss-volume-review.pdf) · [LaTeX](research/gauss-volume-review.tex) · [Numerické kontroly](verification/issue-1/README.cs.md) · [Diskuse v issue #1](https://github.com/Softici-cz/hyperbolic-volume/issues/1)
+
+Proč by na jednotku délky geodetiky měl připadat objem $\pi/4$? Návrh důkazu vychází z průměrování přes směry na modulární ploše. Na straně 12 porovnáváme dvě normalizace druhé derivace objemu a ukazujeme, kde je potřeba nezávisle ověřit faktor dvě.
+
+## Gaussův model
 
 - [Gaussovy cifry, objem na cifru a délka geodetiky](experiments/issue-17-entropy-volume/gauss/gauss-limit.cs.md)
 - [Výpočet, výsledky a reprodukce](experiments/issue-17-entropy-volume/gauss/README.cs.md) · [Citlivost odhadu](experiments/issue-17-entropy-volume/gauss/sensitivity.txt) · [SnapPy](experiments/issue-17-entropy-volume/gauss/snappy_check.py)
@@ -30,7 +36,7 @@ V_G = \frac{\pi^3}{24\ln 2}
 \mathrm{vol}(S^3 \setminus K_k) \sim \pi \ln q'_k.
 $$
 
-Obě tvrzení zůstávají otevřená. Rovnoměrná volba čitatele při pevném jmenovateli dává jiné rozdělení.
+Pokud hypotéza platí, poměr objemu k [Burtonově horní mezi](https://arxiv.org/abs/1704.02344) $2\pi\ln\det K_k$ se blíží jedné polovině, protože $\det K_k=q'_k$. Rovnoměrnou volbu nesoudělného čitatele při pevném jmenovateli rozebíráme zvlášť v §7 návrhu.
 
 ## Numerické výsledky
 
@@ -43,6 +49,8 @@ $$
 Nejistota vychází z rozdílů mezi běhy. Otázka rozptylu při pevném jmenovateli $q$ zůstává otevřená.
 
 Pro nezávislé stejně pravděpodobné bloky délky 1 nebo 2 je veličinou zájmu objem na křížení $2T_k/\sum_i a_i$. [Celočíselný certifikát](experiments/issue-17-entropy-volume/density/README.cs.md) určuje limitu po zaokrouhlení na $D_\ast(1/2)=1{,}85778317567$.
+
+**Oprava výpočtu pro dvoumůstkové články.** Pro zlomek $p/q'$ je třeba použít čitatelový uzávěr racionálního spletu $q'/p$. V [opravených výpočtech ve SnapPy](verification/issue-1/README.cs.md#oprava-kontroly-článků-ve-snappy) vyšel průměr rozdílu $\mathrm{vol}-2T$ při 20 cifrách −3,893 a při 40 cifrách −4,038. Oprava se týká jen kontroly objemu článků. Odhady objemu svazku a jeho rozptylu pocházejí ze samostatného výpočtu.
 
 ## Rychlá kontrola
 
@@ -57,7 +65,9 @@ python3 verification/issue-17/quick_check.py
 
 Geometrickou konstrukci popisuje [Guéritaud s dodatkem Futera](https://msp.org/gt/2006/10-3/gt-v10-n3-p01-s.pdf).
 
-Při použití kódu nebo dat citujte Miroslav Koci (2026), *Hyperbolic Volume, Continued Fractions and the Gauss Measure*, Softici s.r.o., Zenodo, [doi:10.5281/zenodo.25468225](https://doi.org/10.5281/zenodo.25468225). Uveďte také použitou verzi a soubor. Jde o pracovní výzkumné materiály vytvořené s pomocí AI.
+Novou práci citujte jako Miroslav Koci, *Hyperbolic volume along typical continued fractions*, druhá pracovní verze (2026), s uvedením použité revize na GitHubu. Archiv na Zenodu vznikl před touto studií i opravou skriptu pro SnapPy.
+
+Při použití původního kódu nebo dat citujte Miroslav Koci (2026), *Hyperbolic Volume, Continued Fractions and the Gauss Measure*, Softici s.r.o., Zenodo, [doi:10.5281/zenodo.25468225](https://doi.org/10.5281/zenodo.25468225). Uveďte také použitou verzi a soubor. Jde o pracovní výzkumné materiály vytvořené s pomocí AI.
 
 [Citační údaje](CITATION.cff) · [Poznámka 27](experiments/issue-17-entropy-volume/density/studie.md) · [Nezávislé ověření](verification/issue-17/README.cs.md) · [Data a kontrolní součty](experiments/issue-17-entropy-volume/README.cs.md)
 
