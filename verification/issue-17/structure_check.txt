@@ -1,0 +1,20 @@
+(a) spektrum -Hess_v = -4*Hess_w v optimu (ocekavano uvnitr [1,49]):
+    min vl. cislo = 2.0309, max = 20.7136  (pres 18 nahodnych slov delky 20-60)
+(b) zapominani: slovo delky 60, zmena bloku 0; max |delta w| ve vrstvach bloku d:
+    d= 1  2.049e-01
+    d= 3  2.856e-02   pomer na blok 0.373
+    d= 5  4.475e-03   pomer na blok 0.396
+    d= 7  2.706e-04   pomer na blok 0.246
+    d= 9  3.748e-05   pomer na blok 0.372
+    d=11  3.995e-06   pomer na blok 0.326
+    d=13  8.117e-07   pomer na blok 0.451
+    d=15  7.577e-08   pomer na blok 0.306
+    d=17  2.076e-08   pomer na blok 0.523
+    d=19  2.535e-09   pomer na blok 0.349
+    d=21  1.230e-10   pomer na blok 0.220
+    d=23  2.428e-11   pomer na blok 0.444
+    d=25  2.137e-12   pomer na blok 0.297
+(c) a posteriori nerovnost na porusenych w (225 pokusu):
+    testu 225, poruseni 0, nejmensi pomer mez/skutecna ztrata = 11.17 (>=1 znamena platnost)
+(d) T-P pro nahodna slova:
+    min T-P = 1.1562, max T-P = 1.9821; autorska mez 13 v3 = 13.194

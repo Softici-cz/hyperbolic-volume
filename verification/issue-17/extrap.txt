@@ -1,0 +1,32 @@
+== periodicka slova: pomer souctu D_k(1/2) = 2 E T_k / (1.5 k) ==
+k= 2  1.83787252607105   prirustek
+k= 4  1.85565336195635   prirustek 0.01778
+k= 6  1.857534675890554   prirustek 0.001881
+k= 8  1.85775385173413   prirustek 0.0002192
+k=10  1.857779710465763   prirustek 2.586e-5
+k=12  1.857782766122548   prirustek 3.056e-6
+k=14  1.857783127264672   prirustek 3.611e-7
+k=16  1.857783169948043   prirustek 4.268e-8
+k=18  1.857783174992793   prirustek 5.045e-9
+k=20  1.857783175589032   prirustek 5.962e-10
+Wynn eps z poslednich 3 clenu (k<=20): 1.857783175668947 ; (k<=18): 1.857783175668947
+Wynn eps z poslednich 5 clenu (k<=20): 1.857783175668947 ; (k<=18): 1.857783175668947
+Wynn eps z poslednich 7 clenu (k<=20): 1.857783175668947 ; (k<=18): 1.857783175668947
+== otevrene retezce (dvoumustkove clanky): (2/3)*(E P_{k+2} - E P_k) -> D*(1/2); a primy podil 2 E P_k/(1.5k+2) ==
+k= 4  diference: 1.761475538765007   primy podil V/c: 1.027612509
+k= 6  diference: 1.846676447428439   primy podil V/c: 1.250993583
+k= 8  diference: 1.856478081537127   primy podil V/c: 1.380740261
+k=10  diference: 1.857629102025266   primy podil V/c: 1.464897115
+k=12  diference: 1.857764969277746   primy podil V/c: 1.523827294
+k=14  diference: 1.857781023921477   primy podil V/c: 1.567386476
+k=16  diference: 1.857782921354985   primy podil V/c: 1.600893758
+k=18  diference: 1.857783145611589   primy podil V/c: 1.627468522
+Wynn eps (poslednich 5 diferenci): 1.85778317566896
+== krivka D*(p) z periodickych slov ==
+k<=16 (Wynn 5 clenu): p0=0.890168705003 D(p0)=1.8301357899119  p1=0.784353402952  D(0.5)=1.857783175668951
+       bez akcelerace:   p0=0.890168703082 D(p0)=1.8301357898827  p1=0.784353397768
+k<=18 (Wynn 5 clenu): p0=0.890168705003 D(p0)=1.8301357899119  p1=0.784353402952  D(0.5)=1.857783175668947
+       bez akcelerace:   p0=0.890168704864 D(p0)=1.83013578991  p1=0.784353402541
+k<=20 (Wynn 5 clenu): p0=0.890168705003 D(p0)=1.8301357899119  p1=0.784353402952  D(0.5)=1.857783175668947
+       bez akcelerace:   p0=0.890168704993 D(p0)=1.8301357899118  p1=0.784353402919
+D*(0)=2v3=2.02988321281931, D*(1)=2G=1.83193118835444

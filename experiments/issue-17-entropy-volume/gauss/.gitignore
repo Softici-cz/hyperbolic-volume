@@ -1,0 +1,5 @@
+/gv
+/P.npy
+/d*.big
+/w*_*.bin
+__pycache__/

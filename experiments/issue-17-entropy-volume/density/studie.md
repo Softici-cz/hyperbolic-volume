@@ -256,7 +256,7 @@ Pro svazek platí ostrá nerovnost už na konečném slově. Pro původní dva m
 
 Pro opačný odhad normalizujeme parametry dělením $\pi/2$. Vezmeme $q_i=1$ ve švu a uvnitř dvojek, $2/3$ jinde. Optimální $b_i$ změníme na $(1-\lambda_i)b_i+\lambda_i q_i$, kde $\lambda_i=(6/7)^{d(i,0)}$ pro vzdálenost ve vrstvách. Po vytknutí společné váhy $\lambda_i$ v trojici vrstvy $i$ se pomocná hodnota souseda $j$ opraví o $(\lambda_j/\lambda_i-1)(q_j-b_j)$, tedy nejvýše o $1/6$ v absolutní hodnotě. První dva normalizované úhly mají rezervu nejméně $1/3$, třetí sousedé nemění. Konkávnost omezuje celkovou ztrátu na $v_3\sum_i\lambda_i\le13v_3$.
 
-Pro uzávěr $\sigma_1^{a_1}\sigma_2^{-a_2}\cdots\sigma_1^{a_{k-1}}\sigma_2^{-a_k}$ se $s$ kříženími je objem s odstraněnou osou $2T$. Z práce [Futer, Kalfagianni a Purcell](https://arxiv.org/pdf/0808.2716#page=32), oddíly 2.3–2.4 a důkaz věty 5.6, plyne ztráta $O(1/k)$ po vyplnění osy. Rozdíly po dělení počtem křížení tedy v obou případech mizí.
+U dostatečně dlouhých slov je alternující diagram redukovaný. Pro dva bloky mohou nastat výjimky, například uzávěr $\sigma_1\sigma_2^{-1}$ je triviální uzel. Pro uzávěr $\sigma_1^{a_1}\sigma_2^{-a_2}\cdots\sigma_1^{a_{k-1}}\sigma_2^{-a_k}$ se $s$ kříženími je objem s odstraněnou osou $2T$. Z práce [Futer, Kalfagianni a Purcell](https://arxiv.org/pdf/0808.2716#page=32), oddíly 2.3–2.4 a důkaz věty 5.6, plyne ztráta $O(1/k)$ po vyplnění osy. Rozdíly po dělení počtem křížení tedy v obou případech mizí.
 
 ### Co lze ze záznamu zjistit
 
